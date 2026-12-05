@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 568" width="420" height="568" role="img" aria-label="Kreislauf einer Änderung: Der Mensch gibt Idee und Ziel vor, die KI liefert Code und Entwurf, automatische Prüfungen laufen, ein getrennter Durchgang prüft aus den Sichten Qualität und Sicherheit, der Mensch probiert aus und entscheidet, dann folgt das Release, und Rückmeldungen von außen führen zur nächsten Idee." style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+<title>So entsteht eine Änderung in Ablago</title>
+<rect x="0.5" y="0.5" width="419" height="567" rx="14" fill="#ffffff" stroke="#dde2e6"/>
+<text x="24" y="38" font-size="17" fill="#1c2328" font-weight="700">So entsteht eine Änderung</text>
+<rect x="56" y="64" width="300" height="50" rx="8" fill="#eef3f8" stroke="#1f4e79" stroke-opacity=".45"/>
+<circle cx="36" cy="89" r="12" fill="#1f4e79"/><text x="36" y="93" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<text x="68" y="85" font-size="13" fill="#1c2328" font-weight="700">Idee und Ziel</text>
+<text x="68" y="103" font-size="12" fill="#5b6670">Was soll Lena leichter fallen?</text>
+<text x="348" y="80" font-size="9" fill="#1f4e79" font-weight="700" text-anchor="end" letter-spacing=".5">MENSCH</text>
+<path d="M36 103 V139" stroke="#9aa7b2" stroke-width="2"/>
+<rect x="56" y="128" width="300" height="50" rx="8" fill="#f3eef8" stroke="#6a3d9a" stroke-opacity=".45"/>
+<circle cx="36" cy="153" r="12" fill="#6a3d9a"/><text x="36" y="157" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<text x="68" y="149" font-size="13" fill="#1c2328" font-weight="700">Code und Entwurf</text>
+<text x="68" y="167" font-size="12" fill="#5b6670">Claude schreibt Code, Texte, Tests</text>
+<text x="348" y="144" font-size="9" fill="#6a3d9a" font-weight="700" text-anchor="end" letter-spacing=".5">KI</text>
+<path d="M36 167 V203" stroke="#9aa7b2" stroke-width="2"/>
+<rect x="56" y="192" width="300" height="50" rx="8" fill="#f2f4f6" stroke="#5b6670" stroke-opacity=".45"/>
+<circle cx="36" cy="217" r="12" fill="#5b6670"/><text x="36" y="221" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<text x="68" y="213" font-size="13" fill="#1c2328" font-weight="700">Automatische Prüfungen</text>
+<text x="68" y="231" font-size="12" fill="#5b6670">Tests, Analyse, Scanner, Lizenzen</text>
+<text x="348" y="208" font-size="9" fill="#5b6670" font-weight="700" text-anchor="end" letter-spacing=".5">AUTOMATIK</text>
+<path d="M36 231 V267" stroke="#9aa7b2" stroke-width="2"/>
+<rect x="56" y="256" width="300" height="50" rx="8" fill="#fdf3e4" stroke="#b26a00" stroke-opacity=".45"/>
+<circle cx="36" cy="281" r="12" fill="#b26a00"/><text x="36" y="285" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+<text x="68" y="277" font-size="13" fill="#1c2328" font-weight="700">Prüfung aus Sichten</text>
+<text x="68" y="295" font-size="12" fill="#5b6670">Qualität, Sicherheit · nie der Ersteller</text>
+<text x="348" y="272" font-size="9" fill="#b26a00" font-weight="700" text-anchor="end" letter-spacing=".5">ZWEITER BLICK</text>
+<path d="M36 295 V331" stroke="#9aa7b2" stroke-width="2"/>
+<rect x="56" y="320" width="300" height="50" rx="8" fill="#eef3f8" stroke="#1f4e79" stroke-opacity=".45"/>
+<circle cx="36" cy="345" r="12" fill="#1f4e79"/><text x="36" y="349" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">5</text>
+<text x="68" y="341" font-size="13" fill="#1c2328" font-weight="700">Ausprobieren und entscheiden</text>
+<text x="68" y="359" font-size="12" fill="#5b6670">Passt das Ergebnis zur Idee?</text>
+<text x="348" y="336" font-size="9" fill="#1f4e79" font-weight="700" text-anchor="end" letter-spacing=".5">MENSCH</text>
+<path d="M36 359 V395" stroke="#9aa7b2" stroke-width="2"/>
+<rect x="56" y="384" width="300" height="50" rx="8" fill="#f2f4f6" stroke="#5b6670" stroke-opacity=".45"/>
+<circle cx="36" cy="409" r="12" fill="#5b6670"/><text x="36" y="413" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">6</text>
+<text x="68" y="405" font-size="13" fill="#1c2328" font-weight="700">Release</text>
+<text x="68" y="423" font-size="12" fill="#5b6670">wöchentlich, :stabil nach 72 h</text>
+<text x="348" y="400" font-size="9" fill="#5b6670" font-weight="700" text-anchor="end" letter-spacing=".5">AUTOMATIK</text>
+<path d="M36 423 V459" stroke="#9aa7b2" stroke-width="2"/>
+<rect x="56" y="448" width="300" height="50" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-opacity=".45"/>
+<circle cx="36" cy="473" r="12" fill="#2e7d32"/><text x="36" y="477" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">7</text>
+<text x="68" y="469" font-size="13" fill="#1c2328" font-weight="700">Rückmeldung von außen</text>
+<text x="68" y="487" font-size="12" fill="#5b6670">Testpersonen, Fachleute, Entwickler</text>
+<text x="348" y="464" font-size="9" fill="#2e7d32" font-weight="700" text-anchor="end" letter-spacing=".5">AUSSEN</text>
+<path d="M356 473 H386 V89 H364" fill="none" stroke="#2e7d32" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M364 84 l-8 5 l8 5 z" fill="#2e7d32"/>
+<text x="402" y="281" font-size="11" fill="#2e7d32" font-weight="700" text-anchor="middle" transform="rotate(-90 402 281)">nächste Idee</text>
+<circle cx="30" cy="522" r="6" fill="#1f4e79"/><text x="40" y="526" font-size="11" fill="#5b6670">Mensch</text>
+<circle cx="102" cy="522" r="6" fill="#6a3d9a"/><text x="112" y="526" font-size="11" fill="#5b6670">KI</text>
+<circle cx="146" cy="522" r="6" fill="#5b6670"/><text x="156" y="526" font-size="11" fill="#5b6670">Automatik</text>
+<circle cx="239" cy="522" r="6" fill="#b26a00"/><text x="249" y="526" font-size="11" fill="#5b6670">Zweiter Blick</text>
+<circle cx="360" cy="522" r="6" fill="#2e7d32"/><text x="370" y="526" font-size="11" fill="#5b6670">Außen</text>
+<text x="24" y="548" font-size="11" fill="#5b6670">Ziel und Entscheidung liegen immer bei einem Menschen.</text>
+</svg>
