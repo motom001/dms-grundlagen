@@ -1,10 +1,21 @@
 # Ablago – Grundlagen
 
-Versionsunabhängiges Wissen rund um [Ablago](https://github.com/motom001/dms), das für alle Clients gilt. Das Repo befindet sich im Aufbau. Weitere Bereiche kommen nach und nach dazu.
+Versionsunabhängiges Wissen rund um [Ablago](https://github.com/motom001/dms), das für alle Clients gilt: warum es Ablago gibt, für wen wir bauen, nach welchen Grundsätzen sich jede Oberfläche richtet, welche Anwendungsfälle jeder Client abdecken soll und mit welchen Daten wir das prüfen.
 
-| Ordner | Inhalt |
-|---|---|
-| [`demodaten/`](demodaten/) | Demo-Satz „Lebensläufe“: rund 580 erfundene Dokumente je Persona, mit richtiger Antwort zu jedem Dokument, Prüfstand-Berichten und Blindversuch |
+Was zu einer bestimmten Version von Ablago gehört, bleibt bei Ablago selbst: das Benutzer- und das Administratorhandbuch für die Weboberfläche und die Bausteinseiten mit ihrem Code. Die Handbücher der Clients liegen bei den Clients.
+
+| Ordner | Inhalt | Stand |
+|---|---|---|
+| `warum/` | Warum ein DMS, was Ablago kann | kommt |
+| [`grundsaetze/`](grundsaetze/) | Grundsätze der Bedienung, Musterkatalog | da |
+| [`personas/`](personas/) | Für wen wir bauen: neun Personas in Langform, mit ihrem Alltag in Papier aus den Demo-Daten | da |
+| `anwendungsfaelle/` | Was Menschen mit Ablago tun wollen, je Client (Web, iOS, Android, Home Assistant) | kommt |
+| `elemente/` | Katalog der Bedienelemente: Zweck, Beispiel und Code je Client | kommt |
+| [`demodaten/`](demodaten/) | Demo-Satz „Lebensläufe“: rund 580 erfundene Dokumente je Persona, mit richtiger Antwort zu jedem Dokument, Prüfstand-Berichten und Blindversuch | da |
+| `mitmachen/` | Erster Eindruck, Issues richtig anlegen | kommt |
+| `site/` | Bau der Hilfeseite, die das versionierte Web-Handbuch einbindet | kommt |
+
+Die Bereiche hängen zusammen: Eine Persona hat Anwendungsfälle, ein Anwendungsfall braucht Bedienelemente, und die Demo-Daten zeigen, wie gut Ablago den Alltag der Persona heute schon trägt.
 
 ## Demodaten zum Ausprobieren
 
