@@ -1,0 +1,47 @@
+/* Grundlagen auf der Hilfeseite: Kopfband, Karten und Zahlenliste wie auf „Erster Eindruck“.
+   Farben aus der Marke (ablago.css): Ablago-Blau und Bernstein. Keine Schrift von außen. */
+:root { --g-blau: #1F4E79; --g-blau-tief: #163A5B; --g-bernstein: #E8A33D; --g-bernstein-text: #9A5B05;
+        --g-flaeche: #fff; --g-linie: #D9E1EA; --g-band: #EAF0F6; }
+[data-md-color-scheme=slate] { --g-flaeche: #17202B; --g-linie: #2A3644; --g-band: #131C26; --g-bernstein-text: #F0B254; }
+
+/* Kopfband */
+.g-hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 40px); align-items: center;
+  background: linear-gradient(135deg, var(--g-blau-tief), var(--g-blau)); color: #fff; border-radius: 16px;
+  padding: clamp(20px, 3.5vw, 40px); margin: 0 0 2rem; box-shadow: inset 0 -4px 0 var(--g-bernstein); }
+.g-hero h1 { color: #fff !important; font-size: clamp(1.4rem, 2.4vw, 1.85rem) !important; line-height: 1.15 !important; hyphens: manual; overflow-wrap: normal; margin: 0 0 .6rem !important; font-weight: 700 !important; text-wrap: balance; }
+.md-typeset .g-hero__logo { height: 30px !important; width: auto !important; display: block; margin: 0 0 1.1rem; }
+.g-hero__vorspann { margin: 0 0 .4rem !important; color: var(--g-bernstein); font-weight: 700; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
+.g-hero__lead { margin: 0 !important; font-size: .85rem; line-height: 1.55; color: #e9eef4; max-width: 38em; }
+.g-hero__bild { width: 100%; height: auto; max-height: 240px; }
+.g-welle { animation: g-zieh 3.5s ease-in-out infinite alternate; }
+@keyframes g-zieh { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -40; } }
+@media (prefers-reduced-motion: reduce) { .g-welle { animation: none; } .g-karte { transition: none !important; } }
+@media (max-width: 720px) { .g-hero { grid-template-columns: 1fr; } .g-hero__bild { order: -1; max-height: 150px; } }
+/* Titel steht im Kopfband; der aus dem Text entfällt. */
+.g-inhalt .md-typeset > h1:first-of-type, .g-inhalt > h1:first-of-type { display: none; }
+.md-typeset .g-seite h1 + * { margin-top: 0; }
+
+/* Karten statt Tabellen (site/bauen.py wandelt die erste Tabelle einer Übersicht um) */
+.md-typeset .g-karten { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin: 1.2rem 0 2rem; }
+.md-typeset .g-karte { position: relative; background: var(--g-flaeche); border: 1px solid var(--g-linie); border-top: 4px solid var(--g-bernstein);
+  border-radius: 14px; padding: 16px 18px; transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+.md-typeset .g-karte:hover, .md-typeset .g-karte:focus-within { border-color: var(--g-blau); transform: translateY(-2px); box-shadow: 0 6px 18px #0000001a; }
+.md-typeset .g-karte .g-karte__titel { margin: 0 0 .35rem; font-size: 1.05rem; line-height: 1.3; font-weight: 700; color: inherit; }
+.md-typeset .g-karte .g-karte__titel a { text-decoration: none; }
+/* Die ganze Karte ist anklickbar; Fokus sichtbar an der Karte. */
+.md-typeset .g-karte .g-karte__titel a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+.md-typeset .g-karte .g-karte__titel a:focus-visible { outline: none; }
+.md-typeset .g-karte:focus-within { outline: 3px solid var(--g-bernstein); outline-offset: 2px; }
+.md-typeset .g-karte p:not(.g-karte__titel) { margin: 0; font-size: .82rem; color: var(--md-default-fg-color--light); }
+.md-typeset .g-karte .g-karte__oben { margin: 0 0 .3rem; font-size: .7rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--g-bernstein-text); }
+/* Links im Kartentext bleiben eigene Ziele über dem Kartenlink. */
+.md-typeset .g-karte p a { position: relative; z-index: 1; }
+
+/* Nummerierte Liste mit Bernstein-Kästchen (z. B. „Ablago in zehn Sätzen“) */
+.md-typeset .g-zahlen h2 + ol { counter-reset: g; list-style: none; padding: 0; margin-left: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px; }
+.md-typeset .g-zahlen h2 + ol > li { counter-increment: g; position: relative; padding-left: 44px; margin: 0; }
+.md-typeset .g-zahlen h2 + ol > li::before { content: counter(g); position: absolute; left: 0; top: 2px; width: 30px; height: 30px; border-radius: 8px;
+  background: var(--g-bernstein); color: #2a1d06; font-weight: 700; display: grid; place-items: center; font-size: .8rem; }
+@media (max-width: 720px) { .md-typeset .g-zahlen h2 + ol { grid-template-columns: 1fr; } }
+/* Langer Prompt: scrollt in sich, Kopierknopf bleibt oben sichtbar. */
+.md-typeset .g-zahlen pre > code { max-height: 560px; white-space: pre-wrap; }

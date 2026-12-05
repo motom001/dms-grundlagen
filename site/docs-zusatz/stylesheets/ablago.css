@@ -1,7 +1,7 @@
 /* Erscheinungsbild von Ablago (#699): eine Markenfarbe für alle Handbücher,
    je Handbuch ein eigener Ton aus der Familie des Ablago-Blaus, Lucide-Symbol „book-open“ vor dem Namen,
    3 px Akzent unter der Kopfzeile. Links und Dunkelgrund wie auf ablago.app. Schrift nur angegeben, nie geladen (#698). */
-:root{--ablago-ton:#1F4E79;--ablago-akzent:#E8A33D;--ablago-kurz:"Benutzer";--md-text-font-family:'Source Sans 3','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--md-text-font:'Source Sans 3'}
+:root{--ablago-ton:#1F4E79;--ablago-akzent:#E8A33D;--ablago-kurz:"Grundlagen";--md-text-font-family:'Source Sans 3','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--md-text-font:'Source Sans 3'}
 [data-md-color-primary=custom]{--md-primary-fg-color:var(--ablago-ton);--md-primary-fg-color--light:var(--ablago-ton);--md-primary-fg-color--dark:var(--ablago-ton);--md-primary-bg-color:#fff;--md-primary-bg-color--light:#ffffffb3}
 [data-md-color-scheme=default][data-md-color-primary=custom]{--md-typeset-a-color:#1F4E79}
 [data-md-color-accent=custom]{--md-accent-fg-color:#9A5B05;--md-accent-fg-color--transparent:#E8A33D1a}

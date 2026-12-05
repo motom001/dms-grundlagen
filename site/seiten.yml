@@ -1,0 +1,51 @@
+# Gestaltung einzelner Seiten auf der Hilfeseite (site/bauen.py setzt das als Angaben vorne in die Seite).
+#   titel:     Titel im Kopfband, wenn er vom Titel der Seite abweichen soll
+#   hero:      Vorspann im Kopfband (mit Logo und Bild); ohne hero bleibt die Seite schlicht
+#   vorspann:  kleine Zeile über dem Titel
+#   bildtext:  Beschriftung der Mappe im Bild
+#   klasse:    zusätzliche Gestaltung, z. B. g-zahlen (nummerierte Liste nach einer Überschrift als Kästchen)
+#   karten:    die erste Tabelle der Seite wird zu anklickbaren Karten
+ueberblick.md:
+  hero: Warum es Ablago gibt, für wen wir bauen, nach welchen Grundsätzen jede Oberfläche entsteht und mit welchen Daten wir das prüfen. Für alle Versionen und alle Clients.
+  vorspann: Ablago · Grundlagen
+  bildtext: Grundlagen
+  karten: true
+warum/index.md:
+  hero: Wann eine Dokumentenablage im Alltag einen Unterschied macht und was Ablago dafür mitbringt.
+  vorspann: Grundlagen · Warum
+  bildtext: Warum Ablago
+  karten: true
+personas/index.md:
+  hero: Neun erfundene, aber typische Menschen vom kleinen Haushalt bis zum Konzern. Im Zweifel gewinnt Lena.
+  vorspann: Grundlagen · Personas
+  bildtext: Für wen
+grundsaetze/index.md:
+  hero: Wie sich Ablago bedienen soll, im Kern, in Paketen und in jedem Client.
+  vorspann: Grundlagen · Grundsätze
+  bildtext: Grundsätze
+  karten: true
+anwendungsfaelle/index.md:
+  hero: Was Menschen mit Ablago tun wollen, aus Sicht der Personas und für jeden Client.
+  vorspann: Grundlagen · Anwendungsfälle
+  bildtext: Anwendungsfälle
+  karten: true
+elemente/index.md:
+  hero: Die Teile, aus denen jeder Client seine Oberfläche baut, mit Zweck, Beispiel und Code je Client.
+  vorspann: Grundlagen · Bedienelemente
+  bildtext: Bedienelemente
+  karten: true
+demodaten/index.md:
+  hero: Rund 580 erfundene Dokumente aus dem Leben der Personas, mit der richtigen Antwort zu jedem einzelnen.
+  vorspann: Grundlagen · Demo-Daten
+  bildtext: Demo-Daten
+mitmachen/index.md:
+  hero: Ausprobieren, Rückmeldung geben, mitbauen. Jeder erste Eindruck hilft.
+  vorspann: Grundlagen · Mitmachen
+  bildtext: Mitmachen
+  karten: true
+mitmachen/erster-eindruck.md:
+  titel: Dein erster Eindruck ist einmalig. Lass ihn mitschreiben.
+  hero: Ablago starten, eine KI mithören lassen und einfach diktieren, was dir auffällt. Sortiert wird hinterher.
+  vorspann: Für Fachleute aus dem Dokumentenmanagement
+  bildtext: Erster Eindruck
+  klasse: g-zahlen

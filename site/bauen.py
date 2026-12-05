@@ -13,6 +13,8 @@ import shutil
 import sys
 from pathlib import Path
 
+import yaml
+
 WURZEL = Path(__file__).resolve().parents[1]
 ZIEL = WURZEL / '_bau' / 'docs'
 GITHUB = 'https://github.com/motom001/dms-grundlagen'
@@ -20,6 +22,7 @@ BEREICHE = ('warum', 'grundsaetze', 'personas', 'anwendungsfaelle', 'elemente', 
 BILDER = ('.svg', '.png', '.jpg', '.jpeg', '.webp')
 # Vom Demo-Satz nur Erklärungen und Berichte (die Dokumente selbst sind über 100 MB).
 DEMODATEN = ('README.md', 'FORMAT.md', 'blindversuch/README.md', 'blindversuch/auswertung.md', 'berichte/*.md')
+SEITEN = WURZEL / 'site' / 'seiten.yml'
 VERWEIS = re.compile(r'(!?\[[^\]]*\]\()([^)\s]+)(\))')
 
 
@@ -67,16 +70,59 @@ def umschreiben(text: str, quelle: Path, vorhanden: set[Path]) -> str:
     return VERWEIS.sub(ersetze, text)
 
 
+def karten(text: str) -> str:
+    """Erste Tabelle der Seite → Karten: Spalte mit einem Verweis wird Titel, eine kurze Spalte davor die Zeile oben."""
+    zeilen = text.split('\n')
+    for i, z in enumerate(zeilen):
+        if z.startswith('|') and i + 1 < len(zeilen) and re.match(r'^\|[\s|:-]+\|$', zeilen[i + 1]):
+            ende = i + 2
+            while ende < len(zeilen) and zeilen[ende].startswith('|'):
+                ende += 1
+            kopf = [k.strip() for k in z.strip('|').split('|')]
+            stueck = ['<div class="g-karten" markdown>', '']
+            for zeile in zeilen[i + 2:ende]:
+                zellen = [c.strip() for c in zeile.strip().strip('|').split('|')]
+                titel = next((c for c in zellen if re.match(r'^\[[^\]]+\]\([^)]+\)', c)), None)
+                if titel is None:
+                    return text
+                rest = [c for c in zellen if c is not titel and c]
+                oben = rest.pop(0) if rest and zellen.index(rest[0]) < zellen.index(titel) else None
+                verweis = re.match(r'^(\[[^\]]+\]\([^)]+\))(.*)$', titel)
+                stueck += ['<div class="g-karte" markdown>', '']
+                if oben:
+                    stueck += [f'<p class="g-karte__oben">{kopf[zellen.index(oben)]} {oben}</p>' if oben.isdigit() else f'<p class="g-karte__oben">{oben}</p>', '']
+                stueck += [f'<p class="g-karte__titel" markdown>{verweis.group(1)}</p>', '']
+                text_teil = ' · '.join([verweis.group(2).strip()] * bool(verweis.group(2).strip()) + rest)
+                if text_teil:
+                    stueck += [text_teil, '']
+                stueck += ['</div>', '']
+            stueck += ['</div>']
+            return '\n'.join(zeilen[:i] + stueck + zeilen[ende:])
+    return text
+
+
+def gestalten(text: str, angaben: dict) -> str:
+    if angaben.get('karten'):
+        text = karten(text)
+    vorne = {k: v for k, v in angaben.items() if k != 'karten'}
+    if vorne:
+        text = '---\n' + yaml.safe_dump(vorne, allow_unicode=True, sort_keys=False) + '---\n\n' + text
+    return text
+
+
 def main() -> int:
     if ZIEL.exists():
         shutil.rmtree(ZIEL)
     dateien = quellen()
     vorhanden = {p.resolve() for p in dateien}
+    gestaltung = yaml.safe_load(SEITEN.read_text(encoding='utf-8')) or {}
     for q in dateien:
         z = ZIEL / ziel_von(q)
         z.parent.mkdir(parents=True, exist_ok=True)
         if q.suffix == '.md':
-            z.write_text(umschreiben(q.read_text(encoding='utf-8'), q.resolve(), vorhanden), encoding='utf-8')
+            text = umschreiben(q.read_text(encoding='utf-8'), q.resolve(), vorhanden)
+            text = gestalten(text, gestaltung.get(ziel_von(q).as_posix(), {}))
+            z.write_text(text, encoding='utf-8')
         else:
             shutil.copy(q, z)
     shutil.copytree(WURZEL / 'site' / 'docs-zusatz', ZIEL, dirs_exist_ok=True)
