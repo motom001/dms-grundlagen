@@ -1,0 +1,82 @@
+# K3 · Steuer
+persona: vogt
+ding: Einkommensteuer und Betriebsprüfung
+zeitraum: 2024-09-17 bis 2026-08-20
+erzaehlung: Zwei Einkommensteuerbescheide (einmal Erstattung, einmal Nachzahlung). Im August 2026 kündigt das Finanzamt eine
+  Betriebsprüfung an.
+mappen:
+- typ: basis:organisation
+  schluessel: org_finanzamt
+  werte:
+    name: Finanzamt Hafenstadt
+    art: Behörde
+- typ: finanzen:steuerjahr
+  schluessel: steuer_2023
+  werte:
+    jahr: '2023'
+- typ: aemter:bescheid
+  schluessel: bescheid_2023
+  werte:
+    art: Steuer
+    von:
+      beispiel: org_finanzamt
+    bescheid_vom: '2024-09-17'
+    betrifft:
+      beispiel: steuer_2023
+    betrag:
+      betrag: 412.0
+      waehrung: EUR
+- typ: finanzen:steuerjahr
+  schluessel: steuer_2024
+  werte:
+    jahr: '2024'
+- typ: aemter:bescheid
+  schluessel: bescheid_2024
+  werte:
+    art: Steuer
+    von:
+      beispiel: org_finanzamt
+    bescheid_vom: '2025-08-26'
+    betrifft:
+      beispiel: steuer_2024
+    betrag:
+      betrag: -298.0
+      waehrung: EUR
+- typ: basis:organisation
+  schluessel: org_tierschutz
+  werte:
+    name: Tierschutzverein Hafenstadt e. V.
+    art: Verein
+- typ: finanzen:steuerjahr
+  schluessel: steuer_2025
+  werte:
+    jahr: '2025'
+- typ: finanzen:steuernachweis
+  schluessel: spende_2025
+  werte:
+    art: Spendenquittung
+    steuerjahr:
+      beispiel: steuer_2025
+    von:
+      beispiel: org_tierschutz
+    betrag:
+      betrag: 150.0
+      waehrung: EUR
+    ausgestellt_am: '2026-01-15'
+luecken: []
+testfragen:
+- frage: Wann kommt die Betriebsprüfung und was muss ich vorbereiten?
+  treffer:
+  - k3-03
+- frage: Musste ich für 2024 Steuern nachzahlen?
+  treffer:
+  - k3-02
+- frage: Habe ich eine Spendenquittung für 2025?
+  treffer:
+  - k3-04
+aehnlich:
+- - k3-01
+  - k3-02
+fallen:
+- - k3-02
+  - k3-03

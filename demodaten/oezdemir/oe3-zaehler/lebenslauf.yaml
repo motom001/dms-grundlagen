@@ -1,0 +1,105 @@
+# Ö3 · Zähler – Fotos am Zähler und Ablesebelege
+persona: oezdemir
+ding: Zählerstände im Haus Ulmenstraße 10
+zeitraum: 2024-12-31 bis 2026-01-08
+erzaehlung: Zum Jahresende fotografiert Herr Özdemir Hauptwasserzähler und Allgemeinstrom im Keller. Der Messdienst liest
+  die Heizkostenverteiler ab und hinterlässt einen Beleg. Bei Wohnung 2 gab es 2025 eine Zwischenablesung wegen des Mieterwechsels.
+mappen:
+- typ: haus:immobilie
+  schluessel: imm_haus_a
+  werte:
+    bezeichnung: Haus A Ulmenstraße 10
+    art: Eigentum
+    strasse: Ulmenstraße
+    hausnummer: '10'
+    plz: '34567'
+    ort: Ahornfeld
+    baujahr: '1972'
+    wohnflaeche: 210
+- typ: haus:zaehlerstand
+  schluessel: z_wasser_2024
+  werte:
+    immobilie:
+      beispiel: imm_haus_a
+    zaehlerart: Wasser
+    zaehlernummer: 9WAS-118204
+    abgelesen_am: '2024-12-31'
+    stand: 4812.4
+    einheit: m³
+- typ: haus:zaehlerstand
+  schluessel: z_strom_2024
+  werte:
+    immobilie:
+      beispiel: imm_haus_a
+    zaehlerart: Strom
+    zaehlernummer: 1ESY-7731902
+    abgelesen_am: '2024-12-31'
+    stand: 21447
+    einheit: kWh
+- typ: haus:zaehlerstand
+  schluessel: z_wasser_2025
+  werte:
+    immobilie:
+      beispiel: imm_haus_a
+    zaehlerart: Wasser
+    zaehlernummer: 9WAS-118204
+    abgelesen_am: '2025-12-31'
+    stand: 5061.9
+    einheit: m³
+- typ: haus:zaehlerstand
+  schluessel: z_strom_2025
+  werte:
+    immobilie:
+      beispiel: imm_haus_a
+    zaehlerart: Strom
+    zaehlernummer: 1ESY-7731902
+    abgelesen_am: '2025-12-31'
+    stand: 22489
+    einheit: kWh
+- typ: vermietung:mietobjekt
+  schluessel: haus_a
+  werte:
+    bezeichnung: Haus A Ulmenstraße 10
+    art: Mehrfamilienhaus
+    immobilie:
+      beispiel: imm_haus_a
+- typ: vermietung:nebenkostenabrechnung
+  schluessel: nk_2024
+  werte:
+    mietobjekt:
+      beispiel: haus_a
+    jahr: '2024'
+- typ: vermietung:nebenkostenabrechnung
+  schluessel: nk_2025
+  werte:
+    mietobjekt:
+      beispiel: haus_a
+    jahr: '2025'
+- typ: haus:zaehlerstand
+  schluessel: z_gas_2026
+  werte:
+    immobilie:
+      beispiel: imm_haus_a
+    zaehlerart: Gas
+    zaehlernummer: 7 GZ 0041 1822
+    abgelesen_am: '2026-01-02'
+    stand: 48211.4
+    einheit: m³
+luecken: []
+testfragen:
+- frage: Wie viel Wasser hat Haus A 2025 verbraucht?
+  treffer:
+  - oe3-01
+  - oe3-03
+  warum: Differenz 5.061,9 − 4.812,4 = 249,5 m³ – passt zur Wasserabrechnung (Ö2).
+- frage: Gab es beim Auszug von Neumann eine Zwischenablesung?
+  treffer:
+  - oe3-06
+aehnlich:
+- - oe3-01
+  - oe3-03
+- - oe3-05
+  - oe3-06
+fallen:
+- - oe3-01
+  - oe3-02

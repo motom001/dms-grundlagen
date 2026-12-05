@@ -1,0 +1,113 @@
+# Ö5 · Grundsteuer – Bescheid, Einspruch und Erlass
+persona: oezdemir
+ding: Grundsteuerwert Haus A, Ulmenstraße 10
+zeitraum: 2025-03-12 bis 2026-07-01
+erzaehlung: Herr Özdemir hält die Wohnfläche im Grundsteuerwertbescheid für falsch und legt Einspruch ein; das Finanzamt ändert
+  den Bescheid. Für die leerstehende Wohnung beantragt er bei der Stadt einen Teilerlass.
+mappen:
+- typ: basis:organisation
+  schluessel: org_finanzamt_af
+  werte:
+    name: Finanzamt Ahornfeld
+    art: Behörde
+- typ: basis:organisation
+  schluessel: org_stadt
+  werte:
+    name: Stadt Ahornfeld – Steueramt
+    art: Behörde
+- typ: basis:person
+  schluessel: person_oezdemir
+  werte:
+    vorname: Kemal
+    nachname: Özdemir
+    beziehung: Familie
+- typ: aemter:bescheid
+  schluessel: gw_2025
+  werte:
+    art: Grundsteuer
+    von:
+      beispiel: org_finanzamt_af
+    an:
+      beispiel: person_oezdemir
+    aktenzeichen: 999/123/45678
+    bescheid_vom: '2025-03-12'
+    gilt_ab: '2025-01-01'
+    einspruch_bis: '2025-04-14'
+    status: Einspruch eingelegt
+- typ: aemter:widerspruch
+  schluessel: einspruch_gw
+  werte:
+    art: Einspruch beim Finanzamt
+    bescheid:
+      beispiel: gw_2025
+    eingelegt_am: '2025-04-02'
+    status: entschieden
+    ergebnis: abgeholfen
+- typ: aemter:bescheid
+  schluessel: gw_2025_neu
+  werte:
+    art: Grundsteuer
+    von:
+      beispiel: org_finanzamt_af
+    an:
+      beispiel: person_oezdemir
+    aktenzeichen: 999/123/45678
+    bescheid_vom: '2025-06-30'
+    gilt_ab: '2025-01-01'
+    aendert:
+      beispiel: gw_2025
+    status: geprüft – in Ordnung
+- typ: aemter:antrag
+  schluessel: antrag_erlass
+  werte:
+    behoerde:
+      beispiel: org_stadt
+    art: Sonstiges
+    an:
+      beispiel: person_oezdemir
+    gestellt_am: '2026-03-20'
+    aktenzeichen: GrSt-E 2025/0417
+    status: bewilligt
+- typ: aemter:bescheid
+  schluessel: erlass_2025
+  werte:
+    art: Grundsteuer
+    von:
+      beispiel: org_stadt
+    an:
+      beispiel: person_oezdemir
+    aktenzeichen: GrSt-E 2025/0417
+    bescheid_vom: '2026-07-01'
+    betrag:
+      betrag: 86.4
+      waehrung: EUR
+    antrag:
+      beispiel: antrag_erlass
+- typ: haus:immobilie
+  schluessel: imm_haus_a
+  werte:
+    bezeichnung: Mehrfamilienhaus Ulmenstraße 10
+    art: Eigentum
+    strasse: Ulmenstraße
+    hausnummer: '10'
+    plz: '34567'
+    ort: Ahornfeld
+    baujahr: '1964'
+    wohnflaeche: 284
+    grundstueck: 640
+    eigentuemer_person:
+      beispiel: person_oezdemir
+luecken: []
+testfragen:
+- frage: Hat der Einspruch gegen die Grundsteuer geklappt?
+  treffer:
+  - oe5-03
+  auch_gut:
+  - oe5-02
+- frage: Wie viel Grundsteuer wurde wegen Leerstand erlassen?
+  treffer:
+  - oe5-05
+aehnlich:
+- - oe5-01
+  - oe5-03
+fallen: []

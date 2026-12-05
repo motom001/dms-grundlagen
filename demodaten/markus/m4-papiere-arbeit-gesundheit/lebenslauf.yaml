@@ -1,0 +1,492 @@
+# M4 · Papiere, Arbeit und Gesundheit
+persona: winkler
+ding: Ausweise und Urkunden, Arbeitsverhältnis bei Technova, Rücken, Impfungen, Vorsorge, Steuer-Nachweise
+zeitraum: 1981-04-22 bis 2026-10-15
+erzaehlung: 'Der „Ordner Persönliches“ von Markus: Ausweise, Urkunden, Steuer-ID, der Job als Systembetreuer bei Technova
+  mit Bildschirm-Vorsorge und Lohnsteuerbescheinigungen, eine Rückenblockade mit Krankmeldung und Physiotherapie, Impfungen
+  vor einer Reise, Riester-Vertrag und Renteninformation.'
+mappen:
+- typ: basis:person
+  schluessel: person_markus
+  werte:
+    vorname: Markus
+    nachname: Winkler
+    beziehung: Familie
+- typ: basis:person
+  schluessel: person_anja
+  werte:
+    vorname: Anja
+    nachname: Winkler
+    beziehung: Familie
+- typ: basis:organisation
+  schluessel: org_standesamt
+  werte:
+    name: Stadt Ahornfeld – Standesamt und Bürgerbüro
+    art: Behörde
+- typ: basis:organisation
+  schluessel: org_technova
+  werte:
+    name: Technova Systemhaus GmbH
+    art: Arbeitgeber
+- typ: basis:organisation
+  schluessel: org_amd
+  werte:
+    name: AMD Arbeitsmedizinischer Dienst Mitte GmbH
+    art: Arzt/Praxis
+- typ: basis:organisation
+  schluessel: org_hollmann
+  werte:
+    name: Orthopädie am Markt, Dr. Hollmann
+    art: Arzt/Praxis
+- typ: basis:organisation
+  schluessel: org_sommerfeld
+  werte:
+    name: Hausarztpraxis Dr. Sommerfeld
+    art: Arzt/Praxis
+- typ: basis:organisation
+  schluessel: org_physio
+  werte:
+    name: Physio Ahornfeld
+    art: Arzt/Praxis
+- typ: basis:organisation
+  schluessel: org_kerner
+  werte:
+    name: Zahnarztpraxis Kerner
+    art: Arzt/Praxis
+- typ: basis:organisation
+  schluessel: org_kasse
+  werte:
+    name: Gesundkasse Nord
+    art: Versicherung
+- typ: basis:organisation
+  schluessel: org_rente
+  werte:
+    name: Rentenversicherung Mitte
+    art: Behörde
+- typ: basis:organisation
+  schluessel: org_lebensvers
+  werte:
+    name: Lindgrün Lebensversicherung AG
+    art: Versicherung
+- typ: basis:organisation
+  schluessel: org_steueramt
+  werte:
+    name: Bundessteueramt Mitte
+    art: Behörde
+- typ: basis:organisation
+  schluessel: org_akademie
+  werte:
+    name: Weiterbildungsakademie Hafenstadt
+    art: Sonstige
+- typ: basis:organisation
+  schluessel: org_landkreis
+  werte:
+    name: Landkreis Ahornfeld – Bußgeldstelle
+    art: Behörde
+- typ: aemter:ausweis
+  schluessel: perso_markus
+  werte:
+    art: Personalausweis
+    person_verweis:
+      beispiel: person_markus
+    nummer: L01X00T47
+    behoerde:
+      beispiel: org_standesamt
+    ausgestellt_am: '2021-05-10'
+    ende: '2031-05-09'
+- typ: aemter:ausweis
+  schluessel: fs_markus
+  werte:
+    art: Führerschein
+    person_verweis:
+      beispiel: person_markus
+    nummer: B072RRE2I55
+    behoerde:
+      beispiel: org_landkreis
+    ausgestellt_am: '2019-09-02'
+    ende: '2034-09-01'
+    klassen: AM, B, BE, L
+- typ: aemter:urkunde
+  schluessel: geburt_markus
+  werte:
+    art: Geburtsurkunde
+    personen:
+      beispiel: person_markus
+    ereignis_am: '1981-04-22'
+    ort: Ahornfeld
+    stelle:
+      beispiel: org_standesamt
+    registernummer: G 377/1981
+- typ: aemter:urkunde
+  schluessel: heirat
+  werte:
+    art: Heiratsurkunde
+    personen:
+      beispiel: person_markus
+    ereignis_am: '2012-06-16'
+    ort: Ahornfeld
+    stelle:
+      beispiel: org_standesamt
+    registernummer: E 58/2012
+    ausgestellt_am: '2012-06-16'
+- typ: aemter:bescheinigung
+  schluessel: idnr_markus
+  werte:
+    art: Steuer-Identifikationsnummer
+    person_verweis:
+      beispiel: person_markus
+    nummer: 99 999 999 991
+    behoerde:
+      beispiel: org_steueramt
+    ausgestellt_am: '2008-08-14'
+- typ: aemter:bescheinigung
+  schluessel: rvnr_markus
+  werte:
+    art: Rentenversicherungsnummer
+    person_verweis:
+      beispiel: person_markus
+    nummer: 99 220481 W 999
+    behoerde:
+      beispiel: org_rente
+    ausgestellt_am: '2000-09-01'
+- typ: haushalt:arbeitsverhaeltnis
+  schluessel: job_technova
+  werte:
+    arbeitgeber:
+      beispiel: org_technova
+    person_verweis:
+      beispiel: person_markus
+    taetigkeit: Systembetreuer
+    beginn: '2018-04-01'
+- typ: haushalt:arbeitsmedizin
+  schluessel: g37_2023
+  werte:
+    person_verweis:
+      beispiel: person_markus
+    arbeitsverhaeltnis:
+      beispiel: job_technova
+    datum: '2023-03-14'
+    arzt:
+      beispiel: org_amd
+    anlass: Bildschirmarbeit
+    art: Angebotsvorsorge
+    naechste_vorsorge: '2026-03-01'
+- typ: haushalt:arbeitsmedizin
+  schluessel: g37_2026
+  werte:
+    person_verweis:
+      beispiel: person_markus
+    arbeitsverhaeltnis:
+      beispiel: job_technova
+    datum: '2026-03-10'
+    arzt:
+      beispiel: org_amd
+    anlass: Bildschirmarbeit
+    art: Angebotsvorsorge
+    naechste_vorsorge: '2029-03-01'
+- typ: finanzen:steuerjahr
+  schluessel: steuer_2024
+  werte:
+    jahr: '2024'
+- typ: finanzen:steuerjahr
+  schluessel: steuer_2025
+  werte:
+    jahr: '2025'
+- typ: finanzen:steuernachweis
+  schluessel: lstb_2024
+  werte:
+    art: Lohnsteuerbescheinigung
+    steuerjahr:
+      beispiel: steuer_2024
+    person_verweis:
+      beispiel: person_markus
+    von:
+      beispiel: org_technova
+    bruttolohn:
+      betrag: 58200.0
+      waehrung: EUR
+    ausgestellt_am: '2025-02-10'
+- typ: finanzen:steuernachweis
+  schluessel: lstb_2025
+  werte:
+    art: Lohnsteuerbescheinigung
+    steuerjahr:
+      beispiel: steuer_2025
+    person_verweis:
+      beispiel: person_markus
+    von:
+      beispiel: org_technova
+    bruttolohn:
+      betrag: 60120.0
+      waehrung: EUR
+    ausgestellt_am: '2026-02-11'
+- typ: finanzen:steuernachweis
+  schluessel: kv_2025
+  werte:
+    art: Beitragsbescheinigung
+    steuerjahr:
+      beispiel: steuer_2025
+    person_verweis:
+      beispiel: person_markus
+    von:
+      beispiel: org_kasse
+    betrag:
+      betrag: 4987.2
+      waehrung: EUR
+    ausgestellt_am: '2026-01-28'
+- typ: finanzen:steuernachweis
+  schluessel: riester_2025
+  werte:
+    art: Altersvorsorge
+    steuerjahr:
+      beispiel: steuer_2025
+    person_verweis:
+      beispiel: person_markus
+    von:
+      beispiel: org_lebensvers
+    betrag:
+      betrag: 1925.0
+      waehrung: EUR
+    ausgestellt_am: '2026-02-05'
+- typ: haushalt:vorsorge
+  schluessel: riester
+  werte:
+    art: Riester
+    anbieter:
+      beispiel: org_lebensvers
+    vertragsnummer: RV-48 221 903
+    person_verweis:
+      beispiel: person_markus
+    beginn: '2011-12-01'
+- typ: haushalt:vorsorge
+  schluessel: grv
+  werte:
+    art: gesetzliche Rente
+    anbieter:
+      beispiel: org_rente
+    vertragsnummer: 99 220481 W 999
+    person_verweis:
+      beispiel: person_markus
+- typ: haushalt:bildung
+  schluessel: kurs_netz
+  werte:
+    person_verweis:
+      beispiel: person_markus
+    art: Kurs
+    einrichtung:
+      beispiel: org_akademie
+    von: '2025-09-15'
+    bis: '2025-11-21'
+    abschluss: Zertifikat „Netzwerksicherheit für Administratoren“
+    steuerjahr:
+      beispiel: steuer_2025
+- typ: gesundheit:behandlungsfall
+  schluessel: fall_ruecken
+  werte:
+    person_verweis:
+      beispiel: person_markus
+    bezeichnung: Lumbago (Hexenschuss)
+    icd: M54.5
+    fachgebiet: Orthopädie
+    praxis:
+      beispiel: org_hollmann
+    festgestellt_am: '2025-01-20'
+    status: abgeschlossen
+    abgeschlossen_am: '2025-03-07'
+- typ: gesundheit:arbeitsunfaehigkeit
+  schluessel: au_2025_1
+  werte:
+    person_verweis:
+      beispiel: person_markus
+    beginn: '2025-01-20'
+    ende: '2025-01-24'
+    bescheinigung: Erstbescheinigung
+    arbeitsunfall: false
+    arzt:
+      beispiel: org_hollmann
+    behandlungsfall:
+      beispiel: fall_ruecken
+    arbeitsverhaeltnis:
+      beispiel: job_technova
+- typ: gesundheit:arbeitsunfaehigkeit
+  schluessel: au_2025_2
+  werte:
+    person_verweis:
+      beispiel: person_markus
+    beginn: '2025-01-25'
+    ende: '2025-01-31'
+    bescheinigung: Folgebescheinigung
+    arbeitsunfall: false
+    arzt:
+      beispiel: org_hollmann
+    behandlungsfall:
+      beispiel: fall_ruecken
+    arbeitsverhaeltnis:
+      beispiel: job_technova
+- typ: gesundheit:arbeitsunfaehigkeit
+  schluessel: au_2024
+  werte:
+    person_verweis:
+      beispiel: person_markus
+    beginn: '2024-02-12'
+    ende: '2024-02-16'
+    bescheinigung: Erstbescheinigung
+    arbeitsunfall: false
+    arzt:
+      beispiel: org_sommerfeld
+    arbeitsverhaeltnis:
+      beispiel: job_technova
+- typ: gesundheit:therapie
+  schluessel: physio_ruecken
+  werte:
+    behandlungsfall:
+      beispiel: fall_ruecken
+    art: Physiotherapie
+    bezeichnung: Krankengymnastik
+    verordnet_von:
+      beispiel: org_hollmann
+    beginn: '2025-02-03'
+    ende: '2025-03-07'
+    einheiten: 6
+    status: abgeschlossen
+- typ: gesundheit:gesundheitspass
+  schluessel: impfpass_markus
+  werte:
+    person_verweis:
+      beispiel: person_markus
+    art: Impfpass
+    letzter_eintrag_am: '2026-04-28'
+- typ: gesundheit:gesundheitspass
+  schluessel: bonusheft
+  werte:
+    person_verweis:
+      beispiel: person_markus
+    art: Zahn-Bonusheft
+    letzter_eintrag_am: '2026-10-15'
+    naechster_termin: '2027-04-01'
+- typ: gesundheit:gesundheitspass
+  schluessel: organspende
+  werte:
+    person_verweis:
+      beispiel: person_markus
+    art: Organspendeausweis
+    ausgestellt_am: '2020-01-10'
+- typ: gesundheit:impfung
+  schluessel: tetanus_2026
+  werte:
+    person_verweis:
+      beispiel: person_markus
+    gegen: Tetanus
+    datum: '2026-03-24'
+    impfstoff: Tdap-Kombinationsimpfstoff
+    naechste_auffrischung: '2036-03-01'
+    gesundheitspass:
+      beispiel: impfpass_markus
+- typ: gesundheit:impfung
+  schluessel: fsme_1
+  werte:
+    person_verweis:
+      beispiel: person_markus
+    gegen: FSME
+    datum: '2026-03-24'
+    gesundheitspass:
+      beispiel: impfpass_markus
+- typ: gesundheit:impfung
+  schluessel: fsme_2
+  werte:
+    person_verweis:
+      beispiel: person_markus
+    gegen: FSME
+    datum: '2026-04-28'
+    naechste_auffrischung: '2027-01-15'
+    gesundheitspass:
+      beispiel: impfpass_markus
+- typ: aemter:bescheid
+  schluessel: bussgeld
+  werte:
+    art: Bußgeld
+    von:
+      beispiel: org_landkreis
+    an:
+      beispiel: person_markus
+    aktenzeichen: VOW 2026-114 552
+    bescheid_vom: '2026-06-03'
+    betrag:
+      betrag: -128.5
+      waehrung: EUR
+    einspruch_bis: '2026-06-17'
+    status: Einspruch eingelegt
+- typ: aemter:widerspruch
+  schluessel: einspruch_bussgeld
+  werte:
+    art: Widerspruch
+    bescheid:
+      beispiel: bussgeld
+    eingelegt_am: '2026-06-12'
+    status: entschieden
+    ergebnis: abgeholfen
+- typ: gesundheit:arbeitsunfaehigkeit
+  schluessel: au_2026
+  werte:
+    person_verweis:
+      beispiel: person_markus
+    beginn: '2026-09-21'
+    ende: '2026-09-23'
+    bescheinigung: Erstbescheinigung
+    arzt:
+      beispiel: org_sommerfeld
+    arbeitsverhaeltnis:
+      beispiel: job_technova
+- typ: aemter:ausweis
+  schluessel: pass_markus
+  werte:
+    art: Reisepass
+    person_verweis:
+      beispiel: person_markus
+    nummer: C01X04P22
+    behoerde:
+      beispiel: org_standesamt
+    ausgestellt_am: '2017-07-03'
+    ende: '2027-07-02'
+# Rechnungen als eigene Mappe mit Verweis (Thomas, 1.12.2026)
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_m4_22
+  werte:
+    von: {beispiel: org_physio}
+    datum: '2025-03-07'
+    gehoert_zu: {beispiel: physio_ruecken}
+luecken: []
+testfragen:
+- frage: Wann läuft mein Perso ab?
+  treffer:
+  - m4-01
+- frage: Wo ist unsere Heiratsurkunde?
+  treffer:
+  - m4-04
+  warum: Im Dokument steht „Eheurkunde“.
+- frage: Wie viel habe ich 2025 brutto verdient?
+  treffer:
+  - m4-11
+- frage: Wann muss ich wieder zur Bildschirm-Untersuchung?
+  treffer:
+  - m4-09
+- frage: Wann brauche ich die nächste Zecken-Impfung?
+  treffer:
+  - m4-24
+  auch_gut:
+  - m4-23
+- frage: Wie ist das mit dem Blitzer ausgegangen?
+  treffer:
+  - m4-30
+aehnlich:
+- - m4-08
+  - m4-09
+- - m4-10
+  - m4-11
+- - m4-18
+  - m4-19
+fallen:
+- - m4-15
+  - m4-07
+- - m4-14
+  - m4-28

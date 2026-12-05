@@ -1,0 +1,39 @@
+# Ö7 · Oldtimer – alter Fahrzeugbrief, Oldtimer-Gutachten nach § 23 StVZO und neue Zulassung mit H-Kennzeichen
+# Anlass: registry #279 (Mappentypen Gutachten / Abnahme und Fahrzeugpapiere).
+persona: oezdemir
+ding: Vela Coupé 1600, Baujahr 1979, AF-KÖ 79H
+zeitraum: 1979-04-23 bis 2025-06-12
+erzaehlung: Herr Özdemir hat das Coupé seines Vaters übernommen. Der alte Fahrzeugbrief von 1979 liegt noch im Ordner.
+  2025 lässt er das Auto als Oldtimer begutachten und mit H-Kennzeichen zulassen; dafür bekommt er eine neue
+  Zulassungsbescheinigung Teil I.
+mappen:
+- typ: basis:organisation
+  schluessel: org_pruefdienst_oe
+  werte:
+    name: Prüfdienst Mitte, Prüfstelle Ahornfeld
+    art: Sonstige
+- typ: fahrzeuge:fahrzeug
+  schluessel: fahrzeug_oldtimer
+  werte:
+    bezeichnung: Vela Coupé 1600
+    art: Pkw
+    kennzeichen: AF-KÖ 79H
+    fin: '1290412345678'
+    erstzulassung: '1979-04-23'
+    hu_faellig: '2027-06-30'
+# Eigene Mappe ihres Typs mit Verweis statt Dokument der übergeordneten Mappe (1.12.2026)
+- typ: fahrzeuge:fahrzeugpapiere
+  schluessel: fp_oe7_01
+  werte:
+    fahrzeug: {beispiel: fahrzeug_oldtimer}
+    art: Fahrzeugbrief (bis 2005)
+- typ: fahrzeuge:gutachten
+  schluessel: ga_oe7_02
+  werte:
+    fahrzeug: {beispiel: fahrzeug_oldtimer}
+    art: § 23 StVZO (Oldtimer)
+- typ: fahrzeuge:zulassungsbescheinigung
+  schluessel: zb_oe7_03
+  werte:
+    fahrzeug: {beispiel: fahrzeug_oldtimer}
+    teil: Teil I

@@ -1,0 +1,59 @@
+# J2 · Ferienjob
+persona: jonas
+ding: Ferienjob im Kiosk am Freibad, Sommer 2026
+zeitraum: 2026-06-15 bis 2026-08-31
+erzaehlung: Jonas jobbt in den Sommerferien im Kiosk des Freibads. Der Vertrag braucht die Unterschrift der Eltern, die Abrechnung
+  kommt am Ende.
+mappen:
+- typ: basis:organisation
+  schluessel: org_kraus
+  werte:
+    name: Kiosk am Sonnenbad, Inh. Monika Kraus
+    art: Arbeitgeber
+- typ: basis:person
+  schluessel: person_jonas
+  werte:
+    vorname: Jonas
+    nachname: Becker
+    beziehung: Familie
+- typ: haushalt:arbeitsverhaeltnis
+  schluessel: job_kiosk
+  werte:
+    arbeitgeber:
+      beispiel: org_kraus
+    person_verweis:
+      beispiel: person_jonas
+    taetigkeit: Aushilfe Verkauf (Ferienjob)
+    beginn: '2026-07-06'
+    ende: '2026-08-14'
+- typ: basis:organisation
+  schluessel: org_weiss
+  werte:
+    name: Dr. Weiß, Ärztin für Allgemeinmedizin
+    art: Arzt/Praxis
+- typ: haushalt:arbeitsmedizin
+  schluessel: jaz_jonas
+  werte:
+    person_verweis:
+      beispiel: person_jonas
+    arbeitsverhaeltnis:
+      beispiel: job_kiosk
+    datum: '2026-06-22'
+    arzt:
+      beispiel: org_weiss
+    anlass: Sonstiges
+    anlass_text: Erstuntersuchung nach § 32 JArbSchG
+    art: Pflichtvorsorge
+luecken: []
+testfragen:
+- frage: Wie viel hat Jonas im Ferienjob verdient?
+  treffer:
+  - j2-02
+- frage: Haben wir den Arbeitsvertrag vom Kiosk unterschrieben?
+  treffer:
+  - j2-01
+- frage: War Jonas vor dem Ferienjob beim Arzt?
+  treffer:
+  - j2-03
+aehnlich: []
+fallen: []

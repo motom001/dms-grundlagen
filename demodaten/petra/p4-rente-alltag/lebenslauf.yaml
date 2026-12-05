@@ -1,0 +1,108 @@
+# P4 · Rente und Alltag
+persona: lange
+ding: Rente und Hausnotruf der Mutter
+zeitraum: 2024-06-11 bis 2026-06-12
+erzaehlung: Jedes Jahr kommt die Rentenanpassung. Nach dem Sturz bekommt die Mutter einen Hausnotruf; die Rechnungen reicht
+  Petra bei der Pflegekasse ein.
+mappen:
+- typ: basis:organisation
+  schluessel: org_rentenkasse
+  werte:
+    name: Rentenkasse Nord
+    art: Behörde
+- typ: basis:organisation
+  schluessel: org_helferhand
+  werte:
+    name: Helferhand Hausnotruf e. V.
+    art: Sonstige
+    telefon: 01234 6500
+- typ: basis:person
+  schluessel: person_mutter
+  werte:
+    vorname: Gertrud
+    nachname: Lange
+    beziehung: Familie
+- typ: haushalt:vorsorge
+  schluessel: rente_mutter
+  werte:
+    art: gesetzliche Rente
+    anbieter:
+      beispiel: org_rentenkasse
+    person_verweis:
+      beispiel: person_mutter
+- typ: vertraege:vertrag
+  schluessel: vertrag_hausnotruf
+  werte:
+    bezeichnung: Hausnotruf Mutter
+    von:
+      beispiel: org_helferhand
+    art:
+      vorgabe: sonstiges
+    vertragsnummer: HN-24-0712
+    beginn: '2024-12-05'
+    verlaengerung: läuft unbefristet weiter
+    kuendigungsfrist:
+      anzahl: 1
+      einheit: monate
+    kuendigung_zum: Monatsende
+    betrag:
+      betrag: 29.9
+      waehrung: EUR
+    zahlweise: monatlich
+- typ: basis:organisation
+  schluessel: org_standesamt_berg
+  werte:
+    name: Standesamt Bergstedt
+    art: Behörde
+- typ: basis:person
+  schluessel: person_vater
+  werte:
+    vorname: Walter
+    nachname: Lange
+    beziehung: Familie
+- typ: aemter:urkunde
+  schluessel: sterbe_vater
+  werte:
+    art: Sterbeurkunde
+    personen:
+      beispiel: person_vater
+    ereignis_am: '2019-11-03'
+    ort: Bergstedt
+    stelle:
+      beispiel: org_standesamt_berg
+    registernummer: S 141/2019
+    ausgestellt_am: '2019-11-06'
+# Rechnungen als eigene Mappe mit Verweis (Thomas, 1.12.2026)
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_p4_05
+  werte:
+    von: {beispiel: org_helferhand}
+    datum: '2025-01-03'
+    gehoert_zu: {beispiel: vertrag_hausnotruf}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_p4_06
+  werte:
+    von: {beispiel: org_helferhand}
+    datum: '2025-07-02'
+    gehoert_zu: {beispiel: vertrag_hausnotruf}
+luecken: []
+testfragen:
+- frage: Wie viel Rente bekommt Mutter jetzt?
+  treffer:
+  - p4-03
+- frage: Wer wird beim Hausnotruf angerufen?
+  treffer:
+  - p4-04
+- frage: Zahlt die Pflegekasse etwas zum Notrufknopf?
+  treffer:
+  - p4-04
+  auch_gut:
+  - p4-05
+  - p4-06
+  warum: Im Dokument „Hausnotruf“ und „Funkfinger“, nicht „Notrufknopf“.
+aehnlich:
+- - p4-01
+  - p4-02
+- - p4-05
+  - p4-06
+fallen: []

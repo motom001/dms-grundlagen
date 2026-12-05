@@ -1,0 +1,153 @@
+# K1 · Kunde Agentur – Angebot, Bestellung, Rechnung, Mahnung, Gutschrift
+persona: vogt
+ding: Kundenbeziehung zur Pixelwerk Agentur GmbH
+zeitraum: 2024-02-01 bis 2025-09-08
+erzaehlung: 'Katrin arbeitet seit 2024 mit einem Rahmenvertrag für die Agentur Pixelwerk. Drei Projekte: Logo für eine Bäckerei
+  (Abschlag und Schluss), Illustrationen für einen Jahresbericht (Auftrag nur telefonisch – Lücke) und eine Frühjahrskampagne
+  mit Gutschrift, verspäteter Zahlung und Nachtrag.'
+mappen:
+- typ: basis:organisation
+  schluessel: org_vogt
+  werte:
+    name: Katrin Vogt Grafikdesign
+    art: Sonstige
+    eigene_organisation: true
+    ustid: DE999999988
+    iban: DE49 1234 5678 0000 7110 17
+- typ: basis:organisation
+  schluessel: org_pixelwerk
+  werte:
+    name: Pixelwerk Agentur GmbH
+    art: Kunde
+    ustid: DE999999989
+- typ: vertraege:vertrag
+  schluessel: rv_pixelwerk
+  werte:
+    bezeichnung: Rahmenvertrag Pixelwerk
+    von:
+      beispiel: org_pixelwerk
+    an:
+      beispiel: org_vogt
+    art:
+      vorgabe: sonstiges
+    vertragsnummer: RV-2024-08
+    beginn: '2024-02-01'
+    mindestlaufzeit:
+      anzahl: 12
+      einheit: monate
+    verlaengerung: verlängert sich um
+    verlaengerung_um:
+      anzahl: 12
+      einheit: monate
+    kuendigungsfrist:
+      anzahl: 3
+      einheit: monate
+    kuendigung_zum: Jahresende
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_2024_011
+  werte:
+    von:
+      beispiel: org_vogt
+    an:
+      beispiel: org_pixelwerk
+    rechnungsnummer: RE-2024-011
+    betrag: 2261.0
+    gehoert_zu:
+      beispiel: rv_pixelwerk
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_2024_014
+  werte:
+    von:
+      beispiel: org_vogt
+    an:
+      beispiel: org_pixelwerk
+    rechnungsnummer: RE-2024-014
+    betrag: 2261.0
+    gehoert_zu:
+      beispiel: rv_pixelwerk
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_2024_019
+  werte:
+    von:
+      beispiel: org_vogt
+    an:
+      beispiel: org_pixelwerk
+    rechnungsnummer: RE-2024-019
+    betrag: 2856.0
+    gehoert_zu:
+      beispiel: rv_pixelwerk
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_2025_003
+  werte:
+    von:
+      beispiel: org_vogt
+    an:
+      beispiel: org_pixelwerk
+    rechnungsnummer: RE-2025-003
+    betrag: 2380.0
+    gehoert_zu:
+      beispiel: rv_pixelwerk
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_2025_008
+  werte:
+    von:
+      beispiel: org_vogt
+    an:
+      beispiel: org_pixelwerk
+    rechnungsnummer: RE-2025-008
+    betrag: 2975.0
+    gehoert_zu:
+      beispiel: rv_pixelwerk
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_2025_012
+  werte:
+    von:
+      beispiel: org_vogt
+    an:
+      beispiel: org_pixelwerk
+    rechnungsnummer: RE-2025-012
+    betrag: 708.05
+    gehoert_zu:
+      beispiel: rv_pixelwerk
+luecken:
+- fehlt: Bestellung/Auftrag zur Rechnung RE-2024-019 (Illustrationen Jahresbericht)
+  mappe: re_2024_019
+  warum_wichtig: Bei einer Betriebsprüfung soll zu jeder Ausgangsrechnung nachvollziehbar sein, wer was beauftragt hat.
+  hinweis_fuer_menschen: Zur Rechnung RE-2024-019 gibt es keine Bestellung, nur das Angebot. Die bestätigende E-Mail vom 09.09.2024
+    gehört dazu – kannst du sie ablegen?
+testfragen:
+- frage: Welche Kundenrechnung ist noch offen?
+  treffer:
+  - k1-13
+  auch_gut:
+  - k1-12
+  warum: Stand Juli 2025; inzwischen bezahlt (Feld zahlungseingang_am).
+- frage: Was habe ich Pixelwerk gutgeschrieben?
+  treffer:
+  - k1-11
+- frage: Wie hoch ist mein Stundensatz bei Pixelwerk?
+  treffer:
+  - k1-01
+  auch_gut:
+  - k1-14
+- frage: Wie viel habe ich mit dem Bäckerei-Logo verdient?
+  treffer:
+  - k1-04
+  - k1-05
+  auch_gut:
+  - k1-02
+- frage: Bis wann kann ich den Rahmenvertrag kündigen?
+  treffer:
+  - k1-01
+aehnlich:
+- - k1-04
+  - k1-05
+- - k1-03
+  - k1-09
+- - k1-02
+  - k1-08
+fallen:
+- - k1-10
+  - k1-11
+- - k1-06
+  - k1-07

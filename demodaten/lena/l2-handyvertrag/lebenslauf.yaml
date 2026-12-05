@@ -1,0 +1,167 @@
+# L2 · Handyvertrag – Vertrag → Rechnung → Kündigung
+persona: becker
+ding: Lenas Handyvertrag, Rufnummer 01234 9876543
+zeitraum: 2023-05-02 bis 2026-05-05
+erzaehlung: Lena schließt 2023 einen Handyvertrag bei Funkwelt mit 24 Monaten Laufzeit ab. 2025 steigt der Preis um 2 €. Nach
+  Ende der Mindestlaufzeit kündigt sie im März 2026; Funkwelt bestätigt und lockt mit einem Rabatt, Lena wechselt trotzdem
+  zu Netzstern und nimmt die Nummer mit.
+mappen:
+- typ: basis:organisation
+  schluessel: org_funkwelt
+  werte:
+    name: Funkwelt Mobil GmbH
+    art: Lieferant
+    kundennummer: 30-8841-22
+- typ: basis:organisation
+  schluessel: org_netzstern
+  werte:
+    name: Netzstern Telekom AG
+    art: Lieferant
+- typ: vertraege:vertrag
+  schluessel: vertrag_handy
+  werte:
+    bezeichnung: Handyvertrag Lena (Funkwelt)
+    von:
+      beispiel: org_funkwelt
+    art:
+      vorgabe: mobilfunk
+    vertragsnummer: FW-7730415
+    beginn: '2023-05-05'
+    mindestlaufzeit:
+      anzahl: 24
+      einheit: monate
+    verlaengerung: läuft unbefristet weiter
+    kuendigungsfrist:
+      anzahl: 1
+      einheit: monate
+    kuendigung_zum: jederzeit
+    gekuendigt_am: '2026-03-28'
+    kuendigung_bestaetigt_am: '2026-03-30'
+    vertragsende: '2026-05-04'
+    betrag:
+      betrag: 19.99
+      waehrung: EUR
+    zahlweise: monatlich
+- typ: vertraege:vertrag
+  schluessel: vertrag_handy_neu
+  werte:
+    bezeichnung: Handyvertrag Lena (Netzstern)
+    von:
+      beispiel: org_netzstern
+    art:
+      vorgabe: mobilfunk
+    vertragsnummer: NS-26-0049183
+    beginn: '2026-05-05'
+    verlaengerung: läuft unbefristet weiter
+    kuendigungsfrist:
+      anzahl: 1
+      einheit: monate
+    kuendigung_zum: jederzeit
+    betrag:
+      betrag: 12.99
+      waehrung: EUR
+    zahlweise: monatlich
+# Rechnungen als eigene Mappe mit Verweis (Thomas, 1.12.2026)
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_l2_03
+  werte:
+    von: {beispiel: org_funkwelt}
+    datum: '2025-05-06'
+    gehoert_zu: {beispiel: vertrag_handy}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_l2_04
+  werte:
+    von: {beispiel: org_funkwelt}
+    datum: '2025-06-06'
+    gehoert_zu: {beispiel: vertrag_handy}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_l2_05
+  werte:
+    von: {beispiel: org_funkwelt}
+    datum: '2025-07-06'
+    gehoert_zu: {beispiel: vertrag_handy}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_l2_06
+  werte:
+    von: {beispiel: org_funkwelt}
+    datum: '2025-08-06'
+    gehoert_zu: {beispiel: vertrag_handy}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_l2_07
+  werte:
+    von: {beispiel: org_funkwelt}
+    datum: '2025-09-06'
+    gehoert_zu: {beispiel: vertrag_handy}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_l2_08
+  werte:
+    von: {beispiel: org_funkwelt}
+    datum: '2025-10-06'
+    gehoert_zu: {beispiel: vertrag_handy}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_l2_09
+  werte:
+    von: {beispiel: org_funkwelt}
+    datum: '2025-11-06'
+    gehoert_zu: {beispiel: vertrag_handy}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_l2_10
+  werte:
+    von: {beispiel: org_funkwelt}
+    datum: '2025-12-06'
+    gehoert_zu: {beispiel: vertrag_handy}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_l2_11
+  werte:
+    von: {beispiel: org_funkwelt}
+    datum: '2026-01-06'
+    gehoert_zu: {beispiel: vertrag_handy}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_l2_12
+  werte:
+    von: {beispiel: org_funkwelt}
+    datum: '2026-02-06'
+    gehoert_zu: {beispiel: vertrag_handy}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_l2_13
+  werte:
+    von: {beispiel: org_funkwelt}
+    datum: '2026-03-06'
+    gehoert_zu: {beispiel: vertrag_handy}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_l2_14
+  werte:
+    von: {beispiel: org_funkwelt}
+    datum: '2026-04-06'
+    gehoert_zu: {beispiel: vertrag_handy}
+luecken: []
+testfragen:
+- frage: Wann endet mein alter Handyvertrag?
+  treffer:
+  - l2-16
+- frage: Warum war die Handyrechnung im August höher?
+  treffer:
+  - l2-06
+- frage: Habe ich das Angebot zum Bleiben angenommen?
+  treffer:
+  - l2-16
+  auch_gut:
+  - l2-17
+  - l2-18
+  warum: Nein – es folgt der Vertrag bei Netzstern.
+- frage: Seit wann zahle ich 19,99 € fürs Handy?
+  treffer:
+  - l2-02
+- frage: Wie lange bin ich beim neuen Handyvertrag gebunden?
+  treffer:
+  - l2-17
+aehnlich:
+- - l2-03
+  - l2-14
+- - l2-15
+  - l2-16
+fallen:
+- - l2-16
+  - l2-17
+- - l2-01
+  - l2-17

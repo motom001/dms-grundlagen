@@ -1,0 +1,257 @@
+# J3 · Gesundheit, Zahnspange und Führerschein mit 17
+persona: jonas
+ding: Impfungen, Zahnspange, Sportunfall, begleitetes Fahren
+zeitraum: 2010-04-01 bis 2026-10-30
+erzaehlung: 'Jonas bekommt seinen ersten Personalausweis und ein Schülerkonto. Er hat eine Zahnspange, verstaucht sich beim
+  Handball das Handgelenk und bereitet den Führerschein mit 17 vor: Erste Hilfe, Sehtest, Antrag. Nebenbei holt er Impfungen
+  nach.'
+mappen:
+- typ: basis:person
+  schluessel: person_jonas
+  werte:
+    vorname: Jonas
+    nachname: Becker
+    beziehung: Familie
+- typ: basis:organisation
+  schluessel: org_standesamt
+  werte:
+    name: Stadt Ahornfeld – Standesamt und Bürgerbüro
+    art: Behörde
+- typ: basis:organisation
+  schluessel: org_ahornbank
+  werte:
+    name: Ahornbank eG
+    art: Bank
+- typ: basis:organisation
+  schluessel: org_sommerfeld
+  werte:
+    name: Hausarztpraxis Dr. Sommerfeld
+    art: Arzt/Praxis
+- typ: basis:organisation
+  schluessel: org_kfo
+  werte:
+    name: Kieferorthopädie Dr. Brandes
+    art: Arzt/Praxis
+- typ: basis:organisation
+  schluessel: org_hollmann
+  werte:
+    name: Orthopädie am Markt, Dr. Hollmann
+    art: Arzt/Praxis
+- typ: basis:organisation
+  schluessel: org_physio
+  werte:
+    name: Physio Ahornfeld
+    art: Arzt/Praxis
+- typ: basis:organisation
+  schluessel: org_fs
+  werte:
+    name: Landkreis Ahornfeld – Führerscheinstelle
+    art: Behörde
+- typ: basis:organisation
+  schluessel: org_optik
+  werte:
+    name: Optik Klarblick
+    art: Lieferant
+- typ: basis:organisation
+  schluessel: org_erstehilfe
+  werte:
+    name: Hilfswerk Ahornfeld e. V. – Ausbildung
+    art: Verein
+- typ: aemter:ausweis
+  schluessel: perso_jonas
+  werte:
+    art: Personalausweis
+    person_verweis:
+      beispiel: person_jonas
+    nummer: L01X03K71
+    behoerde:
+      beispiel: org_standesamt
+    ausgestellt_am: '2026-03-23'
+    ende: '2032-03-22'
+- typ: finanzen:konto
+  schluessel: konto_jonas
+  werte:
+    bank:
+      beispiel: org_ahornbank
+    art: Girokonto
+    inhaber_verweis:
+      beispiel: person_jonas
+    iban: DE80 1234 5678 0012 9990 01
+    eroeffnet_am: '2024-03-14'
+- typ: finanzen:freistellungsauftrag
+  schluessel: fsa_jonas
+  werte:
+    bank:
+      beispiel: org_ahornbank
+    betrag:
+      betrag: 1000.0
+      waehrung: EUR
+    jahr: '2024'
+    person_verweis:
+      beispiel: person_jonas
+- typ: gesundheit:gesundheitspass
+  schluessel: impfpass_jonas
+  werte:
+    person_verweis:
+      beispiel: person_jonas
+    art: Impfpass
+    letzter_eintrag_am: '2026-05-12'
+- typ: gesundheit:gesundheitspass
+  schluessel: uheft_jonas
+  werte:
+    person_verweis:
+      beispiel: person_jonas
+    art: U-Heft
+    ausgestellt_am: '2010-03-14'
+    letzter_eintrag_am: '2016-04-19'
+- typ: gesundheit:impfung
+  schluessel: hpv_1
+  werte:
+    person_verweis:
+      beispiel: person_jonas
+    gegen: HPV
+    datum: '2025-11-04'
+    gesundheitspass:
+      beispiel: impfpass_jonas
+- typ: gesundheit:impfung
+  schluessel: hpv_2
+  werte:
+    person_verweis:
+      beispiel: person_jonas
+    gegen: HPV
+    datum: '2026-05-12'
+    gesundheitspass:
+      beispiel: impfpass_jonas
+- typ: gesundheit:behandlungsfall
+  schluessel: fall_kfo
+  werte:
+    person_verweis:
+      beispiel: person_jonas
+    bezeichnung: Zahnfehlstellung (KIG D4)
+    fachgebiet: Zahnmedizin
+    praxis:
+      beispiel: org_kfo
+    festgestellt_am: '2022-09-12'
+    status: in Behandlung
+- typ: gesundheit:therapie
+  schluessel: kfo_plan
+  werte:
+    behandlungsfall:
+      beispiel: fall_kfo
+    art: Hilfsmittel
+    bezeichnung: Feste Zahnspange (Multibracket)
+    verordnet_von:
+      beispiel: org_kfo
+    beginn: '2022-11-01'
+    status: läuft
+- typ: gesundheit:behandlungsfall
+  schluessel: fall_handgelenk
+  werte:
+    person_verweis:
+      beispiel: person_jonas
+    bezeichnung: Distorsion Handgelenk rechts
+    icd: S63.5
+    fachgebiet: Orthopädie
+    praxis:
+      beispiel: org_hollmann
+    festgestellt_am: '2026-01-17'
+    status: abgeschlossen
+    abgeschlossen_am: '2026-03-06'
+- typ: gesundheit:befund
+  schluessel: roentgen_handgelenk
+  werte:
+    art: Röntgen/MRT/CT
+    datum: '2026-01-17'
+    person_verweis:
+      beispiel: person_jonas
+    praxis:
+      beispiel: org_hollmann
+    behandlungsfall:
+      beispiel: fall_handgelenk
+- typ: gesundheit:therapie
+  schluessel: physio_handgelenk
+  werte:
+    behandlungsfall:
+      beispiel: fall_handgelenk
+    art: Physiotherapie
+    bezeichnung: Krankengymnastik
+    verordnet_von:
+      beispiel: org_hollmann
+    beginn: '2026-02-02'
+    ende: '2026-03-06'
+    einheiten: 6
+    status: abgeschlossen
+- typ: haushalt:bildung
+  schluessel: erstehilfe
+  werte:
+    person_verweis:
+      beispiel: person_jonas
+    art: Kurs
+    einrichtung:
+      beispiel: org_erstehilfe
+    von: '2026-09-12'
+    bis: '2026-09-12'
+    abschluss: Erste Hilfe für Führerscheinbewerber
+- typ: aemter:bescheinigung
+  schluessel: sehtest
+  werte:
+    art: Sonstige
+    person_verweis:
+      beispiel: person_jonas
+    behoerde:
+      beispiel: org_optik
+    ausgestellt_am: '2026-09-15'
+- typ: aemter:antrag
+  schluessel: antrag_bf17
+  werte:
+    behoerde:
+      beispiel: org_fs
+    art: Sonstiges
+    an:
+      beispiel: person_jonas
+    gestellt_am: '2026-09-28'
+    status: in Bearbeitung
+- typ: basis:organisation
+  schluessel: org_kirche
+  werte:
+    name: Ev. Kirchengemeinde Ahornfeld
+    art: Sonstige
+- typ: aemter:urkunde
+  schluessel: konfirmation
+  werte:
+    art: Konfirmation
+    personen:
+      beispiel: person_jonas
+    ereignis_am: '2024-05-05'
+    ort: Ahornfeld
+    stelle:
+      beispiel: org_kirche
+- typ: basis:organisation
+  schluessel: org_fahrschule
+  werte:
+    name: Fahrschule Spurwechsel
+    art: Sonstige
+- typ: vertraege:vertrag
+  schluessel: fahrschule
+  werte:
+    bezeichnung: Ausbildungsvertrag Klasse B (BF17)
+    von:
+      beispiel: org_fahrschule
+    art: 
+      vorgabe: sonstiges
+    beginn: '2026-09-05'
+    betrag:
+      betrag: 2380.0
+      waehrung: EUR
+    zahlweise: einmalig
+luecken: []
+testfragen:
+- frage: Wo ist die Bescheinigung vom Erste-Hilfe-Kurs?
+  treffer:
+  - j3-10
+aehnlich:
+- - j3-04
+  - j3-06
+fallen:
+- - j3-10
+  - j3-11

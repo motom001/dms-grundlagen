@@ -1,0 +1,81 @@
+# T3 · Formatkreissäge – mit fehlender Prüfung 2025
+persona: brandt
+ding: Formatkreissäge Formatec FK 3200, Ser.-Nr. FK3200-22-0418
+zeitraum: 2022-10-01 bis 2025-01-20
+erzaehlung: Die Tischlerei kauft Ende 2022 eine neue Formatkreissäge. Die Anleitung verlangt eine jährliche Sicherheitsprüfung;
+  2023 und 2024 gibt es Protokolle. Gerlach wartet die Maschine. Die Prüfung im November 2025 fehlt – Stichtag des Satzes
+  ist der 01.10.2026.
+mappen:
+- typ: basis:organisation
+  schluessel: org_gerlach
+  werte:
+    name: Maschinen Gerlach GmbH
+    art: Lieferant
+- typ: basis:organisation
+  schluessel: org_wendt
+  werte:
+    name: Elektro-Prüfservice Wendt
+    art: Handwerker
+- typ: haushalt:anschaffung
+  schluessel: anlage_saege
+  werte:
+    gegenstand: Formatkreissäge Formatec FK 3200
+    haendler:
+      beispiel: org_gerlach
+    kaufdatum: '2022-11-08'
+    preis: 29631
+    seriennummer: FK3200-22-0418
+    garantie_bis: '2024-11-30'
+- typ: haus:wartung
+  schluessel: pruefung_saege
+  werte:
+    gegenstand: Sonstiges
+    fachbetrieb:
+      beispiel: org_wendt
+    zuletzt_am: '2024-11-12'
+    turnus: 12
+    naechste_faellig: '2025-11-30'
+    notiz: Jährliche Sicherheitsprüfung Formatkreissäge FK3200-22-0418
+# Rechnungen als eigene Mappe mit Verweis (Thomas, 1.12.2026)
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_t3_05
+  werte:
+    von: {beispiel: org_gerlach}
+    datum: '2023-12-04'
+    betrifft: {beispiel: anlage_saege}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_t3_06
+  werte:
+    von: {beispiel: org_gerlach}
+    datum: '2025-01-20'
+    betrifft: {beispiel: anlage_saege}
+luecken:
+- fehlt: Prüfprotokoll 2025 der Formatkreissäge
+  mappe: pruefung_saege
+  warum_wichtig: Die jährliche Prüfung ist Pflicht (Betriebsanleitung, Arbeitsschutz). Ohne Protokoll fehlt bei einem Unfall
+    der Nachweis.
+  hinweis_fuer_menschen: Die jährliche Prüfung der Kreissäge ist seit November 2025 fällig, aber es gibt kein Protokoll für
+    2025. Wurde sie gemacht?
+testfragen:
+- frage: Wann muss die Kreissäge wieder geprüft werden?
+  treffer:
+  - t3-04
+  warum: Laut letztem Protokoll 11/2025 – überfällig.
+- frage: Wie oft muss die Säge geprüft werden?
+  treffer:
+  - t3-02
+- frage: Was hat die Formatkreissäge gekostet?
+  treffer:
+  - t3-01
+- frage: Wann wurde die Säge zuletzt geprüft?
+  treffer:
+  - t3-04
+  warum: Nicht die Wartung vom Januar 2025 (Falle).
+aehnlich:
+- - t3-03
+  - t3-04
+- - t3-05
+  - t3-06
+fallen:
+- - t3-06
+  - t3-04

@@ -1,0 +1,175 @@
+# M7 · Fallen für Felder – viele Daten, viele Beträge, Nummern ohne Kennwort
+persona: winkler
+ding: Briefe, in denen das richtige Feld schwer zu finden ist
+zeitraum: 2026-01-08 bis 2026-10-20
+erzaehlung: Zehn Schreiben verschiedener Absender, bei denen „Aus Dokument ausfüllen“ leicht das falsche Datum, den falschen
+  Betrag oder die falsche Nummer nimmt. In `hinweise` steht jeweils, welche Werte richtig sind und welche nicht.
+mappen:
+- typ: basis:person
+  schluessel: person_markus
+  werte:
+    vorname: Markus
+    nachname: Winkler
+    beziehung: Familie
+- typ: basis:organisation
+  schluessel: org_hansemobil
+  werte:
+    name: Hanse Mobil Versicherung AG
+    art: Versicherung
+- typ: basis:organisation
+  schluessel: org_kessler
+  werte:
+    name: Kessler Wärme & Bad GmbH
+    art: Handwerker
+- typ: basis:organisation
+  schluessel: org_nordgas
+  werte:
+    name: Nordgas Energie AG
+    art: Versorger
+- typ: basis:organisation
+  schluessel: org_finanzamt_af
+  werte:
+    name: Finanzamt Ahornfeld
+    art: Behörde
+- typ: basis:organisation
+  schluessel: org_hollmann
+  werte:
+    name: Orthopädie am Markt, Dr. Hollmann
+    art: Arzt/Praxis
+- typ: basis:organisation
+  schluessel: org_feldhausener
+  werte:
+    name: Feldhausener Versicherung AG
+    art: Versicherung
+- typ: basis:organisation
+  schluessel: org_netzwelt
+  werte:
+    name: Netzwelt Kommunikation GmbH
+    art: Versorger
+- typ: basis:organisation
+  schluessel: org_landkreis
+  werte:
+    name: Landkreis Ahornfeld – Bußgeldstelle
+    art: Behörde
+- typ: vertraege:vertrag
+  schluessel: kfz_vers
+  werte:
+    bezeichnung: Kfz-Versicherung Kombi
+    von:
+      beispiel: org_hansemobil
+    art: 
+      vorgabe: versicherung
+    vertragsnummer: KV-5528-1903
+    zahlweise: jährlich
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_kessler_bad
+  werte:
+    von:
+      beispiel: org_kessler
+    rechnungsnummer: SR-26-0412
+    datum: '2026-04-28'
+    faellig_am: '2026-05-12'
+    betrag:
+      betrag: 3866.83
+      waehrung: EUR
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_nordgas_2025
+  werte:
+    von:
+      beispiel: org_nordgas
+    rechnungsnummer: JA 2026 00 77 41 18
+    datum: '2026-01-19'
+    betrag:
+      betrag: 214.36
+      waehrung: EUR
+- typ: finanzen:steuerjahr
+  schluessel: steuer_2025
+  werte:
+    jahr: '2025'
+- typ: aemter:bescheid
+  schluessel: est_2025
+  werte:
+    art: Steuer
+    von:
+      beispiel: org_finanzamt_af
+    an:
+      beispiel: person_markus
+    aktenzeichen: 057/822/14403
+    bescheid_vom: '2026-06-09'
+    betrag:
+      betrag: 1347.0
+      waehrung: EUR
+    betrifft:
+      beispiel: steuer_2025
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_hollmann
+  werte:
+    von:
+      beispiel: org_hollmann
+    rechnungsnummer: 2026/01877
+    datum: '2026-02-26'
+    betrag:
+      betrag: 186.42
+      waehrung: EUR
+- typ: vertraege:vertrag
+  schluessel: vg_wohngebaeude
+  werte:
+    bezeichnung: Wohngebäudeversicherung Ahornweg 7
+    von:
+      beispiel: org_feldhausener
+    art: 
+      vorgabe: versicherung
+    vertragsnummer: WG-4471-0098
+- typ: haushalt:anschaffung
+  schluessel: ebike
+  werte:
+    gegenstand: E-Bike (gebraucht)
+    kaufdatum: '2026-05-16'
+    preis:
+      betrag: 1450.0
+      waehrung: EUR
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_nw_2026_10
+  werte:
+    von:
+      beispiel: org_netzwelt
+    rechnungsnummer: R-2026-10-310882
+    datum: '2026-10-02'
+    faellig_am: '2026-10-16'
+    betrag:
+      betrag: 44.99
+      waehrung: EUR
+- typ: aemter:bescheid
+  schluessel: rundfunk
+  werte:
+    art: Gebühren
+    von:
+      beispiel: org_landkreis
+    an:
+      beispiel: person_markus
+    aktenzeichen: 447 120 993
+    bescheid_vom: '2026-01-08'
+    betrag:
+      betrag: -55.08
+      waehrung: EUR
+- typ: basis:organisation
+  schluessel: org_sundrive
+  werte:
+    name: SunDrive Rentals S.L.
+    art: Lieferant
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_mietwagen
+  werte:
+    von:
+      beispiel: org_sundrive
+    rechnungsnummer: SD-PMI-2026-07-4410
+    datum: '2026-07-25'
+    betrag:
+      betrag: 386.4
+      waehrung: EUR
+luecken: []
+testfragen: []
+aehnlich: []
+fallen:
+- - m7-03
+  - m7-08

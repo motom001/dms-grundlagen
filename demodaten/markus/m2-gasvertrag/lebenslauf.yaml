@@ -1,0 +1,151 @@
+# M2 · Gasvertrag – Vertrag → Rechnung → Kündigung
+persona: winkler
+ding: Gasversorgung des Einfamilienhauses Ahornweg 7
+zeitraum: 2021-03-10 bis 2025-01-21
+erzaehlung: Markus bezieht Gas von den Stadtwerken Ahornfeld, die auch seinen Strom liefern. Drei Jahresabrechnungen mit Abschlagsplan.
+  Im Oktober 2024 kündigen die Stadtwerke eine Preiserhöhung an; Markus nutzt sein Sonderkündigungsrecht und wechselt zu Nordgas.
+  Die Stadtwerke beliefern bis 31.12.2024 und schicken eine Schlussrechnung. Der Stromvertrag bleibt.
+mappen:
+- typ: basis:organisation
+  schluessel: org_stadtwerke
+  werte:
+    name: Stadtwerke Ahornfeld GmbH
+    art: Versorger
+    kundennummer: 600 4521
+    telefon: 01234 5800-0
+    email: service@stadtwerke-ahornfeld.example
+- typ: basis:organisation
+  schluessel: org_nordgas
+  werte:
+    name: Nordgas Energie AG
+    art: Versorger
+    email: kundenservice@nordgas.example
+- typ: vertraege:vertrag
+  schluessel: vertrag_gas_alt
+  werte:
+    bezeichnung: Gas Haus (Stadtwerke)
+    von:
+      beispiel: org_stadtwerke
+    art:
+      vorgabe: gas
+    vertragsnummer: G-77310
+    beginn: '2021-04-01'
+    verlaengerung: läuft unbefristet weiter
+    kuendigungsfrist:
+      anzahl: 1
+      einheit: monate
+    kuendigung_zum: jederzeit
+    gekuendigt_am: '2024-10-28'
+    kuendigung_bestaetigt_am: '2024-11-04'
+    vertragsende: '2024-12-31'
+    betrag:
+      betrag: 90.0
+      waehrung: EUR
+    zahlweise: monatlich
+- typ: vertraege:vertrag
+  schluessel: vertrag_gas_neu
+  werte:
+    bezeichnung: Gas Haus (Nordgas)
+    von:
+      beispiel: org_nordgas
+    art:
+      vorgabe: gas
+    vertragsnummer: NG-2024-558120
+    beginn: '2025-01-01'
+    mindestlaufzeit:
+      anzahl: 24
+      einheit: monate
+    verlaengerung: läuft unbefristet weiter
+    kuendigungsfrist:
+      anzahl: 1
+      einheit: monate
+    kuendigung_zum: jederzeit
+    betrag:
+      betrag: 86.0
+      waehrung: EUR
+    zahlweise: monatlich
+- typ: vertraege:vertrag
+  schluessel: vertrag_strom
+  werte:
+    bezeichnung: Strom Haus
+    von:
+      beispiel: org_stadtwerke
+    art:
+      vorgabe: strom
+    vertragsnummer: S-41902
+    verlaengerung: läuft unbefristet weiter
+    kuendigungsfrist:
+      anzahl: 1
+      einheit: monate
+    betrag:
+      betrag: 113.0
+      waehrung: EUR
+    zahlweise: monatlich
+# Rechnungen als eigene Mappe mit Verweis (Thomas, 1.12.2026)
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_m2_02
+  werte:
+    von: {beispiel: org_stadtwerke}
+    datum: '2022-03-08'
+    gehoert_zu: {beispiel: vertrag_gas_alt}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_m2_04
+  werte:
+    von: {beispiel: org_stadtwerke}
+    datum: '2023-03-09'
+    gehoert_zu: {beispiel: vertrag_gas_alt}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_m2_06
+  werte:
+    von: {beispiel: org_stadtwerke}
+    datum: '2024-03-07'
+    gehoert_zu: {beispiel: vertrag_gas_alt}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_m2_08
+  werte:
+    von: {beispiel: org_stadtwerke}
+    datum: '2024-03-12'
+    gehoert_zu: {beispiel: vertrag_strom}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_m2_13
+  werte:
+    von: {beispiel: org_stadtwerke}
+    datum: '2025-01-21'
+    gehoert_zu: {beispiel: vertrag_gas_alt}
+luecken: []
+testfragen:
+- frage: Wie viel Gas haben wir 2023 verbraucht?
+  treffer:
+  - m2-06
+  auch_gut:
+  - m2-04
+  warum: Abrechnungszeitraum März 2023 bis Februar 2024 – „2023“ steht nicht als Jahr im Dokument.
+- frage: Durften wir den Gasvertrag sofort kündigen?
+  treffer:
+  - m2-09
+  warum: Sonderkündigungsrecht wegen Preisanpassung.
+- frage: Ist die Gaskündigung bestätigt worden?
+  treffer:
+  - m2-11
+- frage: Seit wann haben wir Nordgas und was kostet das?
+  treffer:
+  - m2-12
+- frage: Haben wir beim alten Gasanbieter noch Geld zurückbekommen?
+  treffer:
+  - m2-13
+- frage: Was zahlen wir monatlich für Strom?
+  treffer:
+  - m2-08
+  warum: 'Falle umgekehrt: Strom, nicht Gas.'
+aehnlich:
+- - m2-02
+  - m2-06
+- - m2-03
+  - m2-05
+- - m2-10
+  - m2-11
+fallen:
+- - m2-06
+  - m2-08
+- - m2-09
+  - m2-12

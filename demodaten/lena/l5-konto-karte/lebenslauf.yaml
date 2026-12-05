@@ -1,0 +1,142 @@
+# L5 · Girokonto und Kreditkarte – Zeiträume in vielen Schreibweisen
+persona: becker
+ding: Girokonto bei der Ahornbank, Kreditkarte der Nordkarte Bank
+zeitraum: 2023-02-01 bis 2026-01-22
+erzaehlung: Lena eröffnet 2023 ein Girokonto bei der Ahornbank und stellt einen Freistellungsauftrag. Die Bank schickt Kontoauszüge
+  und Finanzstatus, später eine Preisänderung. Dazu hat sie eine Kreditkarte, deren Abrechnung „vom … bis einschl. …“ schreibt.
+  Im Briefkopf der Bank steht keine USt-IdNr.
+mappen:
+- typ: basis:organisation
+  schluessel: org_ahornbank
+  werte:
+    name: Ahornbank eG
+    art: Bank
+- typ: basis:organisation
+  schluessel: org_nordkarte
+  werte:
+    name: Nordkarte Bank AG
+    art: Bank
+- typ: basis:person
+  schluessel: person_lena
+  werte:
+    vorname: Lena
+    nachname: Becker
+    beziehung: Familie
+- typ: finanzen:konto
+  schluessel: konto_giro
+  werte:
+    bank:
+      beispiel: org_ahornbank
+    art: Girokonto
+    inhaber_verweis:
+      beispiel: person_lena
+    iban: DE60 1234 5678 0012 3456 78
+    kontonummer: '12345678'
+    eroeffnet_am: '2023-02-01'
+- typ: finanzen:konto
+  schluessel: konto_karte
+  werte:
+    bank:
+      beispiel: org_nordkarte
+    art: Kreditkarte
+    inhaber_verweis:
+      beispiel: person_lena
+    kontonummer: 5355 XXXX XXXX 4417
+- typ: finanzen:freistellungsauftrag
+  schluessel: fsa_2023
+  werte:
+    bank:
+      beispiel: org_ahornbank
+    betrag:
+      betrag: 1000.0
+      waehrung: EUR
+    jahr: '2023'
+    person_verweis:
+      beispiel: person_lena
+- typ: finanzen:kontoauszug
+  schluessel: auszug_2025_1
+  werte:
+    konto:
+      beispiel: konto_giro
+    nummer: 1/2025
+    art: Kontoauszug
+    beginn: '2025-01-02'
+    ende: '2025-03-31'
+- typ: finanzen:kontoauszug
+  schluessel: auszug_2025_2
+  werte:
+    konto:
+      beispiel: konto_giro
+    art: Kontoauszug
+    beginn: '2025-04-01'
+    ende: '2025-06-30'
+- typ: finanzen:kontoauszug
+  schluessel: karte_2025_12
+  werte:
+    konto:
+      beispiel: konto_karte
+    art: Kontoauszug
+    beginn: '2025-11-20'
+    ende: '2025-12-19'
+- typ: finanzen:kontoauszug
+  schluessel: karte_2026_01
+  werte:
+    konto:
+      beispiel: konto_karte
+    art: Kontoauszug
+    beginn: '2025-12-20'
+    ende: '2026-01-19'
+- typ: finanzen:kontoauszug
+  schluessel: entgelt_2025
+  werte:
+    konto:
+      beispiel: konto_giro
+    art: Entgeltaufstellung
+    beginn: '2025-01-01'
+    ende: '2025-12-31'
+- typ: finanzen:kontoauszug
+  schluessel: jstb_2025
+  werte:
+    konto:
+      beispiel: konto_giro
+    art: Jahressteuerbescheinigung
+    beginn: '2025-01-01'
+    ende: '2025-12-31'
+- typ: finanzen:kontoauszug
+  schluessel: salden_2025
+  werte:
+    konto:
+      beispiel: konto_giro
+    art: Saldenbestätigung
+    ende: '2025-12-31'
+- typ: finanzen:kontoauszug
+  schluessel: zins_2025
+  werte:
+    konto:
+      beispiel: konto_giro
+    art: Zinsbescheinigung
+    beginn: '2025-01-01'
+    ende: '2025-12-31'
+luecken: []
+testfragen:
+- frage: Wann wird die Kreditkartenabrechnung vom Dezember abgebucht?
+  treffer:
+  - l5-06
+- frage: Seit wann kostet das Girokonto 5,90 €?
+  treffer:
+  - l5-05
+  auch_gut:
+  - l5-08
+- frage: Haben wir einen Freistellungsauftrag bei der Ahornbank?
+  treffer:
+  - l5-02
+  auch_gut:
+  - l5-09
+aehnlich:
+- - l5-06
+  - l5-07
+- - l5-03
+  - l5-04
+fallen:
+- - l5-05
+  - l5-03

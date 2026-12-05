@@ -1,0 +1,21 @@
+Ablago – Grundlagen (dms-grundlagen)
+Copyright 2026 Thomas Meissner
+
+Dieses Repository steht unter zwei Lizenzen:
+
+1. Dokumente und Daten – Creative Commons Namensnennung 4.0 International (CC BY 4.0),
+   Volltext in LICENSES/CC-BY-4.0.txt, https://creativecommons.org/licenses/by/4.0/deed.de
+   Das sind alle Texte und Bilder, im Demo-Satz (demodaten/) alle Beispiel-Dokumente und
+   Lösungen (Persona-Ordner, extern/, gemeinsam/, ausgabe/), die Prüfstand-Berichte
+   (berichte/), der Blindversuch und die Beschreibungen (*.md).
+
+   Namensnennung zum Beispiel so:
+   „Demo-Satz ‚Lebensläufe‘ von Ablago (https://github.com/motom001), CC BY 4.0“
+
+2. Programme – Apache License, Version 2.0 (wie Ablago selbst),
+   Volltext in LICENSES/Apache-2.0.txt.
+   Das sind alle Programme und Skripte, z. B. demodaten/erzeuge.py, demodaten/pruefen.py,
+   demodaten/werkzeuge/, demodaten/blindversuch/vergleich.py und .github/workflows/.
+
+Alle Personen, Firmen, Orte, Konten und Nummern sind erfunden. Name und Logo von Ablago
+sind von beiden Lizenzen nicht erfasst.

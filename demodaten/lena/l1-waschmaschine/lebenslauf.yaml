@@ -1,0 +1,89 @@
+# L1 · Waschmaschine – der Auslöser aus Lenas Persona
+persona: becker
+ding: Waschmaschine Wavia WM 714
+zeitraum: 2021-08-14 bis 2026-03-10
+erzaehlung: Lena kauft 2021 eine Waschmaschine und schließt an der Kasse eine Garantieverlängerung ab. Der Kassenbon ist ein
+  Thermobon und verblasst. Im März 2026 pumpt die Maschine nicht mehr ab; der Kundendienst schätzt die Kosten, die Garantie
+  übernimmt sie, die Rechnung geht direkt dorthin.
+mappen:
+- typ: basis:organisation
+  schluessel: org_sommer
+  werte:
+    name: Elektro Sommer Markt
+    art: Lieferant
+- typ: basis:organisation
+  schluessel: org_garantieplus
+  werte:
+    name: Garantieschutz Plus GmbH
+    art: Versicherung
+    telefon: 01234 9100-0
+- typ: basis:organisation
+  schluessel: org_brueckner
+  werte:
+    name: Hausgeräte-Service Brückner
+    art: Handwerker
+    telefon: 01234 5677
+- typ: haushalt:anschaffung
+  schluessel: anschaffung_wm
+  werte:
+    gegenstand: Waschmaschine Wavia WM 714
+    haendler:
+      beispiel: org_sommer
+    kaufdatum: '2021-08-14'
+    preis: 449
+    seriennummer: WV714-2107-55931
+    garantie_bis: '2026-08-13'
+- typ: vertraege:vertrag
+  schluessel: vertrag_garantie
+  werte:
+    bezeichnung: Garantieverlängerung Waschmaschine
+    von:
+      beispiel: org_garantieplus
+    art:
+      vorgabe: versicherung
+    vertragsnummer: GP-21-308812
+    beginn: '2021-08-14'
+    verlaengerung: endet
+    vertragsende: '2026-08-13'
+    betrag:
+      betrag: 59.99
+      waehrung: EUR
+    zahlweise: einmalig
+    betrifft:
+      beispiel: anschaffung_wm
+# Rechnungen als eigene Mappe mit Verweis (Thomas, 1.12.2026)
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_l1_05
+  werte:
+    von: {beispiel: org_brueckner}
+    datum: '2026-03-10'
+    betrifft: {beispiel: anschaffung_wm}
+luecken: []
+testfragen:
+- frage: Bis wann hat die Waschmaschine Garantie?
+  treffer:
+  - l1-02
+  warum: Im Dokument „Waschvollautomat“ und 5 Jahre ab Kauf.
+- frage: Wo habe ich die Waschmaschine gekauft und was hat sie gekostet?
+  treffer:
+  - l1-01
+  warum: Verblasster Bon, Texterkennung mit Fehlern.
+- frage: Wer hat die Reparatur der Waschmaschine bezahlt?
+  treffer:
+  - l1-05
+  auch_gut:
+  - l1-04
+- frage: Was muss ich tun, wenn die Waschmaschine kaputt ist?
+  treffer:
+  - l1-02
+  warum: Vor der Reparatur anrufen.
+- frage: Seriennummer der Waschmaschine?
+  treffer:
+  - l1-02
+  - l1-03
+aehnlich:
+- - l1-03
+  - l1-05
+fallen:
+- - l1-02
+  - l1-04

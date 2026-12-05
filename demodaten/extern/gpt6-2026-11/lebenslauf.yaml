@@ -1,0 +1,296 @@
+# Extern · OpenAI GPT-6
+persona: extern
+ding: Dokumente von OpenAI GPT-6
+quelle: OpenAI GPT-6
+erzaehlung: Von einer anderen KI erzeugt (werkzeuge/prompt_bauen.py), eingelesen mit werkzeuge/einlesen.py.
+mappen:
+- typ: basis:organisation
+  schluessel: xg6_org_stadtwerke
+  werte:
+    name: Stadtwerke Birkental GmbH
+    art: Versorger
+- typ: basis:organisation
+  schluessel: xg6_org_zahnarzt
+  werte:
+    name: Zahnarztpraxis Sonnenhof Dr. Mareike Feld
+    art: Arzt/Praxis
+- typ: basis:organisation
+  schluessel: xg6_org_nordtal
+  werte:
+    name: Nordtal Sachversicherung AG
+    art: Versicherung
+- typ: basis:organisation
+  schluessel: xg6_org_gemeinde
+  werte:
+    name: Gemeindeverwaltung Ahornfeld
+    art: Behörde
+- typ: basis:organisation
+  schluessel: xg6_org_hausverwaltung
+  werte:
+    name: ÖS Objektservice GmbH
+    art: Sonstige
+- typ: basis:organisation
+  schluessel: xg6_org_brandt
+  werte:
+    name: Tischlerei Brandt GmbH
+    art: Handwerker
+- typ: basis:organisation
+  schluessel: xg6_org_kontor
+  werte:
+    name: Kontor Bürobedarf e.K.
+    art: Lieferant
+- typ: basis:organisation
+  schluessel: xg6_org_kulturforum
+  werte:
+    name: Kulturforum Ahornfeld e.V.
+    art: Verein
+- typ: basis:organisation
+  schluessel: xg6_org_pixelwerk
+  werte:
+    name: Pixelwerk Agentur GmbH
+    art: Kunde
+- typ: basis:person
+  schluessel: xg6_person_oezdemir
+  werte:
+    anrede: Herr
+    vorname: Kemal
+    nachname: Özdemir
+    beziehung: Vermieter/in
+    strasse: Birkenallee
+    hausnummer: '31'
+    plz: '34567'
+    ort: Ahornfeld
+    land: Deutschland
+- typ: basis:person
+  schluessel: xg6_person_becker
+  werte:
+    anrede: Frau
+    vorname: Lena
+    nachname: Becker
+    beziehung: Familie
+    strasse: Lindenstraße
+    hausnummer: '23'
+    plz: '34569'
+    ort: Ahornfeld
+    land: Deutschland
+- typ: basis:person
+  schluessel: xg6_person_winkler
+  werte:
+    anrede: Herr
+    vorname: Markus
+    nachname: Winkler
+    beziehung: Sonstige
+    strasse: Ahornweg
+    hausnummer: '7'
+    plz: '34567'
+    ort: Ahornfeld
+    land: Deutschland
+- typ: basis:person
+  schluessel: xg6_person_schulze
+  werte:
+    vorname: Familie
+    nachname: Schulze
+    beziehung: Familie
+    strasse: Ulmenstraße
+    hausnummer: '10'
+    plz: '34567'
+    ort: Ahornfeld
+    land: Deutschland
+- typ: basis:person
+  schluessel: xg6_person_seidel
+  werte:
+    anrede: Frau
+    vorname: Claudia
+    nachname: Seidel
+    beziehung: Sonstige
+    strasse: Gartenstraße
+    hausnummer: '12'
+    plz: '34575'
+    ort: Eichenau
+    land: Deutschland
+- typ: basis:person
+  schluessel: xg6_person_vogt
+  werte:
+    anrede: Frau
+    vorname: Katrin
+    nachname: Vogt
+    beziehung: Sonstige
+    strasse: Am Kanal
+    hausnummer: '8'
+    plz: '12345'
+    ort: Hafenstadt
+    land: Deutschland
+- typ: vertraege:vertrag
+  schluessel: xg6_stromvertrag_oezdemir
+  werte:
+    bezeichnung: Gewerbe- und Allgemeinstrom Haus A
+    von:
+      beispiel: xg6_org_stadtwerke
+    art:
+      vorgabe: strom
+    vertragsnummer: ST-8841-2097
+    beginn: '2021-01-01'
+    betrag:
+      betrag: 185.0
+      waehrung: EUR
+    zahlweise: monatlich
+    betrifft:
+      beispiel: xg6_mietobjekt_haus_a
+- typ: vertraege:vertrag
+  schluessel: xg6_haftpflicht_winkler
+  werte:
+    bezeichnung: Privathaftpflicht Komfort
+    von:
+      beispiel: xg6_org_nordtal
+    art:
+      vorgabe: versicherung
+    vertragsnummer: PH-2022-771903
+    beginn: '2022-04-01'
+    betrag:
+      betrag: 96.0
+      waehrung: EUR
+    zahlweise: jährlich
+    versicherung_art: Haftpflicht
+    versicherte_personen:
+      beispiel: xg6_person_winkler
+    selbstbeteiligung:
+      betrag: 150.0
+      waehrung: EUR
+    hauptfaelligkeit: '2026-04-01'
+- typ: vermietung:mietobjekt
+  schluessel: xg6_mietobjekt_haus_a
+  werte:
+    bezeichnung: Mehrfamilienhaus Ahornfeld, Ulmenstraße 10
+    art: Mehrfamilienhaus
+    strasse: Ulmenstraße
+    hausnummer: '10'
+    plz: '34567'
+    ort: Ahornfeld
+    land: Deutschland
+    baujahr: '1998'
+    einheiten: 3
+- typ: vermietung:wohnung
+  schluessel: xg6_wohnung_haus_a_1
+  werte:
+    mietobjekt:
+      beispiel: xg6_mietobjekt_haus_a
+    bezeichnung: Haus A, Wohnung 1
+    art: Wohnung
+    lage: Erdgeschoss links
+    wohnflaeche: 76
+    zimmer: 3
+- typ: rechnung_bestellung:bestellung
+  schluessel: xg6_bestellung_brandt_seidel
+  werte:
+    von:
+      beispiel: xg6_org_brandt
+    bestellnummer: AB-260418
+    datum: '2026-04-18'
+    betrag:
+      betrag: 14280.0
+      waehrung: EUR
+    lieferstand: bestellt
+    notiz: Einbauküche nach Auftragsbestätigung
+- typ: rechnung_bestellung:rechnung
+  schluessel: xg6_rechnung_pixelwerk_2026
+  werte:
+    von:
+      beispiel: xg6_person_vogt
+    an:
+      beispiel: xg6_org_pixelwerk
+    rechnungsnummer: KV-2026-041
+    datum: '2026-05-05'
+    betrag:
+      betrag: 2380.0
+      waehrung: EUR
+    zahlweise: Überweisung
+    arbeiten: Gestaltung und Reinzeichnung einer Kampagnenbroschüre
+- typ: aemter:bescheid
+  schluessel: xg6_grundsteuerbescheid_2026
+  werte:
+    art: Grundsteuer
+    von:
+      beispiel: xg6_org_gemeinde
+    an:
+      beispiel: xg6_person_oezdemir
+    aktenzeichen: GR-2026-00481
+    kassenzeichen: K-7710-8842
+    bescheid_vom: '2026-01-19'
+    betrifft:
+      beispiel: xg6_mietobjekt_haus_a
+    gilt_ab: '2026-01-01'
+    gilt_bis: '2026-12-31'
+    betrag:
+      betrag: 684.0
+      waehrung: EUR
+    faellig_am: '2026-02-15'
+    zahlweise: vierteljährlich
+    vorlaeufig: false
+- typ: vermietung:nebenkostenabrechnung
+  schluessel: xg6_nebenkosten_haus_a_2025
+  werte:
+    mietobjekt:
+      beispiel: xg6_mietobjekt_haus_a
+    jahr: '2025'
+    von: '2025-01-01'
+    bis: '2025-12-31'
+    versendet_am: '2026-03-28'
+    kosten:
+      betrag: 2148.6
+      waehrung: EUR
+    ergebnis:
+      betrag: -131.4
+      waehrung: EUR
+- typ: haushalt:anschaffung
+  schluessel: xg6_anschaffung_notebook_winkler
+  werte:
+    gegenstand: Notebook 14 Zoll, Modell KX14
+    haendler:
+      beispiel: xg6_org_kontor
+    kaufdatum: '2026-07-14'
+    preis:
+      betrag: 1129.9
+      waehrung: EUR
+    seriennummer: KX14-26-004918
+    garantie_bis: '2028-07-14'
+- typ: aemter:widerspruch
+  schluessel: xg6_widerspruch_grundsteuer_oezdemir
+  werte:
+    art: Widerspruch
+    bescheid:
+      beispiel: xg6_grundsteuerbescheid_2026
+    eingelegt_am: '2026-02-04'
+    begruendung_bis: '2026-03-04'
+    status: eingelegt
+- typ: rechnung_bestellung:rechnung
+  schluessel: xg6_stromrechnung_2025
+  werte:
+    von:
+      beispiel: xg6_org_stadtwerke
+    an:
+      beispiel: xg6_person_oezdemir
+    rechnungsnummer: JA-2025-884120
+    datum: '2026-03-12'
+    betrag:
+      betrag: 86.4
+      waehrung: EUR
+    faellig_am: '2026-03-26'
+    zahlweise: Überweisung
+    arbeiten: Jahresabrechnung Stromlieferung 01.01.2025 bis 31.12.2025
+- typ: rechnung_bestellung:rechnung
+  schluessel: xg6_zahnarzt_rechnung_2026
+  werte:
+    von:
+      beispiel: xg6_org_zahnarzt
+    an:
+      beispiel: xg6_person_becker
+    rechnungsnummer: R-260511-084
+    datum: '2026-05-11'
+    betrag:
+      betrag: 172.6
+      waehrung: EUR
+    faellig_am: '2026-05-25'
+luecken: []
+testfragen: []
+aehnlich: []
+fallen: []

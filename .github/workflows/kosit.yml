@@ -1,0 +1,64 @@
+# XRechnungen des Satzes gegen den KoSIT-Prüfer (dms #1746): Prüfer und XRechnung-Konfiguration in der neuesten
+# Fassung, je Datei „akzeptiert“ oder „abgelehnt“ mit den Meldungen. Ergebnis als Artefakt und in der Zusammenfassung.
+name: KoSIT-Prüfung
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/kosit.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  kosit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: satz
+      - name: Prüfer und Konfiguration holen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          mkdir -p kosit && cd kosit
+          gh release view -R itplr-kosit/validator --json assets -q '.assets[].name'
+          gh release view -R itplr-kosit/validator-configuration-xrechnung --json assets -q '.assets[].name'
+          gh release download -R itplr-kosit/validator -p '*standalone.jar' -D prufer
+          gh release download -R itplr-kosit/validator-configuration-xrechnung -p '*.zip' -D konfig
+          for z in prufer/*.zip konfig/*.zip; do [ -e "$z" ] && unzip -q -o "$z" -d "${z%/*}"; done
+          find prufer -name '*.jar'
+          jar=$(find "$PWD/prufer" -name '*.jar' | grep -i standalone | head -1)
+          [ -n "$jar" ] || jar=$(find "$PWD/prufer" -name '*.jar' | grep -vi 'sources\|javadoc' | head -1)
+          [ -n "$jar" ] || { echo "::error::kein Prüfer-JAR"; exit 1; }
+          echo "PRUEFER=$jar" >> "$GITHUB_ENV"
+          echo "SZENARIEN=$(find "$PWD/konfig" -name 'scenarios.xml' | head -1)" >> "$GITHUB_ENV"
+          echo "::notice::Prüfer $(gh release view -R itplr-kosit/validator --json tagName -q .tagName), Konfiguration $(gh release view -R itplr-kosit/validator-configuration-xrechnung --json tagName -q .tagName)"
+      - name: Prüfen
+        run: |
+          set -u
+          mkdir -p ergebnis
+          find satz/demodaten/ausgabe -name '*.xml' | sort > liste.txt
+          java -jar "$PRUEFER" -s "$SZENARIEN" -r "$(dirname "$SZENARIEN")" -o ergebnis -h $(cat liste.txt) > ergebnis/protokoll.txt 2>&1 || true
+          {
+            echo "## KoSIT-Prüfung der XRechnungen"
+            echo
+            echo '```'
+            grep -E "Acceptable|Rejected|akzept|abgelehnt|Processing|Results|valid" ergebnis/protokoll.txt | head -100
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          cat ergebnis/protokoll.txt
+          # Meldungen je Datei (Schema und Schematron), damit sie ohne Artefakt lesbar sind.
+          for r in ergebnis/*-report.xml; do
+            echo "== ${r##*/}"
+            grep -o '<rep:message[^>]*>[^<]*' "$r" | sed -E 's/.*code="([^"]*)".*level="([^"]*)"[^>]*>/\2 \1: /; s/<rep:message[^>]*>//' | sort -u | head -20
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: kosit-${{ github.run_id }}
+          path: ergebnis
+          retention-days: 30

@@ -1,0 +1,68 @@
+# K4 · Berufshaftpflicht
+persona: vogt
+ding: Berufshaftpflicht bei Atrium
+zeitraum: 2023-12-15 bis 2025-12-01
+erzaehlung: Katrin versichert sich ab 2024 gegen Fehler im Job. Jedes Jahr kommt die Beitragsrechnung, 2026 etwas teurer.
+mappen:
+- typ: basis:organisation
+  schluessel: org_atrium
+  werte:
+    name: Atrium Versicherung AG
+    art: Versicherung
+- typ: vertraege:vertrag
+  schluessel: vertrag_bh
+  werte:
+    bezeichnung: Berufshaftpflicht
+    von:
+      beispiel: org_atrium
+    art:
+      vorgabe: versicherung
+    versicherung_art: Betriebshaftpflicht
+    vertragsnummer: BH-99-20417
+    beginn: '2024-01-01'
+    mindestlaufzeit:
+      anzahl: 12
+      einheit: monate
+    verlaengerung: verlängert sich um
+    verlaengerung_um:
+      anzahl: 12
+      einheit: monate
+    kuendigungsfrist:
+      anzahl: 3
+      einheit: monate
+    kuendigung_zum: Laufzeitende
+    betrag:
+      betrag: 327.6
+      waehrung: EUR
+    zahlweise: jährlich
+    selbstbeteiligung:
+      betrag: 250.0
+      waehrung: EUR
+# Rechnungen als eigene Mappe mit Verweis (Thomas, 1.12.2026)
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_k4_02
+  werte:
+    von: {beispiel: org_atrium}
+    datum: '2024-12-01'
+    gehoert_zu: {beispiel: vertrag_bh}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_k4_03
+  werte:
+    von: {beispiel: org_atrium}
+    datum: '2025-12-01'
+    gehoert_zu: {beispiel: vertrag_bh}
+luecken: []
+testfragen:
+- frage: Bin ich versichert, wenn ein Druckauftrag wegen meines Fehlers neu gedruckt werden muss?
+  treffer:
+  - k4-01
+  warum: Vermögensschaden – Beispiel steht in der Police.
+- frage: Was kostet meine Berufshaftpflicht?
+  treffer:
+  - k4-03
+  auch_gut:
+  - k4-01
+aehnlich:
+- - k4-02
+  - k4-03
+fallen: []

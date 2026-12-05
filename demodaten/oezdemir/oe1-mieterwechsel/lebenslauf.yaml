@@ -1,0 +1,121 @@
+# Ö1 · Mieterwechsel Wohnung 2 im Haus Ulmenstraße 10
+persona: oezdemir
+ding: Wohnung 2 (1. OG) im Mehrfamilienhaus Ulmenstraße 10
+zeitraum: 2016-02-12 bis 2025-06-20
+erzaehlung: Frank Neumann wohnt seit 2016 in Wohnung 2 und kündigt Ende 2024 zum 31.03.2025. Bei der Abnahme fallen zwei Bohrlöcher
+  in den Badfliesen auf. Im April wird renoviert, ab Mai wohnt Julia Hartmann dort, zu einer höheren Miete. Die Kaution von
+  Herrn Neumann wird im Juni abgerechnet, ein Teil bleibt bis zur Betriebskostenabrechnung einbehalten.
+mappen:
+- typ: vermietung:mietobjekt
+  schluessel: haus_a
+  werte:
+    bezeichnung: Haus A Ulmenstraße 10
+    art: Mehrfamilienhaus
+    strasse: Ulmenstraße
+    hausnummer: '10'
+    plz: '34567'
+    ort: Ahornfeld
+    baujahr: '1972'
+    einheiten: 3
+- typ: vermietung:wohnung
+  schluessel: a_w2
+  werte:
+    mietobjekt:
+      beispiel: haus_a
+    bezeichnung: Wohnung 2
+    art: Wohnung
+    lage: 1. OG
+    wohnflaeche: 72
+    zimmer: 3
+- typ: basis:person
+  schluessel: person_neumann
+  werte:
+    anrede: Herr
+    vorname: Frank
+    nachname: Neumann
+    beziehung: Mieter/in
+- typ: basis:person
+  schluessel: person_hartmann
+  werte:
+    anrede: Frau
+    vorname: Julia
+    nachname: Hartmann
+    beziehung: Mieter/in
+- typ: vertraege:vertrag
+  schluessel: mv_neumann
+  werte:
+    bezeichnung: Mietvertrag Wohnung 2 – Neumann
+    von:
+      beispiel: person_neumann
+    art:
+      vorgabe: miete
+    beginn: '2016-03-01'
+    verlaengerung: läuft unbefristet weiter
+    kuendigungsfrist:
+      anzahl: 3
+      einheit: monate
+    kuendigung_zum: Monatsende
+    gekuendigt_am: '2024-12-18'
+    vertragsende: '2025-03-31'
+    kaltmiete:
+      betrag: 520.0
+      waehrung: EUR
+    vorauszahlung:
+      betrag: 230.0
+      waehrung: EUR
+    kaution:
+      betrag: 1560.0
+      waehrung: EUR
+    kaution_zurueck_am: '2025-06-20'
+    betrifft:
+      beispiel: a_w2
+- typ: vertraege:vertrag
+  schluessel: mv_hartmann
+  werte:
+    bezeichnung: Mietvertrag Wohnung 2 – Hartmann
+    von:
+      beispiel: person_hartmann
+    art:
+      vorgabe: miete
+    beginn: '2025-05-01'
+    verlaengerung: läuft unbefristet weiter
+    kuendigungsfrist:
+      anzahl: 3
+      einheit: monate
+    kuendigung_zum: Monatsende
+    mietart: Festmiete
+    kaltmiete:
+      betrag: 610.0
+      waehrung: EUR
+    vorauszahlung:
+      betrag: 240.0
+      waehrung: EUR
+    kaution:
+      betrag: 1830.0
+      waehrung: EUR
+    betrifft:
+      beispiel: a_w2
+luecken: []
+testfragen:
+- frage: Wie viel Kaution hat Herr Neumann zurückbekommen?
+  treffer:
+  - oe1-06
+- frage: Was war bei Neumanns Auszug kaputt?
+  treffer:
+  - oe1-04
+- frage: Was zahlt die neue Mieterin in Wohnung 2?
+  treffer:
+  - oe1-03
+- frage: Zu wann hat Neumann gekündigt?
+  treffer:
+  - oe1-02
+aehnlich:
+- - oe1-01
+  - oe1-03
+- - oe1-04
+  - oe1-05
+fallen:
+- - oe1-04
+  - oe1-05
+- - oe1-01
+  - oe1-03

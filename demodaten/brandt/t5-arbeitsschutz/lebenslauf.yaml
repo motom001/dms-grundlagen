@@ -1,0 +1,53 @@
+# T5 · Arbeitsschutz – Pflichtvorsorge in der Werkstatt
+persona: brandt
+ding: Arbeitsmedizinische Vorsorge für zwei Mitarbeitende
+zeitraum: 2026-02-16 bis 2026-02-16
+erzaehlung: Die Tischlerei schickt zwei Mitarbeitende zur Pflichtvorsorge wegen Lärm und Holzstaub. Frau Brandt legt die Vorsorgebescheinigungen
+  je Person ab und braucht die nächsten Termine.
+mappen:
+- typ: basis:organisation
+  schluessel: org_amd
+  werte:
+    name: AMD Arbeitsmedizinischer Dienst Mitte GmbH
+    art: Arzt/Praxis
+- typ: basis:person
+  schluessel: person_kurz
+  werte:
+    vorname: Daniel
+    nachname: Kurz
+    beziehung: Sonstige
+- typ: basis:person
+  schluessel: person_oezkan
+  werte:
+    vorname: Selin
+    nachname: Özkan
+    beziehung: Sonstige
+- typ: haushalt:arbeitsmedizin
+  schluessel: laerm_kurz
+  werte:
+    person_verweis:
+      beispiel: person_kurz
+    datum: '2026-02-16'
+    arzt:
+      beispiel: org_amd
+    anlass: Lärm
+    art: Pflichtvorsorge
+    naechste_vorsorge: '2029-02-01'
+- typ: haushalt:arbeitsmedizin
+  schluessel: staub_oezkan
+  werte:
+    person_verweis:
+      beispiel: person_oezkan
+    datum: '2026-02-16'
+    arzt:
+      beispiel: org_amd
+    anlass: Gefahrstoffe
+    anlass_text: Hartholzstaub
+    art: Pflichtvorsorge
+    naechste_vorsorge: '2027-02-01'
+luecken: []
+testfragen: []
+aehnlich:
+- - t5-01
+  - t5-02
+fallen: []

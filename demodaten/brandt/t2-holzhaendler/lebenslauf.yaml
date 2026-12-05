@@ -1,0 +1,203 @@
+# T2 · Holzhändler – Konditionen, Lieferscheine und Rechnungen
+persona: brandt
+ding: Lieferbeziehung zum Holzhandel Nordwald 2025
+zeitraum: 2025-01-02 bis 2025-10-03
+erzaehlung: Zu Jahresbeginn kommen Preisliste und Rahmenvereinbarung. Danach etwa monatlich Lieferschein und Rechnung. Im
+  Mai gibt es eine Teillieferung; die Rechnung berechnet nur das Gelieferte. Die Lieferung im April ist für den Kundenauftrag
+  Seidel (T1).
+mappen:
+- typ: basis:organisation
+  schluessel: org_nordwald
+  werte:
+    name: Holzhandel Nordwald GmbH
+    art: Lieferant
+    kundennummer: '20733'
+- typ: vertraege:vertrag
+  schluessel: rv_nordwald
+  werte:
+    bezeichnung: Rahmenvereinbarung Nordwald 2025
+    von:
+      beispiel: org_nordwald
+    art:
+      vorgabe: sonstiges
+    vertragsnummer: RV-NW-2025-114
+    beginn: '2025-01-01'
+    verlaengerung: endet
+    vertragsende: '2025-12-31'
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_01
+  werte:
+    von:
+      beispiel: org_nordwald
+    gehoert_zu:
+      beispiel: rv_nordwald
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_02
+  werte:
+    von:
+      beispiel: org_nordwald
+    gehoert_zu:
+      beispiel: rv_nordwald
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_03
+  werte:
+    von:
+      beispiel: org_nordwald
+    gehoert_zu:
+      beispiel: rv_nordwald
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_04
+  werte:
+    von:
+      beispiel: org_nordwald
+    gehoert_zu:
+      beispiel: rv_nordwald
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_05
+  werte:
+    von:
+      beispiel: org_nordwald
+    gehoert_zu:
+      beispiel: rv_nordwald
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_06
+  werte:
+    von:
+      beispiel: org_nordwald
+    gehoert_zu:
+      beispiel: rv_nordwald
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_07
+  werte:
+    von:
+      beispiel: org_nordwald
+    gehoert_zu:
+      beispiel: rv_nordwald
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_08
+  werte:
+    von:
+      beispiel: org_nordwald
+    gehoert_zu:
+      beispiel: rv_nordwald
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_09
+  werte:
+    von:
+      beispiel: org_nordwald
+    gehoert_zu:
+      beispiel: rv_nordwald
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_10
+  werte:
+    von:
+      beispiel: org_nordwald
+    gehoert_zu:
+      beispiel: rv_nordwald
+- typ: rechnung_bestellung:lieferschein
+  schluessel: ls_01
+  werte:
+    von:
+      beispiel: org_nordwald
+    rechnung:
+      beispiel: re_01
+    vollstaendig: ja
+- typ: rechnung_bestellung:lieferschein
+  schluessel: ls_02
+  werte:
+    von:
+      beispiel: org_nordwald
+    rechnung:
+      beispiel: re_02
+    vollstaendig: ja
+- typ: rechnung_bestellung:lieferschein
+  schluessel: ls_03
+  werte:
+    von:
+      beispiel: org_nordwald
+    rechnung:
+      beispiel: re_03
+    vollstaendig: ja
+- typ: rechnung_bestellung:lieferschein
+  schluessel: ls_04
+  werte:
+    von:
+      beispiel: org_nordwald
+    rechnung:
+      beispiel: re_04
+    vollstaendig: ja
+- typ: rechnung_bestellung:lieferschein
+  schluessel: ls_05
+  werte:
+    von:
+      beispiel: org_nordwald
+    rechnung:
+      beispiel: re_05
+    vollstaendig: teilweise
+- typ: rechnung_bestellung:lieferschein
+  schluessel: ls_06
+  werte:
+    von:
+      beispiel: org_nordwald
+    rechnung:
+      beispiel: re_06
+    vollstaendig: ja
+- typ: rechnung_bestellung:lieferschein
+  schluessel: ls_07
+  werte:
+    von:
+      beispiel: org_nordwald
+    rechnung:
+      beispiel: re_07
+    vollstaendig: ja
+- typ: rechnung_bestellung:lieferschein
+  schluessel: ls_08
+  werte:
+    von:
+      beispiel: org_nordwald
+    rechnung:
+      beispiel: re_08
+    vollstaendig: ja
+- typ: rechnung_bestellung:lieferschein
+  schluessel: ls_09
+  werte:
+    von:
+      beispiel: org_nordwald
+    rechnung:
+      beispiel: re_09
+    vollstaendig: ja
+- typ: rechnung_bestellung:lieferschein
+  schluessel: ls_10
+  werte:
+    von:
+      beispiel: org_nordwald
+    rechnung:
+      beispiel: re_10
+    vollstaendig: ja
+luecken: []
+testfragen:
+- frage: Welche Lieferung war nicht vollständig?
+  treffer:
+  - t2-11
+- frage: Wie viel Rabatt bekommen wir bei Nordwald?
+  treffer:
+  - t2-02
+- frage: Was kostet eine Eichenplatte?
+  treffer:
+  - t2-01
+  warum: Im Dokument „Furnierplatte Eiche hell“.
+- frage: Zu welcher Rechnung gehört der Lieferschein für Seidel?
+  treffer:
+  - t2-10
+  auch_gut:
+  - t2-09
+aehnlich:
+- - t2-04
+  - t2-22
+- - t2-05
+  - t2-15
+fallen:
+- - t2-11
+  - t2-12
+- - t2-01
+  - t2-02

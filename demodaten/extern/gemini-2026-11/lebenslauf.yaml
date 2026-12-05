@@ -1,0 +1,230 @@
+# Extern · Gemini
+persona: extern
+ding: Dokumente von Gemini
+quelle: Gemini
+erzaehlung: Von einer anderen KI erzeugt (werkzeuge/prompt_bauen.py), eingelesen mit werkzeuge/einlesen.py.
+mappen:
+- typ: basis:organisation
+  schluessel: xge_org_stadtwerke_ah
+  werte:
+    name: Stadtwerke Ahornfeld-Ost GmbH
+    art: Versorger
+    strasse: Werkweg
+    hausnummer: '12'
+    plz: '34567'
+    ort: Ahornfeld
+    email: kundenservice@stadtwerke-ahornfeld.example
+    iban: DE88947289963737993218
+    ustid: DE999888777
+- typ: basis:organisation
+  schluessel: xge_org_nordlicht_vers
+  werte:
+    name: Nordlicht Allgemeine Versicherung AG
+    art: Versicherung
+    strasse: Hafenring
+    hausnummer: '44'
+    plz: '12345'
+    ort: Hafenstadt
+    email: service@nordlicht-versicherung.example
+    iban: DE28923672114597117056
+    ustid: DE999777666
+- typ: basis:organisation
+  schluessel: xge_org_buerotechnik_berg
+  werte:
+    name: Bürotechnik Bergstedt GmbH
+    art: Lieferant
+    strasse: Marktplatz
+    hausnummer: '9'
+    plz: '45678'
+    ort: Bergstedt
+    email: vertrieb@buerotechnik-bergstedt.example
+    iban: DE22967976514364484264
+    ustid: DE999666555
+- typ: basis:organisation
+  schluessel: xge_org_fa_ahornfeld
+  werte:
+    name: Finanzamt Ahornfeld
+    art: Behörde
+    strasse: Amtsstraße
+    hausnummer: '3'
+    plz: '34567'
+    ort: Ahornfeld
+    email: poststelle@fa-ahornfeld.example
+- typ: basis:organisation
+  schluessel: xge_org_kuechen_eichenau
+  werte:
+    name: Küchenstudio Eichenau Meisterbetrieb
+    art: Handwerker
+    strasse: Waldstraße
+    hausnummer: '18'
+    plz: '34575'
+    ort: Eichenau
+    email: auftrag@kuechenstudio-eichenau.example
+    iban: DE80932037565520574978
+    ustid: DE999555444
+- typ: basis:organisation
+  schluessel: xge_org_bauzentrum_feld
+  werte:
+    name: Bauzentrum Feldhausen KG
+    art: Lieferant
+    strasse: Industriestraße
+    hausnummer: '27'
+    plz: '34580'
+    ort: Feldhausen
+    email: info@bauzentrum-feldhausen.example
+    iban: DE65906516902356047634
+    ustid: DE999444333
+- typ: basis:organisation
+  schluessel: xge_org_zahnarzt_kling
+  werte:
+    name: Zahnarztpraxis Dr. med. dent. Helga Kling
+    art: Arzt/Praxis
+    strasse: Seestraße
+    hausnummer: '6'
+    plz: '45671'
+    ort: Seefeld
+    email: praxis@dr-kling-seefeld.example
+    iban: DE88914445796556452619
+- typ: vertraege:vertrag
+  schluessel: xge_vertrag_strom_ulmen10
+  werte:
+    bezeichnung: Strom Allgemein Ulmenstraße 10
+    von:
+      beispiel: xge_org_stadtwerke_ah
+    art:
+      vorgabe: strom
+    vertragsnummer: SW-AH-40912
+- typ: rechnung_bestellung:rechnung
+  schluessel: xge_re_strom_2025_ulmen10
+  werte:
+    von:
+      beispiel: xge_org_stadtwerke_ah
+    rechnungsnummer: RE-2026-00841
+    datum: '2026-02-18'
+    faellig_am: '2026-03-04'
+    betrag:
+      betrag: 142.8
+      waehrung: EUR
+    gehoert_zu:
+      beispiel: xge_vertrag_strom_ulmen10
+    umlagefaehig: true
+    kostenart: Strom Allgemein
+- typ: vertraege:vertrag
+  schluessel: xge_vertrag_hausrat_becker
+  werte:
+    bezeichnung: Hausratversicherung Lindenstraße 23
+    von:
+      beispiel: xge_org_nordlicht_vers
+    art:
+      vorgabe: versicherung
+    vertragsnummer: NL-HR-773109
+    beginn: '2022-04-01'
+    betrag:
+      betrag: 186.0
+      waehrung: EUR
+    zahlweise: jährlich
+    versicherung_art: Hausrat
+- typ: rechnung_bestellung:rechnung
+  schluessel: xge_re_beitrag_hausrat_2026
+  werte:
+    von:
+      beispiel: xge_org_nordlicht_vers
+    rechnungsnummer: BEI-2026-55210
+    datum: '2026-03-01'
+    faellig_am: '2026-04-01'
+    betrag:
+      betrag: 186.0
+      waehrung: EUR
+    gehoert_zu:
+      beispiel: xge_vertrag_hausrat_becker
+- typ: rechnung_bestellung:bestellung
+  schluessel: xge_auftr_buerotechnik_2025
+  werte:
+    von:
+      beispiel: xge_org_buerotechnik_berg
+    bestellnummer: AB-2025-1194
+    datum: '2025-11-10'
+    betrag:
+      betrag: 1428.0
+      waehrung: EUR
+    lieferstand: bestellt
+- typ: finanzen:steuerjahr
+  schluessel: xge_steuerjahr_2024_oez
+  werte:
+    jahr: '2024'
+- typ: aemter:bescheid
+  schluessel: xge_bescheid_est_2024_oez
+  werte:
+    art: Steuer
+    von:
+      beispiel: xge_org_fa_ahornfeld
+    aktenzeichen: 345/678/99901
+    bescheid_vom: '2025-09-15'
+    betrifft:
+      beispiel: xge_steuerjahr_2024_oez
+    betrag:
+      betrag: 2450.0
+      waehrung: EUR
+    faellig_am: '2025-10-18'
+    zahlweise: einmalig
+    einspruch_bis: '2025-10-20'
+    status: Einspruch eingelegt
+- typ: aemter:widerspruch
+  schluessel: xge_einspruch_est_2024_oez
+  werte:
+    art: Einspruch beim Finanzamt
+    bescheid:
+      beispiel: xge_bescheid_est_2024_oez
+    eingelegt_am: '2025-10-02'
+    status: eingelegt
+- typ: rechnung_bestellung:bestellung
+  schluessel: xge_auftr_kueche_seidel
+  werte:
+    von:
+      beispiel: xge_org_kuechen_eichenau
+    bestellnummer: KST-2026-0308
+    datum: '2026-01-22'
+    betrag:
+      betrag: 9520.0
+      waehrung: EUR
+    lieferstand: bestellt
+- typ: rechnung_bestellung:rechnung
+  schluessel: xge_re_kueche_abschlag_seidel
+  werte:
+    von:
+      beispiel: xge_org_kuechen_eichenau
+    rechnungsnummer: AR-2026-0142
+    datum: '2026-02-05'
+    faellig_am: '2026-02-19'
+    betrag:
+      betrag: 3570.0
+      waehrung: EUR
+    gehoert_zu:
+      beispiel: xge_auftr_kueche_seidel
+- typ: rechnung_bestellung:rechnung
+  schluessel: xge_re_bauzentrum_brandt
+  werte:
+    von:
+      beispiel: xge_org_bauzentrum_feld
+    rechnungsnummer: BZ-2026-4409
+    datum: '2026-04-14'
+    faellig_am: '2026-05-14'
+    betrag:
+      betrag: 714.0
+      waehrung: EUR
+- typ: rechnung_bestellung:rechnung
+  schluessel: xge_re_zahnarzt_lange
+  werte:
+    von:
+      beispiel: xge_org_zahnarzt_kling
+    rechnungsnummer: ZA-2025-0912
+    datum: '2025-10-08'
+    faellig_am: '2025-11-07'
+    betrag:
+      betrag: 215.4
+      waehrung: EUR
+    mahnstufe: 2. Mahnung
+luecken: []
+testfragen: []
+aehnlich: []
+fallen: []

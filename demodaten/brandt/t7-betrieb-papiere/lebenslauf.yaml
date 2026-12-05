@@ -1,0 +1,144 @@
+# T7 · Betriebspapiere: Meisterbrief, Vorsorgen, Firmentransporter
+persona: brandt
+ding: Meisterbrief und Handwerkskarte, drei Pflichtvorsorgen, Transporter mit HU
+zeitraum: 2009-11-20 bis 2026-09-30
+erzaehlung: Für die Betriebsprüfung der Berufsgenossenschaft sucht Frau Brandt Meisterbrief und Handwerkskarte zusammen. Dazu
+  Vorsorgen für Lackierer, Azubi und Feuchtarbeit sowie die HU-Berichte des Firmentransporters.
+mappen:
+- typ: basis:person
+  schluessel: person_brandt
+  werte:
+    vorname: Sabine
+    nachname: Brandt
+    beziehung: Sonstige
+- typ: basis:person
+  schluessel: person_lackierer
+  werte:
+    vorname: Marco
+    nachname: Weiß
+    beziehung: Sonstige
+- typ: basis:person
+  schluessel: person_azubi
+  werte:
+    vorname: Leon
+    nachname: Fuchs
+    beziehung: Sonstige
+- typ: basis:person
+  schluessel: person_bank
+  werte:
+    vorname: Aylin
+    nachname: Demir
+    beziehung: Sonstige
+- typ: basis:organisation
+  schluessel: org_hwk
+  werte:
+    name: Handwerkskammer Ahornfeld
+    art: Behörde
+- typ: basis:organisation
+  schluessel: org_amd
+  werte:
+    name: AMD Arbeitsmedizinischer Dienst Mitte GmbH
+    art: Arzt/Praxis
+- typ: basis:organisation
+  schluessel: org_pruefdienst
+  werte:
+    name: Prüfdienst Mitte, Prüfstelle Ahornfeld
+    art: Sonstige
+- typ: basis:organisation
+  schluessel: org_weiss
+  werte:
+    name: Dr. Weiß, Ärztin für Allgemeinmedizin
+    art: Arzt/Praxis
+- typ: aemter:urkunde
+  schluessel: meisterbrief
+  werte:
+    art: Sonstige
+    personen:
+      beispiel: person_brandt
+    ereignis_am: '2009-11-20'
+    ort: Ahornfeld
+    stelle:
+      beispiel: org_hwk
+    ausgestellt_am: '2009-11-20'
+- typ: aemter:bescheinigung
+  schluessel: handwerkskarte
+  werte:
+    art: Sonstige
+    person_verweis:
+      beispiel: person_brandt
+    nummer: HR 41 772
+    behoerde:
+      beispiel: org_hwk
+    ausgestellt_am: '2012-02-01'
+- typ: haushalt:arbeitsmedizin
+  schluessel: atemschutz_weiss
+  werte:
+    person_verweis:
+      beispiel: person_lackierer
+    datum: '2026-03-03'
+    arzt:
+      beispiel: org_amd
+    anlass: Atemschutz
+    art: Pflichtvorsorge
+    naechste_vorsorge: '2029-03-01'
+- typ: haushalt:arbeitsmedizin
+  schluessel: jarbschg_fuchs
+  werte:
+    person_verweis:
+      beispiel: person_azubi
+    datum: '2025-07-22'
+    arzt:
+      beispiel: org_weiss
+    anlass: Sonstiges
+    anlass_text: Erstuntersuchung nach § 32 JArbSchG
+    art: Pflichtvorsorge
+    naechste_vorsorge: '2026-07-01'
+- typ: haushalt:arbeitsmedizin
+  schluessel: feucht_demir
+  werte:
+    person_verweis:
+      beispiel: person_bank
+    datum: '2026-09-30'
+    arzt:
+      beispiel: org_amd
+    anlass: Feuchtarbeit
+    art: Angebotsvorsorge
+    naechste_vorsorge: '2029-09-01'
+- typ: fahrzeuge:fahrzeug
+  schluessel: firmenwagen
+  werte:
+    bezeichnung: Transporter Tischlerei
+    art: Pkw
+    kennzeichen: EN-TB 417
+    erstzulassung: '2021-08-16'
+    hu_faellig: '2027-08-01'
+- typ: fahrzeuge:hauptuntersuchung
+  schluessel: hu_fw_2024
+  werte:
+    fahrzeug:
+      beispiel: firmenwagen
+    geprueft_am: '2024-08-07'
+    pruefstelle:
+      beispiel: org_pruefdienst
+    kilometerstand: 74410
+    ergebnis: ohne Mängel
+    naechste_hu: '2025-08-01'
+- typ: fahrzeuge:hauptuntersuchung
+  schluessel: hu_fw_2025
+  werte:
+    fahrzeug:
+      beispiel: firmenwagen
+    geprueft_am: '2025-08-12'
+    pruefstelle:
+      beispiel: org_pruefdienst
+    kilometerstand: 101377
+    ergebnis: ohne Mängel
+    naechste_hu: '2026-08-01'
+luecken: []
+testfragen: []
+aehnlich:
+- - t7-06
+  - t7-07
+- - t7-03
+  - t7-05
+fallen: []

@@ -1,0 +1,58 @@
+# T6 · Plattenhandel – Angebot, Auftragsbestätigung, Rechnung, Gutschrift
+persona: brandt
+ding: Bestellung Multiplexplatten beim Plattenhandel Lorenz
+zeitraum: 2026-10-01 bis 2026-10-22
+erzaehlung: Vier Schreiben eines Lieferanten mit fast gleicher Positionstabelle. Nur Überschrift und Kleingedrucktes unterscheiden
+  sie. Eine Platte kommt beschädigt an und wird gutgeschrieben.
+mappen:
+- typ: basis:organisation
+  schluessel: org_lorenz
+  werte:
+    name: Plattenhandel Lorenz KG
+    art: Lieferant
+- typ: rechnung_bestellung:bestellung
+  schluessel: best_lorenz
+  werte:
+    von:
+      beispiel: org_lorenz
+    bestellnummer: AB-26-4410
+    datum: '2026-10-05'
+    betrag:
+      betrag: 1237.6
+      waehrung: EUR
+    lieferstand: angekommen
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_lorenz
+  werte:
+    von:
+      beispiel: org_lorenz
+    rechnungsnummer: RG 26-10-0871
+    datum: '2026-10-14'
+    faellig_am: '2026-11-13'
+    betrag:
+      betrag: 1237.6
+      waehrung: EUR
+    gehoert_zu:
+      beispiel: best_lorenz
+- typ: rechnung_bestellung:rechnung
+  schluessel: gs_lorenz
+  werte:
+    von:
+      beispiel: org_lorenz
+    rechnungsnummer: GS 26-10-0042
+    datum: '2026-10-22'
+    betrag:
+      betrag: -154.7
+      waehrung: EUR
+    gehoert_zu:
+      beispiel: best_lorenz
+luecken: []
+testfragen: []
+aehnlich:
+- - t6-01
+  - t6-02
+fallen:
+- - t6-02
+  - t6-03
+- - t6-03
+  - t6-04

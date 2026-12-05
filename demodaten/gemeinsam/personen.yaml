@@ -1,0 +1,158 @@
+# Personas und Haushalte – alles erfunden.
+winkler:
+  persona: Markus (Stufe 3, technikaffiner Haushalts-Admin)
+  name: Markus Winkler
+  mitbewohner: [Anja Winkler]
+  strasse: Ahornweg
+  hausnummer: "7"
+  plz: "34567"
+  ort: Ahornfeld
+becker:
+  persona: Lena (Stufe 1, Einsteiger-Familie)
+  name: Lena Becker
+  mitbewohner: [Tom Becker, Jonas Becker]
+  strasse: Lindenstraße
+  hausnummer: "23"
+  plz: "34569"
+  ort: Ahornfeld
+jonas:
+  persona: Jonas (Stufe 2, Familienmitglied mit wenig Rechten, 16, Lenas Sohn)
+  name: Jonas Becker
+  strasse: Lindenstraße
+  hausnummer: "23"
+  plz: "34569"
+  ort: Ahornfeld
+lange:
+  persona: Mutter von Petra (81, lebt allein; Petra und ihre Brüder kümmern sich)
+  name: Gertrud Lange
+  strasse: Rosenweg
+  hausnummer: "4"
+  plz: "45678"
+  ort: Bergstedt
+petra:
+  persona: Petra (Stufe 4, sorgt mit ihren Brüdern für die Mutter)
+  name: Petra Krüger
+  strasse: Mühlenstraße
+  hausnummer: "15"
+  plz: "45671"
+  ort: Seefeld
+oezdemir:
+  persona: Herr Özdemir (Stufe 5, Vermieter im Nebenerwerb, zwei Mehrfamilienhäuser)
+  name: Kemal Özdemir
+  strasse: Birkenallee
+  hausnummer: "31"
+  plz: "34567"
+  ort: Ahornfeld
+neumann:
+  persona: Mieter von Herrn Özdemir (Haus A, Wohnung 2, bis 2025)
+  name: Frank Neumann
+  strasse: Ulmenstraße
+  hausnummer: "10"
+  plz: "34567"
+  ort: Ahornfeld
+hartmann:
+  persona: Mieterin von Herrn Özdemir (Haus A, Wohnung 2, ab 2025)
+  name: Julia Hartmann
+  strasse: Ulmenstraße
+  hausnummer: "10"
+  plz: "34567"
+  ort: Ahornfeld
+schulze:
+  persona: Mieter von Herrn Özdemir (Haus A, Wohnung 1)
+  name: Familie Schulze
+  strasse: Ulmenstraße
+  hausnummer: "10"
+  plz: "34567"
+  ort: Ahornfeld
+roth:
+  persona: Mieter von Herrn Özdemir (Haus A, Wohnung 3)
+  name: Bernd Roth
+  strasse: Ulmenstraße
+  hausnummer: "10"
+  plz: "34567"
+  ort: Ahornfeld
+vogt:
+  persona: Katrin (Stufe 6, Grafikdesignerin, Einzelunternehmerin)
+  name: Katrin Vogt Grafikdesign
+  strasse: Am Kanal
+  hausnummer: "8"
+  plz: "12345"
+  ort: Hafenstadt
+pixelwerk:
+  persona: Kunde von Katrin (Agentur), Empfänger ihrer Ausgangsrechnungen
+  name: Pixelwerk Agentur GmbH
+  strasse: Speicherstraße
+  hausnummer: "21"
+  plz: "12347"
+  ort: Hafenstadt
+brandt:
+  persona: Tischlerei Brandt (Stufe 7, 12 Mitarbeitende, Büroleiterin Frau Brandt)
+  name: Tischlerei Brandt GmbH
+  strasse: Werkstraße
+  hausnummer: "5"
+  plz: "34575"
+  ort: Eichenau
+seidel:
+  persona: Kundin der Tischlerei Brandt (Einbauküche)
+  name: Claudia Seidel
+  strasse: Gartenstraße
+  hausnummer: "12"
+  plz: "34575"
+  ort: Eichenau
+# Firmen als Empfänger von Briefen, die eine Persona selbst schreibt (Kündigung, Schadenmeldung, Rechnung).
+an_stadtwerke:
+  persona: Empfänger (Firma)
+  name: Stadtwerke Ahornfeld GmbH, Kundenservice
+  strasse: Werkstraße
+  hausnummer: "2"
+  plz: "34567"
+  ort: Ahornfeld
+an_funkwelt:
+  persona: Empfänger (Firma)
+  name: Funkwelt Mobil GmbH, Kündigungen
+  strasse: Antennenweg
+  hausnummer: "1"
+  plz: "56782"
+  ort: Feldhausen
+an_lindgruen:
+  persona: Empfänger (Firma)
+  name: Lindgrün Versicherung AG, Schadenabteilung
+  strasse: Lindenring
+  hausnummer: "12"
+  plz: "56783"
+  ort: Feldhausen
+an_gesundkasse:
+  persona: Empfänger (Firma)
+  name: Pflegekasse bei der Gesundkasse Nord
+  strasse: Gesundheitsplatz
+  hausnummer: "5"
+  plz: "45670"
+  ort: Bergstedt
+an_xg6_gemeinde_ahornfeld:
+  persona: Empfänger (Firma)
+  name: Gemeindeverwaltung Ahornfeld
+  strasse: Rathausplatz
+  hausnummer: '1'
+  plz: '34567'
+  ort: Ahornfeld
+an_xcp_pflegeamt_bergstedt:
+  persona: Empfänger (Firma)
+  name: Pflegeamt Bergstedt
+  strasse: Rathausbogen
+  hausnummer: '2'
+  plz: '45678'
+  ort: Bergstedt
+an_xcp_schulze:
+  persona: Empfänger (Firma)
+  name: Familie Schulze
+  strasse: Ulmenstraße
+  hausnummer: '10'
+  plz: '34567'
+  ort: Ahornfeld
+an_xge_finanzamt_ahornfeld:
+  persona: Empfänger (Firma)
+  name: Finanzamt Ahornfeld
+  strasse: Amtsstraße
+  hausnummer: '3'
+  plz: '34567'
+  ort: Ahornfeld

@@ -1,0 +1,58 @@
+# K7 · Auto – zwei Fahrzeugscheine nach Umzug, Fahrzeugbrief, CoC neuer Bauart, Abmeldung
+# Anlass: Bitte des Clients zu registry #279 (Abschnitt 2 Zulassungsbescheinigung, Abschnitt 3 Fahrzeugpapiere).
+persona: vogt
+ding: Vela City 1.0, erst SM-KV 207, nach dem Umzug HS-KV 207
+zeitraum: 2020-03-02 bis 2026-10-14
+erzaehlung: Katrin kauft 2020 einen neuen Kleinwagen und meldet ihn in Sandmoor an. 2023 zieht sie nach Hafenstadt und
+  bekommt einen neuen Fahrzeugschein mit neuem Kennzeichen; der Fahrzeugbrief bleibt. Im Oktober 2026 verkauft sie das
+  Auto an einen Händler und meldet es vorher ab.
+mappen:
+- typ: basis:organisation
+  schluessel: org_zulassung_hafen
+  werte:
+    name: Stadt Hafenstadt – Kfz-Zulassungsbehörde
+    art: Behörde
+- typ: basis:organisation
+  schluessel: org_zulassung_sandmoor
+  werte:
+    name: Landkreis Sandmoor – Straßenverkehrsamt
+    art: Behörde
+- typ: fahrzeuge:fahrzeug
+  schluessel: fahrzeug_city
+  werte:
+    bezeichnung: Vela City 1.0
+    art: Pkw
+    kennzeichen: HS-KV 207
+    fin: VEL2C1T0000077421
+    erstzulassung: '2020-03-12'
+    hu_faellig: '2027-03-31'
+    status: außer Betrieb
+    abgemeldet_am: '2026-10-14'
+# Eigene Mappe ihres Typs mit Verweis statt Dokument der übergeordneten Mappe (1.12.2026)
+- typ: fahrzeuge:fahrzeugpapiere
+  schluessel: fp_k7_01
+  werte:
+    fahrzeug: {beispiel: fahrzeug_city}
+    art: CoC
+- typ: fahrzeuge:zulassungsbescheinigung
+  schluessel: zb_k7_02
+  werte:
+    fahrzeug: {beispiel: fahrzeug_city}
+    teil: Teil I
+    anlass: Erstzulassung
+- typ: fahrzeuge:zulassungsbescheinigung
+  schluessel: zb_k7_03
+  werte:
+    fahrzeug: {beispiel: fahrzeug_city}
+    teil: Teil I
+    anlass: Umzug
+- typ: fahrzeuge:zulassungsbescheinigung
+  schluessel: zb_k7_04
+  werte:
+    fahrzeug: {beispiel: fahrzeug_city}
+    teil: Teil II
+- typ: fahrzeuge:fahrzeugpapiere
+  schluessel: fp_k7_05
+  werte:
+    fahrzeug: {beispiel: fahrzeug_city}
+    art: Abmeldebescheinigung

@@ -1,0 +1,173 @@
+# L9 · Arbeit in der Kita und Gesundheit
+persona: becker
+ding: Arbeitsmedizinische Vorsorge, Krankmeldungen, Eisenmangel, Brille, Betriebsrente
+zeitraum: 2023-08-01 bis 2026-10-20
+erzaehlung: Lena arbeitet als Erzieherin in einer städtischen Kita. Dazu gehören Pflichtvorsorgen, zweimal eine Krankmeldung,
+  eine Grippeimpfung beim Betriebsarzt und die Betriebsrente. Beim Hausarzt fällt ein Eisenmangel auf.
+mappen:
+- typ: basis:person
+  schluessel: person_lena
+  werte:
+    vorname: Lena
+    nachname: Becker
+    beziehung: Familie
+- typ: basis:organisation
+  schluessel: org_kita
+  werte:
+    name: Stadt Ahornfeld – Kita Sonnenblume
+    art: Arbeitgeber
+- typ: basis:organisation
+  schluessel: org_amd
+  werte:
+    name: AMD Arbeitsmedizinischer Dienst Mitte GmbH
+    art: Arzt/Praxis
+- typ: basis:organisation
+  schluessel: org_sommerfeld
+  werte:
+    name: Hausarztpraxis Dr. Sommerfeld
+    art: Arzt/Praxis
+- typ: basis:organisation
+  schluessel: org_optik
+  werte:
+    name: Optik Klarblick
+    art: Lieferant
+- typ: basis:organisation
+  schluessel: org_zvk
+  werte:
+    name: Zusatzversorgungskasse Mitte
+    art: Versicherung
+- typ: haushalt:arbeitsverhaeltnis
+  schluessel: job_kita
+  werte:
+    arbeitgeber:
+      beispiel: org_kita
+    person_verweis:
+      beispiel: person_lena
+    taetigkeit: Erzieherin
+    beginn: '2023-08-01'
+- typ: haushalt:arbeitsmedizin
+  schluessel: bio_2023
+  werte:
+    person_verweis:
+      beispiel: person_lena
+    arbeitsverhaeltnis:
+      beispiel: job_kita
+    datum: '2023-07-20'
+    arzt:
+      beispiel: org_amd
+    anlass: Biostoffe
+    art: Pflichtvorsorge
+    naechste_vorsorge: '2026-07-01'
+- typ: haushalt:arbeitsmedizin
+  schluessel: bio_2026
+  werte:
+    person_verweis:
+      beispiel: person_lena
+    arbeitsverhaeltnis:
+      beispiel: job_kita
+    datum: '2026-07-08'
+    arzt:
+      beispiel: org_amd
+    anlass: Biostoffe
+    art: Pflichtvorsorge
+    naechste_vorsorge: '2029-07-01'
+- typ: gesundheit:arbeitsunfaehigkeit
+  schluessel: au_lena_1
+  werte:
+    person_verweis:
+      beispiel: person_lena
+    beginn: '2025-02-03'
+    ende: '2025-02-05'
+    bescheinigung: Erstbescheinigung
+    arzt:
+      beispiel: org_sommerfeld
+    arbeitsverhaeltnis:
+      beispiel: job_kita
+- typ: gesundheit:arbeitsunfaehigkeit
+  schluessel: au_lena_2
+  werte:
+    person_verweis:
+      beispiel: person_lena
+    beginn: '2026-03-09'
+    ende: '2026-03-13'
+    bescheinigung: Erstbescheinigung
+    arzt:
+      beispiel: org_sommerfeld
+    arbeitsverhaeltnis:
+      beispiel: job_kita
+- typ: gesundheit:impfung
+  schluessel: grippe_lena
+  werte:
+    person_verweis:
+      beispiel: person_lena
+    gegen: Grippe
+    datum: '2025-10-21'
+    naechste_auffrischung: '2026-10-01'
+- typ: gesundheit:gesundheitspass
+  schluessel: brillenpass
+  werte:
+    person_verweis:
+      beispiel: person_lena
+    art: Brillenpass
+    ausgestellt_am: '2024-05-06'
+- typ: gesundheit:behandlungsfall
+  schluessel: fall_eisen
+  werte:
+    person_verweis:
+      beispiel: person_lena
+    bezeichnung: Eisenmangel
+    icd: D50.9
+    fachgebiet: Allgemeinmedizin
+    praxis:
+      beispiel: org_sommerfeld
+    festgestellt_am: '2026-03-12'
+    status: in Behandlung
+- typ: gesundheit:befund
+  schluessel: labor_lena
+  werte:
+    art: Labor
+    datum: '2026-03-12'
+    person_verweis:
+      beispiel: person_lena
+    praxis:
+      beispiel: org_sommerfeld
+    behandlungsfall:
+      beispiel: fall_eisen
+- typ: gesundheit:therapie
+  schluessel: eisen
+  werte:
+    behandlungsfall:
+      beispiel: fall_eisen
+    art: Medikament
+    bezeichnung: Eisen(II)-sulfat 100 mg
+    verordnet_von:
+      beispiel: org_sommerfeld
+    beginn: '2026-03-13'
+    status: läuft
+- typ: haushalt:vorsorge
+  schluessel: zusatzrente
+  werte:
+    art: betriebliche Altersvorsorge
+    anbieter:
+      beispiel: org_zvk
+    vertragsnummer: ZV 0071 4429
+    person_verweis:
+      beispiel: person_lena
+    beginn: '2023-08-01'
+- typ: haushalt:bildung
+  schluessel: fortbildung_sprache
+  werte:
+    person_verweis:
+      beispiel: person_lena
+    art: Kurs
+    von: '2025-05-12'
+    bis: '2025-05-14'
+    abschluss: Sprachförderung im Kita-Alltag
+luecken: []
+testfragen: []
+aehnlich:
+- - l9-01
+  - l9-02
+- - l9-03
+  - l9-04
+fallen: []

@@ -1,0 +1,83 @@
+# Ö4 · Haus B – Dachrinne mit Gewährleistung und eine Lücke bei den Rauchmeldern
+persona: oezdemir
+ding: Mehrfamilienhaus Eschenweg 3 (Haus B)
+zeitraum: 2024-08-12 bis 2025-05-14
+erzaehlung: Die alten Dachrinnen an Haus B sind undicht. Herr Özdemir holt ein Angebot ein, lässt im September 2024 erneuern,
+  nimmt ab und bezahlt die etwas höhere Schlussrechnung. Im Mai 2025 prüft der Messdienst die Rauchmelder – für Wohnung 2
+  fehlt der Nachweis, weil dort niemand öffnete.
+mappen:
+- typ: basis:organisation
+  schluessel: org_dach_hoffmann
+  werte:
+    name: Dachdeckerei Hoffmann & Sohn
+    art: Handwerker
+    telefon: 01234 6620
+- typ: basis:organisation
+  schluessel: org_kramer
+  werte:
+    name: Messdienst Kramer GmbH
+    art: Sonstige
+- typ: haus:immobilie
+  schluessel: imm_haus_b
+  werte:
+    bezeichnung: Haus B Eschenweg 3
+    art: Eigentum
+    strasse: Eschenweg
+    hausnummer: '3'
+    plz: '34571'
+    ort: Birkental
+- typ: haus:wartung
+  schluessel: wartung_dach
+  werte:
+    immobilie:
+      beispiel: imm_haus_b
+    gegenstand: Dach
+    fachbetrieb:
+      beispiel: org_dach_hoffmann
+    zuletzt_am: '2024-09-27'
+    notiz: Dachrinnen und 3 Fallrohre 09/2024 erneuert, Gewährleistung bis 27.09.2029.
+- typ: haus:wartung
+  schluessel: wartung_rauchmelder
+  werte:
+    immobilie:
+      beispiel: imm_haus_b
+    gegenstand: Rauchmelder
+    fachbetrieb:
+      beispiel: org_kramer
+    zuletzt_am: '2025-05-14'
+    turnus: 12
+    naechste_faellig: '2026-05-14'
+# Rechnungen als eigene Mappe mit Verweis (Thomas, 1.12.2026)
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_oe4_03
+  werte:
+    von: {beispiel: org_dach_hoffmann}
+    datum: '2024-10-02'
+    gehoert_zu: {beispiel: wartung_dach}
+luecken:
+- fehlt: Wartungsnachweis Rauchwarnmelder 2025 für Eschenweg 3, Wohnung 2
+  mappe: wartung_rauchmelder
+  warum_wichtig: Die jährliche Prüfung ist Pflicht; im Schadenfall fragt die Versicherung danach.
+  hinweis_fuer_menschen: Für Wohnung 1 und 3 im Eschenweg gibt es den Rauchmelder-Nachweis 2025, für Wohnung 2 nicht. Wurde
+    dort geprüft?
+testfragen:
+- frage: Wer hat die Dachrinne gemacht, und gilt noch Gewährleistung?
+  treffer:
+  - oe4-02
+  auch_gut:
+  - oe4-03
+- frage: Was hat die Dachrinne gekostet?
+  treffer:
+  - oe4-03
+  warum: Nicht das Angebot – die Rechnung ist höher.
+- frage: Sind die Rauchmelder im Eschenweg geprüft?
+  treffer:
+  - oe4-04
+  - oe4-05
+  warum: Ja, außer Wohnung 2 – Lückenhinweis.
+aehnlich:
+- - oe4-04
+  - oe4-05
+fallen:
+- - oe4-01
+  - oe4-03

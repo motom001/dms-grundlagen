@@ -1,0 +1,303 @@
+# P6 · Reha der Mutter, Schwerbehindertenausweis, Petras Schilddrüse
+persona: petra
+ding: Kardiologische Reha, Grad der Behinderung, Impfungen der Mutter; Petras Schilddrüsenunterfunktion
+zeitraum: 1944-02-14 bis 2026-11-02
+erzaehlung: 'Nach einem Klinikaufenthalt geht die Mutter in Reha. Danach beantragt Petra einen Schwerbehindertenausweis, widerspricht
+  dem ersten Bescheid und bekommt einen höheren Grad. Nebenbei: Impfungen der Mutter, ihre Geburtsurkunde für die Rente, Petras
+  eigene Medikamentenpläne und eine Krankmeldung.'
+mappen:
+- typ: basis:person
+  schluessel: person_mutter
+  werte:
+    vorname: Gertrud
+    nachname: Lange
+    beziehung: Familie
+- typ: basis:person
+  schluessel: person_petra
+  werte:
+    vorname: Petra
+    nachname: Krüger
+    beziehung: Familie
+- typ: basis:organisation
+  schluessel: org_reha
+  werte:
+    name: Rehaklinik Bergblick
+    art: Arzt/Praxis
+- typ: basis:organisation
+  schluessel: org_versorgungsamt
+  werte:
+    name: Landesamt für Soziales Mitte
+    art: Behörde
+- typ: basis:organisation
+  schluessel: org_paulsen
+  werte:
+    name: Hausarztpraxis Dr. Ingrid Paulsen
+    art: Arzt/Praxis
+- typ: basis:organisation
+  schluessel: org_imhoff
+  werte:
+    name: Hausarztpraxis Dr. Imhoff
+    art: Arzt/Praxis
+- typ: basis:organisation
+  schluessel: org_apotheke
+  werte:
+    name: Rosen-Apotheke Bergstedt
+    art: Sonstige
+- typ: basis:organisation
+  schluessel: org_blutspende
+  werte:
+    name: Blutspendedienst Mitte
+    art: Verein
+- typ: basis:organisation
+  schluessel: org_kasse
+  werte:
+    name: Gesundkasse Nord
+    art: Versicherung
+- typ: basis:organisation
+  schluessel: org_ksk
+  werte:
+    name: Kreissparkasse Ahornfeld
+    art: Bank
+- typ: gesundheit:behandlungsfall
+  schluessel: fall_herz_reha
+  werte:
+    person_verweis:
+      beispiel: person_mutter
+    bezeichnung: Herzschwäche – Reha nach Dekompensation
+    icd: I50.13
+    fachgebiet: Innere Medizin
+    praxis:
+      beispiel: org_reha
+    festgestellt_am: '2026-01-05'
+    status: chronisch
+- typ: gesundheit:therapie
+  schluessel: reha
+  werte:
+    behandlungsfall:
+      beispiel: fall_herz_reha
+    art: Reha
+    bezeichnung: Kardiologische Anschlussreha
+    beginn: '2026-01-12'
+    ende: '2026-02-02'
+    status: abgeschlossen
+- typ: gesundheit:befund
+  schluessel: reha_bericht
+  werte:
+    art: Entlassungsbrief
+    datum: '2026-02-02'
+    person_verweis:
+      beispiel: person_mutter
+    praxis:
+      beispiel: org_reha
+    behandlungsfall:
+      beispiel: fall_herz_reha
+    wichtig: true
+- typ: gesundheit:medikamentenplan
+  schluessel: plan_reha
+  werte:
+    person_verweis:
+      beispiel: person_mutter
+    stand_vom: '2026-02-02'
+    ausgestellt_von:
+      beispiel: org_reha
+- typ: aemter:antrag
+  schluessel: antrag_gdb
+  werte:
+    behoerde:
+      beispiel: org_versorgungsamt
+    art: Sonstiges
+    an:
+      beispiel: person_mutter
+    gestellt_am: '2026-02-20'
+    aktenzeichen: SB 26-0441-7
+    status: bewilligt
+- typ: aemter:bescheid
+  schluessel: gdb_1
+  werte:
+    art: Sonstiges
+    von:
+      beispiel: org_versorgungsamt
+    an:
+      beispiel: person_mutter
+    aktenzeichen: SB 26-0441-7
+    bescheid_vom: '2026-05-12'
+    status: Einspruch eingelegt
+    antrag:
+      beispiel: antrag_gdb
+- typ: aemter:widerspruch
+  schluessel: widerspruch_gdb
+  werte:
+    art: Widerspruch
+    bescheid:
+      beispiel: gdb_1
+    eingelegt_am: '2026-06-03'
+    status: entschieden
+    ergebnis: abgeholfen
+- typ: aemter:ausweis
+  schluessel: sbausweis
+  werte:
+    art: Schwerbehindertenausweis
+    person_verweis:
+      beispiel: person_mutter
+    nummer: SB 26-0441-7
+    behoerde:
+      beispiel: org_versorgungsamt
+    ausgestellt_am: '2026-08-10'
+    ende: '2031-08-31'
+- typ: gesundheit:impfung
+  schluessel: zoster_1
+  werte:
+    person_verweis:
+      beispiel: person_mutter
+    gegen: Gürtelrose
+    datum: '2026-03-17'
+- typ: gesundheit:impfung
+  schluessel: zoster_2
+  werte:
+    person_verweis:
+      beispiel: person_mutter
+    gegen: Gürtelrose
+    datum: '2026-05-19'
+- typ: gesundheit:impfung
+  schluessel: pneumo
+  werte:
+    person_verweis:
+      beispiel: person_mutter
+    gegen: Pneumokokken
+    datum: '2026-03-17'
+- typ: aemter:urkunde
+  schluessel: geburt_mutter
+  werte:
+    art: Geburtsurkunde
+    personen:
+      beispiel: person_mutter
+    ereignis_am: '1944-02-14'
+    ort: Bergstedt
+    registernummer: G 88/1944
+- typ: aemter:bescheinigung
+  schluessel: pflegeperson
+  werte:
+    art: Sonstige
+    person_verweis:
+      beispiel: person_petra
+    behoerde:
+      beispiel: org_kasse
+    ausgestellt_am: '2026-01-20'
+- typ: finanzen:steuerjahr
+  schluessel: steuer_2025
+  werte:
+    jahr: '2025'
+- typ: finanzen:steuernachweis
+  schluessel: pv_mutter_2025
+  werte:
+    art: Beitragsbescheinigung
+    steuerjahr:
+      beispiel: steuer_2025
+    person_verweis:
+      beispiel: person_mutter
+    von:
+      beispiel: org_kasse
+    betrag:
+      betrag: 1388.4
+      waehrung: EUR
+    ausgestellt_am: '2026-01-27'
+- typ: finanzen:freistellungsauftrag
+  schluessel: fsa_mutter
+  werte:
+    bank:
+      beispiel: org_ksk
+    betrag:
+      betrag: 1000.0
+      waehrung: EUR
+    jahr: '2026'
+    person_verweis:
+      beispiel: person_mutter
+- typ: gesundheit:behandlungsfall
+  schluessel: fall_schilddruese
+  werte:
+    person_verweis:
+      beispiel: person_petra
+    bezeichnung: Schilddrüsenunterfunktion
+    icd: E03.9
+    fachgebiet: Allgemeinmedizin
+    praxis:
+      beispiel: org_imhoff
+    festgestellt_am: '2025-04-08'
+    status: chronisch
+- typ: gesundheit:befund
+  schluessel: labor_tsh
+  werte:
+    art: Labor
+    datum: '2025-04-08'
+    person_verweis:
+      beispiel: person_petra
+    praxis:
+      beispiel: org_imhoff
+    behandlungsfall:
+      beispiel: fall_schilddruese
+- typ: gesundheit:medikamentenplan
+  schluessel: plan_petra_2025
+  werte:
+    person_verweis:
+      beispiel: person_petra
+    stand_vom: '2025-04-15'
+    ausgestellt_von:
+      beispiel: org_imhoff
+- typ: gesundheit:medikamentenplan
+  schluessel: plan_petra_2026
+  werte:
+    person_verweis:
+      beispiel: person_petra
+    stand_vom: '2026-04-21'
+    ausgestellt_von:
+      beispiel: org_imhoff
+    ersetzt:
+      beispiel: plan_petra_2025
+- typ: gesundheit:medikamentenplan
+  schluessel: plan_mutter_apo
+  werte:
+    person_verweis:
+      beispiel: person_mutter
+    stand_vom: '2026-02-10'
+    ausgestellt_von:
+      beispiel: org_apotheke
+    ersetzt:
+      beispiel: plan_reha
+- typ: gesundheit:arbeitsunfaehigkeit
+  schluessel: au_petra_3
+  werte:
+    person_verweis:
+      beispiel: person_petra
+    beginn: '2026-10-26'
+    ende: '2026-11-02'
+    bescheinigung: Erstbescheinigung
+    arzt:
+      beispiel: org_imhoff
+- typ: gesundheit:gesundheitspass
+  schluessel: blutspende_petra
+  werte:
+    person_verweis:
+      beispiel: person_petra
+    art: Blutspendeausweis
+    ausgestellt_am: '2003-06-11'
+    letzter_eintrag_am: '2024-11-19'
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_reha_zuzahlung
+  werte:
+    von:
+      beispiel: org_reha
+    rechnungsnummer: ZZ-26-00412
+    datum: '2026-02-09'
+    betrag:
+      betrag: 220.0
+      waehrung: EUR
+luecken: []
+testfragen: []
+aehnlich:
+- - p6-02
+  - p6-03
+- - p6-15
+  - p6-16
+fallen:
+- - p6-15
+  - p6-02

@@ -1,0 +1,83 @@
+# L3 · Mietwohnung – Genossenschaftswohnung der Familie Becker
+persona: becker
+ding: Wohnung Lindenstraße 23, 2. OG links
+zeitraum: 2019-07-15 bis 2026-06-14
+erzaehlung: Lena und Tom ziehen 2019 in eine Genossenschaftswohnung. Jedes Jahr kommt die Betriebskostenabrechnung, 2022 mit
+  hoher Nachzahlung wegen Gas. Ende 2024 steigt die Miete, Rauchmelder werden regelmäßig geprüft.
+mappen:
+- typ: basis:organisation
+  schluessel: org_wohnbau
+  werte:
+    name: Wohnbau Ahornfeld eG
+    art: Vermieter
+    telefon: 01234 5550-0
+- typ: haus:immobilie
+  schluessel: wohnung_becker
+  werte:
+    bezeichnung: Wohnung Lindenstraße 23
+    art: Miete
+    strasse: Lindenstraße
+    hausnummer: '23'
+    plz: '34569'
+    ort: Ahornfeld
+    wohnflaeche: 74
+- typ: vertraege:vertrag
+  schluessel: vertrag_miete
+  werte:
+    bezeichnung: Mietvertrag Wohnung
+    von:
+      beispiel: org_wohnbau
+    art:
+      vorgabe: miete
+    vertragsnummer: NV-0233-0204
+    beginn: '2019-09-01'
+    verlaengerung: läuft unbefristet weiter
+    kuendigungsfrist:
+      anzahl: 3
+      einheit: monate
+    kuendigung_zum: Monatsende
+    mietart: Festmiete
+    kaltmiete:
+      betrag: 665.0
+      waehrung: EUR
+    vorauszahlung:
+      betrag: 190.0
+      waehrung: EUR
+    kaution:
+      betrag: 1860.0
+      waehrung: EUR
+    mieterhoehung_ab: '2024-12-01'
+    betrifft:
+      beispiel: wohnung_becker
+luecken: []
+testfragen:
+- frage: Wo ist unser Mietvertrag?
+  treffer:
+  - l3-01
+  warum: Heißt „Dauernutzungsvertrag“.
+- frage: Warum mussten wir 2023 so viel Nebenkosten nachzahlen?
+  treffer:
+  - l3-04
+  warum: Abrechnung für 2022, verschickt 2023; im Text „Betriebskosten“.
+- frage: Seit wann zahlen wir mehr Miete?
+  treffer:
+  - l3-08
+- frage: Welche Mängel standen beim Einzug im Protokoll?
+  treffer:
+  - l3-02
+- frage: Wie hoch ist unsere Kaution?
+  treffer:
+  - l3-01
+- frage: Wann kommt der Rauchmelder-Mann?
+  treffer:
+  - l3-10
+  auch_gut:
+  - l3-09
+aehnlich:
+- - l3-03
+  - l3-07
+- - l3-09
+  - l3-10
+fallen:
+- - l3-01
+  - l3-08

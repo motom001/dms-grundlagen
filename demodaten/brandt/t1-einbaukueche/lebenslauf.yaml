@@ -1,0 +1,103 @@
+# T1 · Einbauküche für eine Kundin – von der Anfrage bis zur Reklamation
+persona: brandt
+ding: Kundenauftrag Einbauküche Seidel
+zeitraum: 2025-02-03 bis 2025-07-18
+erzaehlung: Frau Seidel fragt eine Küche nach Maß an. Die Tischlerei misst auf, schickt ein Angebot, bekommt den Auftrag und
+  stellt den Abschlag. Das Material kommt vom Holzhändler auf Kommission. Nach Montage und Abnahme folgt die Schlussrechnung.
+  Im Sommer verziehen sich zwei Fronten – Reklamation und Austausch unter Gewährleistung.
+mappen:
+- typ: basis:organisation
+  schluessel: org_brandt
+  werte:
+    name: Tischlerei Brandt GmbH
+    art: Handwerker
+    eigene_organisation: true
+    ustid: DE999999977
+- typ: basis:person
+  schluessel: person_seidel
+  werte:
+    anrede: Frau
+    vorname: Claudia
+    nachname: Seidel
+    beziehung: Sonstige
+    telefon: 01234 6855
+    strasse: Gartenstraße
+    hausnummer: '12'
+    plz: '34575'
+    ort: Eichenau
+- typ: vertraege:vertrag
+  schluessel: auftrag_seidel
+  werte:
+    bezeichnung: Auftrag Küche Seidel
+    von:
+      beispiel: person_seidel
+    an:
+      beispiel: org_brandt
+    art:
+      vorgabe: sonstiges
+    vertragsnummer: AN-2025-031
+    beginn: '2025-03-03'
+    verlaengerung: endet
+    betrag:
+      betrag: 18450.0
+      waehrung: EUR
+    zahlweise: einmalig
+    unterschrieben_gegenseite_am: '2025-03-03'
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_abschlag
+  werte:
+    von:
+      beispiel: org_brandt
+    an:
+      beispiel: person_seidel
+    rechnungsnummer: AR-2025-018
+    datum: '2025-03-10'
+    betrag: 5535
+    zahlungseingang_am: '2025-03-21'
+    gehoert_zu:
+      beispiel: auftrag_seidel
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_schluss
+  werte:
+    von:
+      beispiel: org_brandt
+    an:
+      beispiel: person_seidel
+    rechnungsnummer: SR-2025-044
+    datum: '2025-05-23'
+    betrag: 12915
+    zahlungseingang_am: '2025-06-04'
+    gehoert_zu:
+      beispiel: auftrag_seidel
+luecken: []
+testfragen:
+- frage: Hat Frau Seidel die Küche komplett bezahlt?
+  treffer:
+  - t1-08
+  auch_gut:
+  - t1-05
+- frage: Was war mit den Fronten bei Seidel?
+  treffer:
+  - t1-09
+  - t1-10
+- frage: Bis wann haben wir Gewährleistung auf die Küche Seidel?
+  treffer:
+  - t1-07
+- frage: Wie breit war die Küchenwand bei Seidel?
+  treffer:
+  - t1-02
+  warum: Handschriftlicher Scan, 4.120 mm.
+- frage: Welches Holz haben wir für Seidel bestellt?
+  treffer:
+  - t1-06
+  warum: Absender ist der Holzhändler, nicht die Kundin.
+aehnlich:
+- - t1-05
+  - t1-08
+- - t1-09
+  - t1-10
+fallen:
+- - t1-03
+  - t1-04
+- - t1-07
+  - t1-08

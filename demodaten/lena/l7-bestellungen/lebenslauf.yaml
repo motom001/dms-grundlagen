@@ -1,0 +1,99 @@
+# L7 · Online-Bestellungen und Nebenkosten-Nachweis
+persona: becker
+ding: Zwei Bestellungen bei einem Versandhändler, eine Rücksendung; Bescheinigung haushaltsnaher Dienstleistungen
+zeitraum: 2026-01-30 bis 2026-03-20
+erzaehlung: Lena bestellt einen Wasserkocher und Handtücher; die Handtücher gehen zurück. Der Vermieter schickt die Bescheinigung
+  über haushaltsnahe Dienstleistungen aus der Nebenkostenabrechnung.
+mappen:
+- typ: basis:organisation
+  schluessel: org_shop
+  werte:
+    name: Haushaltswaren Direkt GmbH
+    art: Lieferant
+- typ: basis:organisation
+  schluessel: org_wohnbau
+  werte:
+    name: Wohnbau Ahornfeld
+    art: Vermieter
+- typ: basis:person
+  schluessel: person_lena
+  werte:
+    vorname: Lena
+    nachname: Becker
+    beziehung: Familie
+- typ: rechnung_bestellung:bestellung
+  schluessel: best_kocher
+  werte:
+    von:
+      beispiel: org_shop
+    bestellnummer: HD-1188204
+    datum: '2026-02-02'
+    betrag:
+      betrag: 39.99
+      waehrung: EUR
+    lieferstand: angekommen
+    ruecksendefrist: '2026-03-06'
+- typ: rechnung_bestellung:bestellung
+  schluessel: best_tuecher
+  werte:
+    von:
+      beispiel: org_shop
+    bestellnummer: HD-1188377
+    datum: '2026-02-03'
+    betrag:
+      betrag: 54.9
+      waehrung: EUR
+    lieferstand: zurückgeschickt
+    ruecksendefrist: '2026-03-07'
+- typ: finanzen:steuerjahr
+  schluessel: steuer_2025
+  werte:
+    jahr: '2025'
+- typ: finanzen:steuernachweis
+  schluessel: hhnd_2025
+  werte:
+    art: Haushaltsnahe Dienstleistungen
+    steuerjahr:
+      beispiel: steuer_2025
+    person_verweis:
+      beispiel: person_lena
+    von:
+      beispiel: org_wohnbau
+    betrag:
+      betrag: 318.4
+      waehrung: EUR
+    ausgestellt_am: '2026-03-20'
+- typ: finanzen:steuerjahr
+  schluessel: steuer_2024
+  werte:
+    jahr: '2024'
+- typ: finanzen:steuernachweis
+  schluessel: hhnd_2024
+  werte:
+    art: Haushaltsnahe Dienstleistungen
+    steuerjahr:
+      beispiel: steuer_2024
+    person_verweis:
+      beispiel: person_lena
+    von:
+      beispiel: org_wohnbau
+    betrag:
+      betrag: 296.1
+      waehrung: EUR
+    ausgestellt_am: '2025-03-18'
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_kocher
+  werte:
+    von:
+      beispiel: org_shop
+    rechnungsnummer: HDR-2026-0098821
+    datum: '2026-02-04'
+    betrag:
+      betrag: 39.99
+      waehrung: EUR
+    gehoert_zu:
+      beispiel: best_kocher
+luecken: []
+testfragen: []
+aehnlich: []
+fallen: []

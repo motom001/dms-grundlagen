@@ -1,0 +1,157 @@
+# L6 · Familie und Ämter – Kindergeld für Jonas
+persona: becker
+ding: Kindergeld für Jonas, Urkunden und Bescheinigungen
+zeitraum: 2010-03-14 bis 2026-09-10
+erzaehlung: Die Familienkasse prüft das Kindergeld für Jonas. Lena braucht dafür eine Schulbescheinigung, eine Meldebescheinigung
+  und sucht die Geburtsurkunde. Am Ende kommt der Bescheid.
+mappen:
+- typ: basis:organisation
+  schluessel: org_standesamt
+  werte:
+    name: Stadt Ahornfeld – Standesamt und Bürgerbüro
+    art: Behörde
+- typ: basis:organisation
+  schluessel: org_familienkasse
+  werte:
+    name: Familienkasse Mitte
+    art: Behörde
+- typ: basis:organisation
+  schluessel: org_schule
+  werte:
+    name: Gesamtschule am Lindenpark
+    art: Sonstige
+- typ: basis:person
+  schluessel: person_lena
+  werte:
+    vorname: Lena
+    nachname: Becker
+    beziehung: Familie
+- typ: basis:person
+  schluessel: person_jonas
+  werte:
+    vorname: Jonas
+    nachname: Becker
+    beziehung: Familie
+- typ: aemter:urkunde
+  schluessel: geburt_jonas
+  werte:
+    art: Geburtsurkunde
+    personen:
+      beispiel: person_jonas
+    ereignis_am: '2010-03-14'
+    ort: Ahornfeld
+    stelle:
+      beispiel: org_standesamt
+    registernummer: G 214/2010
+    ausgestellt_am: '2010-03-19'
+- typ: aemter:bescheinigung
+  schluessel: melde_jonas
+  werte:
+    art: Meldebescheinigung
+    person_verweis:
+      beispiel: person_jonas
+    behoerde:
+      beispiel: org_standesamt
+    ausgestellt_am: '2026-08-20'
+- typ: aemter:bescheinigung
+  schluessel: schule_jonas
+  werte:
+    art: Sonstige
+    person_verweis:
+      beispiel: person_jonas
+    behoerde:
+      beispiel: org_schule
+    ausgestellt_am: '2026-08-24'
+- typ: aemter:antrag
+  schluessel: antrag_kg
+  werte:
+    behoerde:
+      beispiel: org_familienkasse
+    art: Kindergeld
+    an:
+      beispiel: person_lena
+    gestellt_am: '2026-08-28'
+    aktenzeichen: 123FK456789
+    status: bewilligt
+- typ: aemter:bescheid
+  schluessel: bescheid_kg
+  werte:
+    art: Familienleistung
+    von:
+      beispiel: org_familienkasse
+    an:
+      beispiel: person_lena
+    aktenzeichen: 123FK456789
+    bescheid_vom: '2026-09-10'
+    gilt_ab: '2026-09-01'
+    betrag:
+      betrag: 255.0
+      waehrung: EUR
+    zahlweise: monatlich
+    antrag:
+      beispiel: antrag_kg
+- typ: basis:organisation
+  schluessel: org_kirche
+  werte:
+    name: Ev. Kirchengemeinde Ahornfeld
+    art: Sonstige
+- typ: aemter:urkunde
+  schluessel: taufe_jonas
+  werte:
+    art: Taufurkunde
+    personen:
+      beispiel: person_jonas
+    ereignis_am: '2010-06-20'
+    ort: Ahornfeld
+    stelle:
+      beispiel: org_kirche
+- typ: aemter:bescheinigung
+  schluessel: melde_lena
+  werte:
+    art: Meldebescheinigung
+    person_verweis:
+      beispiel: person_lena
+    behoerde:
+      beispiel: org_standesamt
+    ausgestellt_am: '2026-08-20'
+- typ: basis:person
+  schluessel: person_tom
+  werte:
+    vorname: Tom
+    nachname: Becker
+    beziehung: Familie
+- typ: aemter:urkunde
+  schluessel: heirat_lena
+  werte:
+    art: Heiratsurkunde
+    personen:
+      beispiel: person_lena
+    ereignis_am: '2008-09-06'
+    ort: Ahornfeld
+    stelle:
+      beispiel: org_standesamt
+    registernummer: E 71/2008
+- typ: vollmachten:vollmacht
+  schluessel: reise_jonas_2026
+  werte:
+    art: Einverständnis Reise mit Kind
+    vollmachtgeber:
+      beispiel: person_lena
+    ausgestellt_am: '2026-07-01'
+    gueltig_bis: '2026-08-02'
+    form: schriftlich
+luecken: []
+testfragen:
+- frage: Wo ist die Geburtsurkunde von Jonas?
+  treffer:
+  - l6-01
+- frage: Bis wann musste die Schulbescheinigung zur Familienkasse?
+  treffer:
+  - l6-02
+- frage: Wie viel Kindergeld bekommen wir für Jonas?
+  treffer:
+  - l6-05
+aehnlich:
+- - l6-03
+  - l6-04
+fallen: []

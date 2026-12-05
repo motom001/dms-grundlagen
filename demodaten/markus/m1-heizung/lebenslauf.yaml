@@ -1,0 +1,171 @@
+# M1 · Heizung – das Leitbeispiel des Satzes
+persona: winkler
+ding: Gas-Brennwerttherme Calora Condens 24 im Einfamilienhaus Ahornweg 7
+zeitraum: 2014-03-12 bis 2026-06-18
+erzaehlung: >-
+  2014 lässt Markus die alte Heizung durch eine Gas-Brennwerttherme ersetzen. Der Hersteller gibt 5 Jahre
+  Garantie, wenn jährlich gewartet wird und der Kaufbeleg vorliegt. Ab 2016 wartet derselbe Fachbetrieb die
+  Therme über einen Vertrag, jedes Jahr im Oktober. 2021 fällt eine laute Pumpe auf, im Februar 2022 wird sie
+  getauscht. 2024 steigt die Pauschale. Der Schornsteinfeger prüft alle zwei Jahre. 2026 lässt sich Markus
+  beraten und holt ein Angebot für eine Wärmepumpe ein – entschieden ist noch nichts.
+
+# Erwartete Mappen nach dem Einordnen aller Dokumente (Aufbau wie beispiele.yaml der Pakete).
+# Hinweis: Wie die Heizung künftig als eine Mappe erscheint (Anlage/Gerät oder Wartung), ist noch offen.
+# Bis dahin die heutige Verteilung.
+mappen:
+  - typ: haus:immobilie
+    schluessel: haus_winkler
+    werte: { bezeichnung: Einfamilienhaus Ahornweg 7, art: Eigentum, strasse: Ahornweg, hausnummer: "7", plz: "34567", ort: Ahornfeld, baujahr: "1998", wohnflaeche: 142 }
+  - typ: basis:organisation
+    schluessel: org_kessler
+    werte: { name: Kessler Wärme & Bad GmbH, art: Handwerker, kundennummer: K-20871, telefon: 01234 5671-0, email: kundendienst@kessler-waerme.example, strasse: Industriestraße, hausnummer: "12", plz: "34560", ort: Ahornfeld-Süd }
+  - typ: basis:organisation
+    schluessel: org_calora
+    werte: { name: Calora Heiztechnik AG, art: Lieferant, beschreibung: Hersteller der Therme, email: garantie@calora.example }
+  - typ: basis:organisation
+    schluessel: org_albrecht
+    werte: { name: "Jens Albrecht, Bezirksschornsteinfegermeister", art: Handwerker, telefon: 01234 5520 }
+  - typ: basis:organisation
+    schluessel: org_hellwig
+    werte: { name: Energieberatung Hellwig, art: Sonstige }
+  - typ: basis:organisation
+    schluessel: org_ostwald
+    werte: { name: Klimahaus Ostwald GmbH, art: Handwerker }
+  - typ: vertraege:vertrag
+    schluessel: vertrag_wartung
+    werte: { bezeichnung: Wartungsvertrag Heizung, von: { beispiel: org_kessler }, art: { vorgabe: sonstiges }, vertragsnummer: WV-1043, beginn: "2016-10-01", mindestlaufzeit: { anzahl: 15, einheit: monate }, verlaengerung: verlängert sich um, verlaengerung_um: { anzahl: 12, einheit: monate }, kuendigungsfrist: { anzahl: 3, einheit: monate }, kuendigung_zum: Jahresende, betrag: { betrag: 189.0, waehrung: EUR }, zahlweise: jährlich, betrifft: { beispiel: anschaffung_therme } }
+    # Seit Etappe 15 im Paket Verträge (vorher haushalt:vertrag). kuendigen_bis rechnet das Paket selbst.
+  - typ: haus:wartung
+    schluessel: wartung_heizung
+    werte: { immobilie: { beispiel: haus_winkler }, gegenstand: Heizung, fachbetrieb: { beispiel: org_kessler }, wartungsvertrag: { beispiel: vertrag_wartung }, zuletzt_am: "2025-10-14", turnus: 12, naechste_faellig: "2026-10-14", notiz: "Gas-Brennwerttherme Calora Condens 24, Seriennummer 2014-CC24-031877, Umwälzpumpe 02/2022 getauscht." }
+  - typ: haus:wartung
+    schluessel: wartung_schornstein
+    werte: { immobilie: { beispiel: haus_winkler }, gegenstand: Schornstein, fachbetrieb: { beispiel: org_albrecht }, zuletzt_am: "2025-06-17", turnus: 24, naechste_faellig: "2027-06-30" }
+  - typ: haushalt:anschaffung
+    schluessel: anschaffung_therme
+    werte: { gegenstand: Gas-Brennwerttherme Calora Condens 24, haendler: { beispiel: org_kessler }, kaufdatum: "2014-05-20", seriennummer: 2014-CC24-031877, garantie_bis: "2019-05-19" }
+    # preis bleibt leer: Der Kaufbeleg fehlt, das Angebot ist kein Kaufpreis.
+  # Rechnungen als eigene Mappe mit Verweis (Thomas, 1.12.2026)
+  - typ: rechnung_bestellung:rechnung
+    schluessel: re_m1_05
+    werte:
+      von: {beispiel: org_kessler}
+      datum: '2016-10-18'
+      gehoert_zu: {beispiel: wartung_heizung}
+  - typ: rechnung_bestellung:rechnung
+    schluessel: re_m1_06
+    werte:
+      von: {beispiel: org_kessler}
+      datum: '2017-10-10'
+      gehoert_zu: {beispiel: wartung_heizung}
+  - typ: rechnung_bestellung:rechnung
+    schluessel: re_m1_08
+    werte:
+      von: {beispiel: org_kessler}
+      datum: '2018-10-16'
+      gehoert_zu: {beispiel: wartung_heizung}
+  - typ: rechnung_bestellung:rechnung
+    schluessel: re_m1_09
+    werte:
+      von: {beispiel: org_kessler}
+      datum: '2019-10-08'
+      gehoert_zu: {beispiel: wartung_heizung}
+  - typ: rechnung_bestellung:rechnung
+    schluessel: re_m1_11
+    werte:
+      von: {beispiel: org_kessler}
+      datum: '2020-10-13'
+      gehoert_zu: {beispiel: wartung_heizung}
+  - typ: rechnung_bestellung:rechnung
+    schluessel: re_m1_12
+    werte:
+      von: {beispiel: org_kessler}
+      datum: '2021-10-12'
+      gehoert_zu: {beispiel: wartung_heizung}
+  - typ: rechnung_bestellung:rechnung
+    schluessel: re_m1_13
+    werte:
+      von: {beispiel: org_kessler}
+      datum: '2022-02-08'
+      gehoert_zu: {beispiel: wartung_heizung}
+  - typ: rechnung_bestellung:rechnung
+    schluessel: re_m1_15
+    werte:
+      von: {beispiel: org_kessler}
+      datum: '2022-10-11'
+      gehoert_zu: {beispiel: wartung_heizung}
+  - typ: rechnung_bestellung:rechnung
+    schluessel: re_m1_16
+    werte:
+      von: {beispiel: org_kessler}
+      datum: '2023-10-17'
+      gehoert_zu: {beispiel: wartung_heizung}
+  - typ: rechnung_bestellung:rechnung
+    schluessel: re_m1_19
+    werte:
+      von: {beispiel: org_kessler}
+      datum: '2024-10-15'
+      gehoert_zu: {beispiel: wartung_heizung}
+  - typ: rechnung_bestellung:rechnung
+    schluessel: re_m1_21
+    werte:
+      von: {beispiel: org_kessler}
+      datum: '2025-10-14'
+      gehoert_zu: {beispiel: wartung_heizung}
+  # Eigene Mappe ihres Typs mit Verweis statt Dokument der übergeordneten Mappe (1.12.2026)
+  - typ: aemter:bescheid
+    schluessel: bs_m1_07
+    werte:
+      art: Sonstiges
+      von: {beispiel: org_albrecht}
+      betrifft: {beispiel: haus_winkler}
+  - typ: aemter:bescheid
+    schluessel: bs_m1_20
+    werte:
+      art: Sonstiges
+      von: {beispiel: org_albrecht}
+      betrifft: {beispiel: haus_winkler}
+
+luecken:
+  - fehlt: Rechnung (Kaufbeleg) der Therme, Mai 2014
+    mappe: anschaffung_therme
+    warum_wichtig: Die Garantieurkunde verlangt im Garantiefall den Kaufbeleg; ohne ihn fehlt auch der Kaufpreis.
+    hinweis_fuer_menschen: >-
+      Zur Heizung gibt es Angebot, Garantieurkunde und Wartungsvertrag, aber keinen Kaufbeleg.
+      Ohne ihn ist eine Garantie schwer nachzuweisen. Vielleicht liegt er noch im Ordner von 2014?
+
+testfragen:
+  - frage: Haben wir einen Wartungsvertrag für die Heizung?
+    treffer: [m1-04]
+    warum: Im Dokument steht „Instandhaltung der Therme“, das Wort Wartungsvertrag nur in der Überschrift.
+  - frage: Was hat die neue Heizungspumpe gekostet?
+    treffer: [m1-13]
+    warum: Im Dokument heißt sie Umwälzpumpe.
+  - frage: Wann war der Schornsteinfeger zuletzt da?
+    treffer: [m1-20]
+    auch_gut: [m1-17]
+  - frage: Bis wann hatte die Therme Garantie?
+    treffer: [m1-03]
+  - frage: Welche Seriennummer hat unsere Heizung?
+    treffer: [m1-03, m1-02]
+    warum: m1-02 ist ein Scan mit Fehlern der Texterkennung (O statt 0).
+  - frage: Was kostet die Heizungswartung seit der Preiserhöhung?
+    treffer: [m1-18, m1-21]
+  - frage: Bis wann muss ich den Wartungsvertrag kündigen, wenn die Wärmepumpe kommt?
+    treffer: [m1-04]
+    auch_gut: [m1-22]
+    warum: Frist 3 Monate zum Jahresende; die Energieberatung rät, erst zu kündigen, wenn der Tausch feststeht.
+  - frage: Was würde eine Wärmepumpe kosten?
+    treffer: [m1-23]
+  - frage: Wurde die Pumpe schon vorher mal bemängelt?
+    treffer: [m1-12]
+
+aehnlich:   # Paare, die als ähnlich gelten müssen
+  - [m1-05, m1-21]   # Wartungsrechnungen 2016 und 2025
+  - [m1-10, m1-17]   # Abgasmessung 2020 und 2024
+  - [m1-07, m1-20]   # Feuerstättenbescheide 2018 und 2025
+  - [m1-12, m1-13]   # Hinweis auf laute Pumpe und Reparatur
+
+fallen:
+  - [m1-01, m1-23]   # beides Angebote zur Heizung, aber andere Anlage und anderer Absender
+  - [m1-04, m1-18]   # Preisanpassung erwähnt eine Kündigungsmöglichkeit, ist aber keine Kündigung

@@ -1,0 +1,347 @@
+# Extern · Microsoft Copilot powered by GPT-5.6
+persona: extern
+ding: Dokumente von Microsoft Copilot powered by GPT-5.6
+quelle: Microsoft Copilot powered by GPT-5.6
+erzaehlung: Von einer anderen KI erzeugt (werkzeuge/prompt_bauen.py), eingelesen mit werkzeuge/einlesen.py.
+mappen:
+- typ: basis:organisation
+  schluessel: xcp_org_lichtquell
+  werte:
+    name: Lichtquell Energieversorgung GmbH
+    art: Versorger
+    iban: DE51509876547319042681
+    email: kundenservice@lichtquell.example
+    strasse: Sonnenring
+    hausnummer: '18'
+    plz: '34571'
+    ort: Birkental
+    land: Deutschland
+- typ: vertraege:vertrag
+  schluessel: xcp_strom_winkler
+  werte:
+    bezeichnung: Strom Ahornweg 7
+    von:
+      beispiel: xcp_org_lichtquell
+    an:
+      beispiel: xcp_winkler
+    art:
+      vorgabe: strom
+    vertragsnummer: ST-482771-04
+    beginn: '2023-04-01'
+    zahlweise: monatlich
+- typ: rechnung_bestellung:rechnung
+  schluessel: xcp_re_strom_2025
+  werte:
+    von:
+      beispiel: xcp_org_lichtquell
+    an:
+      beispiel: xcp_winkler
+    betrag:
+      betrag: 83.76
+      waehrung: EUR
+    rechnungsnummer: RE-2026-184729
+    datum: '2026-02-17'
+    faellig_am: '2026-03-05'
+    zahlweise: Lastschrift
+    betrifft:
+      beispiel: xcp_strom_winkler
+    gehoert_zu:
+      beispiel: xcp_strom_winkler
+    gefundene_kundennummer: KD 1048 7721
+    gefundene_vertragskontonummer: VK-8820-4176
+- typ: basis:organisation
+  schluessel: xcp_org_zahnraum
+  werte:
+    name: Zahnraum Feldhausen
+    art: Arzt/Praxis
+    iban: DE64287654310870014329
+    strasse: Marktbogen
+    hausnummer: '6'
+    plz: '34573'
+    ort: Feldhausen
+    land: Deutschland
+- typ: rechnung_bestellung:rechnung
+  schluessel: xcp_re_zahn_2024
+  werte:
+    von:
+      beispiel: xcp_org_zahnraum
+    an:
+      beispiel: xcp_becker
+    betrag:
+      betrag: 94.6
+      waehrung: EUR
+    rechnungsnummer: ZR-24-08174
+    datum: '2024-09-04'
+    faellig_am: '2024-09-18'
+    zahlweise: Überweisung
+    mahnstufe: 1. Mahnung
+- typ: basis:organisation
+  schluessel: xcp_org_sicherbund
+  werte:
+    name: Sicherbund Sachschutz AG
+    art: Versicherung
+    iban: DE27741258960553726190
+    strasse: Nordallee
+    hausnummer: '41'
+    plz: '45673'
+    ort: Birkental
+    land: Deutschland
+- typ: vertraege:vertrag
+  schluessel: xcp_hausrat_lange
+  werte:
+    bezeichnung: Hausratversicherung Rosenweg 4
+    von:
+      beispiel: xcp_org_sicherbund
+    an:
+      beispiel: xcp_lange
+    art:
+      vorgabe: versicherung
+    vertragsnummer: HS-71-440928
+    beginn: '2025-07-01'
+    betrag:
+      betrag: 78.0
+      waehrung: EUR
+    zahlweise: jährlich
+    versicherung_art: Hausrat
+    versicherte_personen:
+      beispiel: xcp_lange
+    selbstbeteiligung:
+      betrag: 150.0
+      waehrung: EUR
+    hauptfaelligkeit: '2026-07-01'
+- typ: basis:organisation
+  schluessel: xcp_org_pflegeamt
+  werte:
+    name: Pflegeamt Bergstedt
+    art: Behörde
+    strasse: Rathausbogen
+    hausnummer: '2'
+    plz: '45678'
+    ort: Bergstedt
+    land: Deutschland
+- typ: aemter:bescheid
+  schluessel: xcp_pflegebescheid_lange
+  werte:
+    art: Pflege
+    von:
+      beispiel: xcp_org_pflegeamt
+    an:
+      beispiel: xcp_lange
+    aktenzeichen: PF-26-10482-B
+    bescheid_vom: '2026-04-08'
+    gilt_ab: '2026-03-01'
+    vorlaeufig: nein
+    einspruch_bis: '2026-05-08'
+    status: Einspruch eingelegt
+- typ: aemter:widerspruch
+  schluessel: xcp_widerspruch_pflege_lange
+  werte:
+    art: Widerspruch
+    bescheid:
+      beispiel: xcp_pflegebescheid_lange
+    eingelegt_am: '2026-04-23'
+    begruendung_bis: '2026-05-15'
+    status: begründet
+- typ: basis:organisation
+  schluessel: xcp_org_mobilstern
+  werte:
+    name: Mobilstern Fahrzeughandel GmbH
+    art: Lieferant
+    strasse: Automeile
+    hausnummer: '11'
+    plz: '34572'
+    ort: Ahornfeld
+    land: Deutschland
+- typ: rechnung_bestellung:bestellung
+  schluessel: xcp_bestellung_pkw_winkler
+  werte:
+    von:
+      beispiel: xcp_org_mobilstern
+    bestellnummer: AB-2025-77104
+    datum: '2025-02-14'
+    betrag:
+      betrag: 29850.0
+      waehrung: EUR
+    lieferstand: bestellt
+    notiz: Auftragsbestätigung für Neufahrzeug; keine Rechnung.
+- typ: basis:organisation
+  schluessel: xcp_org_haushof
+  werte:
+    name: Haushof Objektservice GmbH
+    art: Handwerker
+    iban: DE83315792466001738294
+    strasse: Handwerkerhof
+    hausnummer: '9'
+    plz: '34576'
+    ort: Eichenau
+    land: Deutschland
+- typ: vermietung:mietobjekt
+  schluessel: xcp_mietobjekt_oezdemir_haus_a
+  werte:
+    bezeichnung: Haus A Ulmenstraße 10
+    art: Mehrfamilienhaus
+    strasse: Ulmenstraße
+    hausnummer: '10'
+    plz: '34567'
+    ort: Ahornfeld
+    land: Deutschland
+    einheiten: 3
+- typ: rechnung_bestellung:rechnung
+  schluessel: xcp_re_hausreinigung_a
+  werte:
+    von:
+      beispiel: xcp_org_haushof
+    an:
+      beispiel: xcp_oezdemir
+    betrag:
+      betrag: 214.2
+      waehrung: EUR
+    rechnungsnummer: HO-2025-03118
+    datum: '2025-03-31'
+    faellig_am: '2025-04-14'
+    zahlweise: Überweisung
+    umlagefaehig: ja
+    kostenart: Hausreinigung
+    steuerzeilen:
+    - netto:
+        betrag: 180.0
+        waehrung: EUR
+      steuerschluessel:
+        vorgabe: ust_19
+      steuer:
+        betrag: 34.2
+        waehrung: EUR
+      brutto:
+        betrag: 214.2
+        waehrung: EUR
+    arbeiten: Treppenhausreinigung Haus A, März 2025
+- typ: vermietung:nebenkostenabrechnung
+  schluessel: xcp_nka_haus_a_2025
+  werte:
+    mietobjekt:
+      beispiel: xcp_mietobjekt_oezdemir_haus_a
+    jahr: '2025'
+    von: '2025-01-01'
+    bis: '2025-12-31'
+    versenden_bis: '2026-12-31'
+    versendet_am: '2026-06-18'
+    kosten:
+      betrag: 6842.4
+      waehrung: EUR
+    ergebnis:
+      betrag: 186.4
+      waehrung: EUR
+    rechnungen:
+      beispiel: xcp_re_hausreinigung_a
+- typ: basis:organisation
+  schluessel: xcp_org_kreativdruck
+  werte:
+    name: Kreativdruck Hafenstadt GmbH
+    art: Lieferant
+    iban: DE76852963740492710583
+    strasse: Kaiweg
+    hausnummer: '14'
+    plz: '12346'
+    ort: Hafenstadt
+    land: Deutschland
+- typ: rechnung_bestellung:rechnung
+  schluessel: xcp_re_kreativdruck
+  werte:
+    von:
+      beispiel: xcp_org_kreativdruck
+    an:
+      beispiel: xcp_vogt
+    betrag:
+      betrag: 464.1
+      waehrung: EUR
+    rechnungsnummer: KD-2026-009381
+    datum: '2026-05-06'
+    faellig_am: '2026-05-20'
+    zahlweise: Überweisung
+    steuerzeilen:
+    - netto:
+        betrag: 390.0
+        waehrung: EUR
+      steuerschluessel:
+        vorgabe: ust_19
+      steuer:
+        betrag: 74.1
+        waehrung: EUR
+      brutto:
+        betrag: 464.1
+        waehrung: EUR
+- typ: basis:organisation
+  schluessel: xcp_org_wohnblick
+  werte:
+    name: Wohnblick Küchenmanufaktur GmbH
+    art: Handwerker
+    strasse: Möbelring
+    hausnummer: '3'
+    plz: '34574'
+    ort: Eichenau
+    land: Deutschland
+# Angebot ist kein Werbeschreiben (1.12.2026): wie die Angebote im eigenen Satz in die Mappe des möglichen Auftrags.
+- typ: vertraege:vertrag
+  schluessel: xcp_angebot_kueche_seidel
+  werte:
+    bezeichnung: Einbauküche Wohnblick (Angebot WK-AN-5581)
+    von: {beispiel: xcp_org_wohnblick}
+- typ: basis:organisation
+  schluessel: xcp_org_gesundheitskreis
+  werte:
+    name: Gesundheitskreis Bergstedt e.V.
+    art: Verein
+    strasse: Parkweg
+    hausnummer: '20'
+    plz: '45677'
+    ort: Bergstedt
+    land: Deutschland
+- typ: basis:person
+  schluessel: xcp_becker
+  werte:
+    vorname: Lena
+    nachname: Becker
+    strasse: Lindenstraße
+    hausnummer: '23'
+    plz: '34569'
+    ort: Ahornfeld
+- typ: basis:person
+  schluessel: xcp_lange
+  werte:
+    vorname: Gertrud
+    nachname: Lange
+    strasse: Rosenweg
+    hausnummer: '4'
+    plz: '45678'
+    ort: Bergstedt
+- typ: basis:person
+  schluessel: xcp_oezdemir
+  werte:
+    vorname: Kemal
+    nachname: Özdemir
+    strasse: Birkenallee
+    hausnummer: '31'
+    plz: '34567'
+    ort: Ahornfeld
+- typ: basis:person
+  schluessel: xcp_vogt
+  werte:
+    vorname: Katrin
+    nachname: Vogt
+    strasse: Am Kanal
+    hausnummer: '8'
+    plz: '12345'
+    ort: Hafenstadt
+- typ: basis:person
+  schluessel: xcp_winkler
+  werte:
+    vorname: Markus
+    nachname: Winkler
+    strasse: Ahornweg
+    hausnummer: '7'
+    plz: '34567'
+    ort: Ahornfeld
+luecken: []
+testfragen: []
+aehnlich: []
+fallen: []

@@ -1,0 +1,170 @@
+# K2 · Eingangsrechnungen – Abo und Druckerei, zwei davon als E-Rechnung
+persona: vogt
+ding: Eingangsrechnungen Software und Druck
+zeitraum: 2025-03-21 bis 2026-09-01
+erzaehlung: Jeden Monat kommt die Rechnung für das Software-Abo, Anfang 2026 zweimal als E-Rechnung. Dazu Druckaufträge über
+  das Jahr.
+mappen:
+- typ: basis:organisation
+  schluessel: org_formwerk
+  werte:
+    name: Formwerk Software GmbH
+    art: Lieferant
+    kundennummer: FW-48812
+- typ: basis:organisation
+  schluessel: org_lehmann
+  werte:
+    name: Druckerei Lehmann KG
+    art: Lieferant
+- typ: rechnung_bestellung:rechnung
+  schluessel: er_formwerk_2025_10
+  werte:
+    von:
+      beispiel: org_formwerk
+    datum: '2025-10-01'
+    betrag: 59.49
+    zahlweise: Lastschrift
+- typ: rechnung_bestellung:rechnung
+  schluessel: er_formwerk_2025_11
+  werte:
+    von:
+      beispiel: org_formwerk
+    datum: '2025-11-01'
+    betrag: 59.49
+    zahlweise: Lastschrift
+- typ: rechnung_bestellung:rechnung
+  schluessel: er_formwerk_2025_12
+  werte:
+    von:
+      beispiel: org_formwerk
+    datum: '2025-12-01'
+    betrag: 59.49
+    zahlweise: Lastschrift
+- typ: rechnung_bestellung:rechnung
+  schluessel: er_formwerk_2026_01
+  werte:
+    von:
+      beispiel: org_formwerk
+    datum: '2026-01-01'
+    betrag: 59.49
+    zahlweise: Lastschrift
+- typ: rechnung_bestellung:rechnung
+  schluessel: er_formwerk_2026_02
+  werte:
+    von:
+      beispiel: org_formwerk
+    datum: '2026-02-01'
+    betrag: 59.49
+    zahlweise: Lastschrift
+- typ: rechnung_bestellung:rechnung
+  schluessel: er_formwerk_2026_03
+  werte:
+    von:
+      beispiel: org_formwerk
+    datum: '2026-03-01'
+    betrag: 59.49
+    zahlweise: Lastschrift
+- typ: rechnung_bestellung:rechnung
+  schluessel: er_formwerk_2026_04
+  werte:
+    von:
+      beispiel: org_formwerk
+    datum: '2026-04-01'
+    betrag: 59.49
+    zahlweise: Lastschrift
+- typ: rechnung_bestellung:rechnung
+  schluessel: er_formwerk_2026_05
+  werte:
+    von:
+      beispiel: org_formwerk
+    datum: '2026-05-01'
+    betrag: 59.49
+    zahlweise: Lastschrift
+- typ: rechnung_bestellung:rechnung
+  schluessel: er_formwerk_2026_06
+  werte:
+    von:
+      beispiel: org_formwerk
+    datum: '2026-06-01'
+    betrag: 59.49
+    zahlweise: Lastschrift
+- typ: rechnung_bestellung:rechnung
+  schluessel: er_formwerk_2026_07
+  werte:
+    von:
+      beispiel: org_formwerk
+    datum: '2026-07-01'
+    betrag: 59.49
+    zahlweise: Lastschrift
+- typ: rechnung_bestellung:rechnung
+  schluessel: er_formwerk_2026_08
+  werte:
+    von:
+      beispiel: org_formwerk
+    datum: '2026-08-01'
+    betrag: 59.49
+    zahlweise: Lastschrift
+- typ: rechnung_bestellung:rechnung
+  schluessel: er_formwerk_2026_09
+  werte:
+    von:
+      beispiel: org_formwerk
+    datum: '2026-09-01'
+    betrag: 59.49
+    zahlweise: Lastschrift
+- typ: rechnung_bestellung:rechnung
+  schluessel: er_lehmann_1
+  werte:
+    von:
+      beispiel: org_lehmann
+    zahlweise: Überweisung
+- typ: rechnung_bestellung:rechnung
+  schluessel: er_lehmann_2
+  werte:
+    von:
+      beispiel: org_lehmann
+    zahlweise: Überweisung
+- typ: rechnung_bestellung:rechnung
+  schluessel: er_lehmann_3
+  werte:
+    von:
+      beispiel: org_lehmann
+    zahlweise: Überweisung
+- typ: rechnung_bestellung:rechnung
+  schluessel: er_lehmann_4
+  werte:
+    von:
+      beispiel: org_lehmann
+    zahlweise: Überweisung
+luecken: []
+testfragen:
+- frage: Was kostet mich das Software-Abo im Jahr?
+  treffer:
+  - k2-01
+  - k2-02
+  - k2-03
+  - k2-04
+  - k2-05
+  - k2-06
+  - k2-07
+  - k2-08
+  - k2-09
+  - k2-10
+  - k2-11
+  - k2-12
+  warum: 12 × 59,49 € – Summe über alle.
+- frage: Welche Rechnungen kamen als E-Rechnung?
+  treffer:
+  - k2-04
+  - k2-05
+- frage: Was haben die Visitenkarten gekostet?
+  treffer:
+  - k2-14
+aehnlich:
+- - k2-01
+  - k2-12
+- - k2-03
+  - k2-04
+fallen:
+- - k2-04
+  - k2-03

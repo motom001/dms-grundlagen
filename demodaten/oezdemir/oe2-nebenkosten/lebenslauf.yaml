@@ -1,0 +1,141 @@
+# Ö2 · Nebenkosten Haus A – Belege rein, Abrechnungen raus
+persona: oezdemir
+ding: Betriebskosten des Mehrfamilienhauses Ulmenstraße 10
+zeitraum: 2024-12-02 bis 2026-09-22
+erzaehlung: Für Haus A kommen über das Jahr Grundsteuerbescheid, Versicherung, Müll, Wasser und Hausmeister-Rechnungen. Daraus
+  macht Herr Özdemir je Wohnung eine Betriebskostenabrechnung, für 2024 im Oktober 2025 und für 2025 im September 2026. Bei
+  Wohnung 2 wechselt 2025 der Mieter (Ö1).
+mappen:
+- typ: basis:organisation
+  schluessel: org_awa
+  werte:
+    name: Abfallwirtschaft Ahornfeld
+    art: Behörde
+- typ: vermietung:mietobjekt
+  schluessel: haus_a
+  werte:
+    bezeichnung: Haus A Ulmenstraße 10
+    art: Mehrfamilienhaus
+    strasse: Ulmenstraße
+    hausnummer: '10'
+    plz: '34567'
+    ort: Ahornfeld
+    einheiten: 3
+    grundsteuer_az: 999.010.0112.0
+- typ: vermietung:nebenkostenabrechnung
+  schluessel: nk_2024
+  werte:
+    mietobjekt:
+      beispiel: haus_a
+    jahr: '2024'
+    von: '2024-01-01'
+    bis: '2024-12-31'
+    versenden_bis: '2025-12-31'
+    versendet_am: '2025-10-14'
+    kosten: 8929.8
+- typ: vermietung:nebenkostenabrechnung
+  schluessel: nk_2025
+  werte:
+    mietobjekt:
+      beispiel: haus_a
+    jahr: '2025'
+    von: '2025-01-01'
+    bis: '2025-12-31'
+    versenden_bis: '2026-12-31'
+    versendet_am: '2026-09-22'
+# Rechnungen als eigene Mappe mit Verweis (Thomas, 1.12.2026)
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_oe2_02
+  werte:
+    datum: '2024-12-02'
+    betrifft: {beispiel: haus_a}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_oe2_03
+  werte:
+    datum: '2025-12-01'
+    betrifft: {beispiel: haus_a}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_oe2_06
+  werte:
+    von: {beispiel: org_stadtwerke}
+    datum: '2025-02-10'
+    betrifft: {beispiel: haus_a}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_oe2_07
+  werte:
+    von: {beispiel: org_stadtwerke}
+    datum: '2026-02-09'
+    betrifft: {beispiel: haus_a}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_oe2_08
+  werte:
+    datum: '2025-04-03'
+    betrifft: {beispiel: haus_a}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_oe2_09
+  werte:
+    datum: '2025-07-02'
+    betrifft: {beispiel: haus_a}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_oe2_10
+  werte:
+    datum: '2025-10-02'
+    betrifft: {beispiel: haus_a}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_oe2_11
+  werte:
+    datum: '2026-01-05'
+    betrifft: {beispiel: haus_a}
+# Eigene Mappe ihres Typs mit Verweis statt Dokument der übergeordneten Mappe (1.12.2026)
+- typ: aemter:bescheid
+  schluessel: bs_oe2_01
+  werte:
+    art: Grundsteuer
+    von: {beispiel: org_stadt}
+    betrifft: {beispiel: haus_a}
+- typ: aemter:bescheid
+  schluessel: bs_oe2_04
+  werte:
+    art: Gebühren
+    von: {beispiel: org_awa}
+    betrifft: {beispiel: haus_a}
+- typ: aemter:bescheid
+  schluessel: bs_oe2_05
+  werte:
+    art: Gebühren
+    von: {beispiel: org_awa}
+    betrifft: {beispiel: haus_a}
+luecken: []
+testfragen:
+- frage: Wie hoch ist die neue Grundsteuer für die Ulmenstraße?
+  treffer:
+  - oe2-01
+- frage: Bis wann muss die Nebenkostenabrechnung 2025 raus?
+  treffer: []
+  warum: Steht in keinem Dokument – Feld versenden_bis der Mappe (31.12.2026). Richtige Antwort kommt aus der Mappe, nicht
+    aus der Suche.
+- frage: Was muss Herr Roth für 2024 nachzahlen?
+  treffer:
+  - oe2-14
+- frage: Ist Neumanns Kaution-Einbehalt verrechnet?
+  treffer:
+  - oe2-13
+- frage: Was kostet der Hausmeister im Jahr?
+  treffer:
+  - oe2-08
+  - oe2-09
+  - oe2-10
+  - oe2-11
+  warum: Nur als Summe der vier Quartalsrechnungen.
+aehnlich:
+- - oe2-12
+  - oe2-15
+- - oe2-08
+  - oe2-10
+- - oe2-06
+  - oe2-07
+fallen:
+- - oe2-02
+  - oe2-03
+- - oe2-04
+  - oe2-05

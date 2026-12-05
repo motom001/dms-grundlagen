@@ -1,0 +1,117 @@
+# T8 · Fuhrpark – Erdgas-Kombi und Kompakttraktor der Tischlerei: Fahrzeugpapiere, HU mit Gasanlagenprüfung, Zweitschrift
+# Anlass: Vergleich mit öffentlich versteigerten Behördenfahrzeugen (Aufbau, nicht Inhalt) – dms #1713, #1714, #1715,
+# registry #277 und #278.
+persona: brandt
+ding: Erdgas-Kombi EN-TB 512, Kompakttraktor EN-TB 9 und Lkw EN-TB 120 der Tischlerei
+zeitraum: 2015-04-20 bis 2026-05-06
+erzaehlung: Die Tischlerei fährt seit 2015 einen Kombi mit Erdgasantrieb (Fahrzeugbrief, CoC, Fahrzeugschein). Die HU im
+  Mai 2026 kommt mehr als zwei Monate zu spät; der Prüfer stellt zwei erhebliche Mängel an der Bremse fest, die noch
+  während der Prüfung behoben werden – Ergebnis ohne erkennbare Mängel. Am selben Tag gibt es die Gasanlagenprüfung als
+  eigenes Blatt. Für den Kompakttraktor auf dem Holzplatz fordert Frau Brandt eine Zweitschrift des HU-Berichts an;
+  unter „km-Stand“ stehen dort Betriebsstunden. Der 12-t-Lkw mit Pritsche und Ladekran wurde 2020 als Fahrgestell
+  (CoC unvollständig) gekauft und mit Aufbau einzeln genehmigt; er muss halbjährlich zur Sicherheitsprüfung.
+mappen:
+- typ: basis:organisation
+  schluessel: org_fpn
+  werte:
+    name: Fahrzeugprüfung Nordheide GmbH & Co. KG
+    art: Sonstige
+- typ: basis:organisation
+  schluessel: org_pruefdienst_ei
+  werte:
+    name: Prüfdienst Mitte, Prüfstelle Ahornfeld
+    art: Sonstige
+- typ: fahrzeuge:fahrzeug
+  schluessel: fahrzeug_erdgas
+  werte:
+    bezeichnung: Vela Kombi CNG
+    art: Pkw
+    kennzeichen: EN-TB 512
+    fin: VEL1C0G0000048213
+    erstzulassung: '2015-05-12'
+    hu_faellig: '2028-05-31'
+- typ: fahrzeuge:fahrzeug
+  schluessel: fahrzeug_traktor
+  werte:
+    bezeichnung: Feldkamp KT 45 Kompakttraktor
+    art: Sonstige
+    kennzeichen: EN-TB 9
+    fin: FKP0KT45000003117
+    erstzulassung: '2011-03-02'
+    hu_faellig: '2028-01-31'
+- typ: fahrzeuge:hauptuntersuchung
+  schluessel: hu_erdgas_2026
+  werte:
+    fahrzeug:
+      beispiel: fahrzeug_erdgas
+    geprueft_am: '2026-05-05'
+    pruefstelle:
+      beispiel: org_fpn
+    pruefbericht_nr: '10644201517002'
+    kilometerstand: 128406
+    ergebnis: ohne Mängel
+    naechste_hu: '2028-05-01'
+- typ: fahrzeuge:hauptuntersuchung
+  schluessel: hu_traktor_2026
+  werte:
+    fahrzeug:
+      beispiel: fahrzeug_traktor
+    geprueft_am: '2026-01-12'
+    pruefstelle:
+      beispiel: org_pruefdienst_ei
+    pruefbericht_nr: 0DE0AHF0PDM001873
+    ergebnis: ohne Mängel
+    naechste_hu: '2028-01-01'
+- typ: fahrzeuge:fahrzeug
+  schluessel: fahrzeug_lkw
+  werte:
+    bezeichnung: Vela T12 Pritsche mit Ladekran
+    art: Sonstige   # Auswahl kennt kein Lkw (Hinweis an Clients, registry #279)
+    kennzeichen: EN-TB 120
+    fin: VEL4T12P0F0005521
+    erstzulassung: '2020-09-15'
+    hu_faellig: '2027-09-30'
+# Eigene Mappe ihres Typs mit Verweis statt Dokument der übergeordneten Mappe (1.12.2026)
+- typ: fahrzeuge:zulassungsbescheinigung
+  schluessel: zb_t8_01
+  werte:
+    fahrzeug: {beispiel: fahrzeug_erdgas}
+    teil: Teil II
+- typ: fahrzeuge:fahrzeugpapiere
+  schluessel: fp_t8_02
+  werte:
+    fahrzeug: {beispiel: fahrzeug_erdgas}
+    art: CoC
+- typ: fahrzeuge:zulassungsbescheinigung
+  schluessel: zb_t8_03
+  werte:
+    fahrzeug: {beispiel: fahrzeug_erdgas}
+    teil: Teil I
+- typ: fahrzeuge:zulassungsbescheinigung
+  schluessel: zb_t8_04
+  werte:
+    fahrzeug: {beispiel: fahrzeug_erdgas}
+    teil: Teil I
+- typ: fahrzeuge:hauptuntersuchung
+  schluessel: pr_t8_06
+  werte:
+    fahrzeug: {beispiel: fahrzeug_erdgas}
+- typ: fahrzeuge:gutachten
+  schluessel: ga_t8_08
+  werte:
+    fahrzeug: {beispiel: fahrzeug_traktor}
+    art: § 21 StVZO
+- typ: fahrzeuge:fahrzeugpapiere
+  schluessel: fp_t8_09
+  werte:
+    fahrzeug: {beispiel: fahrzeug_lkw}
+    art: CoC
+- typ: fahrzeuge:gutachten
+  schluessel: ga_t8_10
+  werte:
+    fahrzeug: {beispiel: fahrzeug_lkw}
+    art: § 21 StVZO
+- typ: fahrzeuge:hauptuntersuchung
+  schluessel: pr_t8_11
+  werte:
+    fahrzeug: {beispiel: fahrzeug_lkw}

@@ -1,0 +1,1792 @@
+# Erfundene Absender. Vor einer Veröffentlichung gegen echte Firmen prüfen.
+# Schlüssel = Wert für "absender" in den Dokumenten.
+kessler:
+  name: Kessler Wärme & Bad GmbH
+  art: Handwerker
+  beschreibung: Heizung, Sanitär, Kundendienst
+  strasse: Industriestraße
+  hausnummer: "12"
+  plz: "34560"
+  ort: Ahornfeld-Süd
+  telefon: 01234 5671-0
+  email: kundendienst@kessler-waerme.example
+  internet: www.kessler-waerme.example
+  iban: DE24 1234 5678 0000 4711 01
+  ustid: DE999999991
+  kundennummer: K-20871          # Kundennummer von Markus bei Kessler
+  stil: { farbe: "#B5422B", schrift: sans, logo: "K" }
+calora:
+  name: Calora Heiztechnik AG
+  art: Lieferant
+  beschreibung: Hersteller der Therme (Garantie, Registrierung)
+  strasse: Am Brennerpark
+  hausnummer: "1"
+  plz: "56780"
+  ort: Feldhausen
+  telefon: 01234 9000-0
+  email: garantie@calora.example
+  internet: www.calora.example
+  stil: { farbe: "#1F5F8B", schrift: sans, logo: "C" }
+albrecht:
+  name: Jens Albrecht, Bezirksschornsteinfegermeister
+  art: Handwerker
+  beschreibung: Kehrbezirk Ahornfeld III
+  strasse: Lindenhof
+  hausnummer: "3"
+  plz: "34567"
+  ort: Ahornfeld
+  telefon: 01234 5520
+  email: albrecht@schornstein-ahornfeld.example
+  ustid: DE999999992
+  stil: { farbe: "#222222", schrift: serif, logo: "" }
+hellwig:
+  name: Energieberatung Hellwig
+  art: Sonstige
+  beschreibung: Energieberaterin für Wohngebäude
+  strasse: Marktplatz
+  hausnummer: "9"
+  plz: "34567"
+  ort: Ahornfeld
+  telefon: 01234 5583
+  email: post@hellwig-energie.example
+  stil: { farbe: "#3C7A4A", schrift: sans, logo: "H" }
+ostwald:
+  name: Klimahaus Ostwald GmbH
+  art: Handwerker
+  beschreibung: Wärmepumpen, Lüftung
+  strasse: Gewerbering
+  hausnummer: "40"
+  plz: "34571"
+  ort: Birkental
+  telefon: 01234 6610-0
+  email: angebote@klimahaus-ostwald.example
+  ustid: DE999999993
+  stil: { farbe: "#0E7C86", schrift: sans, logo: "O" }
+stadtwerke:
+  name: "Stadtwerke Ahornfeld GmbH"
+  art: Versorger
+  beschreibung: "Strom, Gas, Wasser"
+  strasse: Werkstraße
+  hausnummer: "2"
+  plz: "34567"
+  ort: Ahornfeld
+  telefon: 01234 5800-0
+  email: service@stadtwerke-ahornfeld.example
+  internet: www.stadtwerke-ahornfeld.example
+  iban: DE85 1234 5678 0000 5800 01
+  ustid: DE999999994
+  stil: { farbe: "#00589B", schrift: sans, logo: "S" }
+nordgas:
+  name: "Nordgas Energie AG"
+  art: Versorger
+  beschreibung: "Gas und Strom bundesweit"
+  strasse: Hafenkai
+  hausnummer: "100"
+  plz: "12340"
+  ort: Hafenstadt
+  telefon: 01234 7700-0
+  email: kundenservice@nordgas.example
+  internet: www.nordgas.example
+  iban: DE00 1234 5678 0000 7700 02
+  ustid: DE999999995
+  stil: { farbe: "#E07A1F", schrift: sans, logo: "N" }
+feldmann:
+  name: "Autohaus Feldmann GmbH"
+  art: Händler
+  beschreibung: "Neu- und Gebrauchtwagen, Werkstatt"
+  strasse: Ringstraße
+  hausnummer: "55"
+  plz: "34567"
+  ort: Ahornfeld
+  telefon: 01234 5900-0
+  email: service@autohaus-feldmann.example
+  internet: www.autohaus-feldmann.example
+  iban: DE79 1234 5678 0000 5900 03
+  ustid: DE999999996
+  stil: { farbe: "#2B2B6E", schrift: sans, logo: "F" }
+zulassung:
+  name: "Landkreis Ahornfeld – Zulassungsstelle"
+  art: Behörde
+  beschreibung: "Fahrzeugzulassung"
+  strasse: Kreishaus
+  hausnummer: "1"
+  plz: "34560"
+  ort: Ahornfeld-Süd
+  telefon: 01234 5000-0
+  email: zulassung@landkreis-ahornfeld.example
+  internet: www.landkreis-ahornfeld.example
+  stil: { farbe: "#444444", schrift: serif, logo: "" }
+pruefdienst:
+  name: "Prüfdienst Mitte, Prüfstelle Ahornfeld"
+  art: Sonstige
+  beschreibung: "Hauptuntersuchung, Abgasuntersuchung"
+  strasse: Am Messplatz
+  hausnummer: "3"
+  plz: "34567"
+  ort: Ahornfeld
+  telefon: 01234 5930
+  email: ahornfeld@pruefdienst-mitte.example
+  internet: www.pruefdienst-mitte.example
+  ustid: DE999999997
+  stil: { farbe: "#1D6B3A", schrift: sans, logo: "P" }
+hansemobil:
+  name: "Hanse Mobil Versicherung AG"
+  art: Versicherung
+  beschreibung: "Kfz-Versicherung"
+  strasse: Versicherungsplatz
+  hausnummer: "1"
+  plz: "12341"
+  ort: Hafenstadt
+  telefon: 01234 8800-0
+  email: kfz@hansemobil.example
+  internet: www.hansemobil.example
+  iban: DE86 1234 5678 0000 8800 04
+  stil: { farbe: "#7A1F3D", schrift: sans, logo: "H" }
+sommer:
+  name: "Elektro Sommer Markt"
+  art: Händler
+  beschreibung: "Elektrogeräte, Haushalt, Multimedia"
+  strasse: Einkaufspark
+  hausnummer: "8"
+  plz: "34569"
+  ort: Ahornfeld
+  telefon: 01234 5640
+  email: info@elektro-sommer.example
+  internet: www.elektro-sommer.example
+  ustid: DE999999998
+  stil: { farbe: "#D62828", schrift: sans, logo: "ES" }
+garantieplus:
+  name: "Garantieschutz Plus GmbH"
+  art: Versicherung
+  beschreibung: "Garantieverlängerung für Haushaltsgeräte"
+  strasse: Postfach
+  hausnummer: "1180"
+  plz: "56781"
+  ort: Feldhausen
+  telefon: 01234 9100-0
+  email: schaden@garantieplus.example
+  internet: www.garantieplus.example
+  stil: { farbe: "#5B3E96", schrift: sans, logo: "G+" }
+brueckner:
+  name: "Hausgeräte-Service Brückner"
+  art: Handwerker
+  beschreibung: "Reparatur von Waschmaschinen, Trocknern, Spülmaschinen"
+  strasse: Bachgasse
+  hausnummer: "4"
+  plz: "34569"
+  ort: Ahornfeld
+  telefon: 01234 5677
+  email: service@brueckner-hausgeraete.example
+  iban: DE46 1234 5678 0000 5677 05
+  ustid: DE999999990
+  stil: { farbe: "#3A6EA5", schrift: sans, logo: "B" }
+funkwelt:
+  name: "Funkwelt Mobil GmbH"
+  art: Lieferant
+  beschreibung: "Mobilfunk"
+  strasse: Antennenweg
+  hausnummer: "1"
+  plz: "56782"
+  ort: Feldhausen
+  telefon: 01234 9200-0
+  email: kundenservice@funkwelt.example
+  internet: www.funkwelt.example
+  iban: DE30 1234 5678 0000 9200 06
+  ustid: DE999999981
+  stil: { farbe: "#E4007C", schrift: sans, logo: "fw" }
+netzstern:
+  name: "Netzstern Telekom AG"
+  art: Lieferant
+  beschreibung: "Mobilfunk und Internet"
+  strasse: Sternallee
+  hausnummer: "7"
+  plz: "12342"
+  ort: Hafenstadt
+  telefon: 01234 7300-0
+  email: hallo@netzstern.example
+  internet: www.netzstern.example
+  iban: DE61 1234 5678 0000 7300 07
+  ustid: DE999999982
+  stil: { farbe: "#0B7A75", schrift: sans, logo: "★" }
+wohnbau:
+  name: "Wohnbau Ahornfeld eG"
+  art: Vermieter
+  beschreibung: "Wohnungsgenossenschaft"
+  strasse: Genossenschaftsweg
+  hausnummer: "2"
+  plz: "34567"
+  ort: Ahornfeld
+  telefon: 01234 5550-0
+  email: vermietung@wohnbau-ahornfeld.example
+  internet: www.wohnbau-ahornfeld.example
+  iban: DE67 1234 5678 0000 5550 08
+  ustid: DE999999983
+  stil: { farbe: "#2E7D32", schrift: serif, logo: "W" }
+kramer:
+  name: "Messdienst Kramer GmbH"
+  art: Dienstleister
+  beschreibung: "Rauchmelder, Heizkostenverteiler, Wasserzähler"
+  strasse: Zählerweg
+  hausnummer: "9"
+  plz: "34560"
+  ort: Ahornfeld-Süd
+  telefon: 01234 5710
+  email: termine@messdienst-kramer.example
+  internet: www.messdienst-kramer.example
+  ustid: DE999999984
+  stil: { farbe: "#F2A900", schrift: sans, logo: "MK" }
+lindgruen:
+  name: "Lindgrün Versicherung AG"
+  art: Versicherung
+  beschreibung: "Hausrat, Haftpflicht, Wohngebäude"
+  strasse: Lindenring
+  hausnummer: "12"
+  plz: "56783"
+  ort: Feldhausen
+  telefon: 01234 9300-0
+  email: schaden@lindgruen.example
+  internet: www.lindgruen.example
+  iban: DE94 1234 5678 0000 9300 09
+  stil: { farbe: "#4C8C2B", schrift: sans, logo: "L" }
+lindenpark:
+  name: "Gesamtschule am Lindenpark"
+  art: Schule
+  beschreibung: "Sekundarstufe I und II"
+  strasse: Parkstraße
+  hausnummer: "30"
+  plz: "34569"
+  ort: Ahornfeld
+  telefon: 01234 5611
+  email: sekretariat@gs-lindenpark.example
+  internet: www.gs-lindenpark.example
+  stil: { farbe: "#1565C0", schrift: serif, logo: "" }
+kraus:
+  name: "Kiosk am Sonnenbad, Inh. Monika Kraus"
+  art: Arbeitgeber
+  beschreibung: "Kiosk im Freibad"
+  strasse: Badweg
+  hausnummer: "1"
+  plz: "34569"
+  ort: Ahornfeld
+  telefon: 01234 5622
+  email: kiosk@sonnenbad-ahornfeld.example
+  ustid: DE999999985
+  stil: { farbe: "#00A3C4", schrift: sans, logo: "☀" }
+gesundkasse:
+  name: "Pflegekasse bei der Gesundkasse Nord"
+  art: Versicherung
+  beschreibung: "Pflegeversicherung"
+  strasse: Gesundheitsplatz
+  hausnummer: "5"
+  plz: "45670"
+  ort: Bergstedt
+  telefon: 01234 6100-0
+  email: pflege@gesundkasse-nord.example
+  internet: www.gesundkasse-nord.example
+  stil: { farbe: "#006E51", schrift: sans, logo: "GN" }
+mdnord:
+  name: "Medizinischer Dienst Nord"
+  art: Behörde
+  beschreibung: "Begutachtung Pflegebedürftigkeit"
+  strasse: Gutachterweg
+  hausnummer: "2"
+  plz: "45670"
+  ort: Bergstedt
+  telefon: 01234 6200-0
+  email: pflege@md-nord.example
+  internet: www.md-nord.example
+  stil: { farbe: "#455A64", schrift: sans, logo: "MD" }
+weber:
+  name: "Notarin Dr. Sabine Weber"
+  art: Sonstige
+  beschreibung: "Notariat"
+  strasse: Am Markt
+  hausnummer: "6"
+  plz: "45678"
+  ort: Bergstedt
+  telefon: 01234 6310
+  email: notariat@notarin-weber.example
+  stil: { farbe: "#3E2723", schrift: serif, logo: "" }
+lange_privat:
+  name: "Gertrud Lange"
+  art: Privatperson
+  strasse: Rosenweg
+  hausnummer: "4"
+  plz: "45678"
+  ort: Bergstedt
+  stil: { farbe: "#555555", schrift: serif, logo: "" }
+paulsen:
+  name: "Hausarztpraxis Dr. Ingrid Paulsen"
+  art: Arzt/Praxis
+  beschreibung: "Allgemeinmedizin"
+  strasse: Brunnenstraße
+  hausnummer: "11"
+  plz: "45678"
+  ort: Bergstedt
+  telefon: 01234 6320
+  email: praxis@dr-paulsen.example
+  stil: { farbe: "#0277BD", schrift: sans, logo: "+" }
+klinikum:
+  name: "Klinikum Bergstedt"
+  art: Arzt/Praxis
+  beschreibung: "Klinik für Geriatrie"
+  strasse: Klinikallee
+  hausnummer: "1"
+  plz: "45670"
+  ort: Bergstedt
+  telefon: 01234 6400-0
+  email: geriatrie@klinikum-bergstedt.example
+  internet: www.klinikum-bergstedt.example
+  stil: { farbe: "#00838F", schrift: sans, logo: "KB" }
+rentenkasse:
+  name: "Rentenkasse Nord"
+  art: Behörde
+  beschreibung: "Gesetzliche Rentenversicherung"
+  strasse: Rentenstraße
+  hausnummer: "1"
+  plz: "12343"
+  ort: Hafenstadt
+  telefon: 01234 7400-0
+  email: service@rentenkasse-nord.example
+  internet: www.rentenkasse-nord.example
+  stil: { farbe: "#1A237E", schrift: serif, logo: "" }
+helferhand:
+  name: "Helferhand Hausnotruf e. V."
+  art: Dienstleister
+  beschreibung: "Hausnotruf und Begleitung"
+  strasse: Sonnenweg
+  hausnummer: "3"
+  plz: "45678"
+  ort: Bergstedt
+  telefon: 01234 6500
+  email: notruf@helferhand.example
+  internet: www.helferhand.example
+  iban: DE81 1234 5678 0000 6500 10
+  stil: { farbe: "#C62828", schrift: sans, logo: "♥" }
+stadt_ahornfeld:
+  name: "Stadt Ahornfeld – Steueramt"
+  art: Behörde
+  beschreibung: "Grundbesitzabgaben"
+  strasse: Rathausplatz
+  hausnummer: "1"
+  plz: "34567"
+  ort: Ahornfeld
+  telefon: 01234 5100-0
+  email: steueramt@ahornfeld.example
+  internet: www.ahornfeld.example
+  iban: DE61 1234 5678 0000 5100 11
+  stil: { farbe: "#37474F", schrift: serif, logo: "" }
+feuersoz:
+  name: "Ahornfelder Feuersozietät"
+  art: Versicherung
+  beschreibung: "Wohngebäudeversicherung"
+  strasse: Brandschutzweg
+  hausnummer: "1"
+  plz: "34560"
+  ort: Ahornfeld-Süd
+  telefon: 01234 5200-0
+  email: gebaeude@feuersozietaet.example
+  internet: www.feuersozietaet.example
+  iban: DE82 1234 5678 0000 5200 12
+  stil: { farbe: "#B71C1C", schrift: serif, logo: "AF" }
+awa:
+  name: "Abfallwirtschaft Ahornfeld"
+  art: Behörde
+  beschreibung: "Müllabfuhr, Wertstoffhof"
+  strasse: Recyclinghof
+  hausnummer: "1"
+  plz: "34560"
+  ort: Ahornfeld-Süd
+  telefon: 01234 5300-0
+  email: gebuehren@awa-ahornfeld.example
+  internet: www.awa-ahornfeld.example
+  iban: DE06 1234 5678 0000 5300 13
+  stil: { farbe: "#2E7D32", schrift: sans, logo: "A" }
+petersen:
+  name: "Hausmeisterdienst Petersen"
+  art: Handwerker
+  beschreibung: "Hausmeister, Treppenhaus, Winterdienst"
+  strasse: Kirchgasse
+  hausnummer: "2"
+  plz: "34567"
+  ort: Ahornfeld
+  telefon: 01234 5720
+  email: info@hausmeister-petersen.example
+  iban: DE06 1234 5678 0000 5720 14
+  ustid: DE999999986
+  stil: { farbe: "#6D4C41", schrift: sans, logo: "P" }
+dach_hoffmann:
+  name: "Dachdeckerei Hoffmann & Sohn"
+  art: Handwerker
+  beschreibung: "Dach, Dachrinne, Fassade"
+  strasse: Schieferweg
+  hausnummer: "6"
+  plz: "34571"
+  ort: Birkental
+  telefon: 01234 6620
+  email: buero@dach-hoffmann.example
+  iban: DE23 1234 5678 0000 6620 15
+  ustid: DE999999987
+  stil: { farbe: "#424242", schrift: serif, logo: "H&S" }
+oezdemir_verm:
+  name: "Kemal Özdemir – Vermietung"
+  art: Vermieter
+  beschreibung: "Ulmenstraße 10 und Eschenweg 3"
+  strasse: Birkenallee
+  hausnummer: "31"
+  plz: "34567"
+  ort: Ahornfeld
+  telefon: 01234 5733
+  email: vermietung@oezdemir.example
+  iban: DE63 1234 5678 0000 5733 16
+  stil: { farbe: "#283593", schrift: sans, logo: "KÖ" }
+neumann:
+  name: "Frank Neumann"
+  art: Privatperson
+  strasse: Ulmenstraße
+  hausnummer: "10"
+  plz: "34567"
+  ort: Ahornfeld
+  stil: { farbe: "#555555", schrift: serif, logo: "" }
+vogt_design:
+  name: "Katrin Vogt Grafikdesign"
+  art: Selbständige
+  beschreibung: "Corporate Design, Editorial, Illustration"
+  strasse: Am Kanal
+  hausnummer: "8"
+  plz: "12345"
+  ort: Hafenstadt
+  telefon: 01234 7110
+  email: hallo@katrinvogt.example
+  internet: www.katrinvogt.example
+  iban: DE49 1234 5678 0000 7110 17
+  ustid: DE999999988
+  stil: { farbe: "#8E24AA", schrift: sans, logo: "kv" }
+pixelwerk:
+  name: "Pixelwerk Agentur GmbH"
+  art: Kunde
+  beschreibung: "Agentur für Marken und Kampagnen"
+  strasse: Speicherstraße
+  hausnummer: "21"
+  plz: "12347"
+  ort: Hafenstadt
+  telefon: 01234 7120-0
+  email: einkauf@pixelwerk.example
+  internet: www.pixelwerk.example
+  ustid: DE999999989
+  stil: { farbe: "#FF6F00", schrift: sans, logo: "P" }
+formwerk:
+  name: "Formwerk Software GmbH"
+  art: Lieferant
+  beschreibung: "Design-Software im Abo"
+  strasse: Codeweg
+  hausnummer: "1"
+  plz: "56784"
+  ort: Feldhausen
+  telefon: 01234 9400-0
+  email: rechnung@formwerk.example
+  internet: www.formwerk.example
+  iban: DE93 1234 5678 0000 9400 18
+  ustid: DE999999979
+  stil: { farbe: "#263238", schrift: sans, logo: "F" }
+lehmann:
+  name: "Druckerei Lehmann KG"
+  art: Lieferant
+  beschreibung: "Offset- und Digitaldruck"
+  strasse: Papiermühle
+  hausnummer: "4"
+  plz: "12346"
+  ort: Hafenstadt
+  telefon: 01234 7130
+  email: auftrag@druckerei-lehmann.example
+  internet: www.druckerei-lehmann.example
+  iban: DE24 1234 5678 0000 7130 19
+  ustid: DE999999978
+  stil: { farbe: "#C2185B", schrift: serif, logo: "L" }
+finanzamt_hafen:
+  name: "Finanzamt Hafenstadt"
+  art: Behörde
+  strasse: Steuerplatz
+  hausnummer: "1"
+  plz: "12340"
+  ort: Hafenstadt
+  telefon: 01234 7000-0
+  email: poststelle@fa-hafenstadt.example
+  stil: { farbe: "#212121", schrift: serif, logo: "" }
+atrium:
+  name: "Atrium Versicherung AG"
+  art: Versicherung
+  beschreibung: "Berufshaftpflicht für Kreative"
+  strasse: Säulenhof
+  hausnummer: "2"
+  plz: "56785"
+  ort: Feldhausen
+  telefon: 01234 9500-0
+  email: gewerbe@atrium-versicherung.example
+  internet: www.atrium-versicherung.example
+  iban: DE87 1234 5678 0000 9500 20
+  stil: { farbe: "#5D4037", schrift: serif, logo: "A" }
+brandt:
+  name: "Tischlerei Brandt GmbH"
+  art: Handwerker
+  beschreibung: "Möbel nach Maß, Küchen, Innenausbau"
+  strasse: Werkstraße
+  hausnummer: "5"
+  plz: "34575"
+  ort: Eichenau
+  telefon: 01234 6800-0
+  email: buero@tischlerei-brandt.example
+  internet: www.tischlerei-brandt.example
+  iban: DE25 1234 5678 0000 6800 21
+  ustid: DE999999977
+  stil: { farbe: "#795548", schrift: serif, logo: "B" }
+seidel:
+  name: "Claudia Seidel"
+  art: Privatperson
+  strasse: Gartenstraße
+  hausnummer: "12"
+  plz: "34575"
+  ort: Eichenau
+  email: c.seidel@post.example
+  stil: { farbe: "#555555", schrift: sans, logo: "" }
+nordwald:
+  name: "Holzhandel Nordwald GmbH"
+  art: Lieferant
+  beschreibung: "Plattenwerkstoffe, Massivholz, Beschläge"
+  strasse: Sägewerkstraße
+  hausnummer: "20"
+  plz: "34577"
+  ort: Waldheim
+  telefon: 01234 6900-0
+  email: verkauf@holz-nordwald.example
+  internet: www.holz-nordwald.example
+  iban: DE46 1234 5678 0000 6900 22
+  ustid: DE999999976
+  stil: { farbe: "#33691E", schrift: sans, logo: "N" }
+gerlach:
+  name: "Maschinen Gerlach GmbH"
+  art: Händler
+  beschreibung: "Holzbearbeitungsmaschinen, Service"
+  strasse: Industriepark
+  hausnummer: "14"
+  plz: "34560"
+  ort: Ahornfeld-Süd
+  telefon: 01234 5740-0
+  email: service@maschinen-gerlach.example
+  internet: www.maschinen-gerlach.example
+  iban: DE83 1234 5678 0000 5740 23
+  ustid: DE999999975
+  stil: { farbe: "#F57C00", schrift: sans, logo: "G" }
+formatec:
+  name: "Formatec Maschinenbau GmbH"
+  art: Hersteller
+  beschreibung: "Formatkreissägen"
+  strasse: Werkweg
+  hausnummer: "1"
+  plz: "56786"
+  ort: Feldhausen
+  telefon: 01234 9600-0
+  email: doku@formatec.example
+  internet: www.formatec.example
+  stil: { farbe: "#1565C0", schrift: sans, logo: "FT" }
+wendt:
+  name: "Elektro-Prüfservice Wendt"
+  art: Handwerker
+  beschreibung: "Prüfung ortsfester und ortsveränderlicher Betriebsmittel"
+  strasse: Spannungsweg
+  hausnummer: "5"
+  plz: "34575"
+  ort: Eichenau
+  telefon: 01234 6810
+  email: pruefung@elektro-wendt.example
+  iban: DE07 1234 5678 0000 6810 24
+  ustid: DE999999974
+  stil: { farbe: "#FBC02D", schrift: sans, logo: "W" }
+winkler_privat:
+  name: "Markus Winkler"
+  art: Privatperson
+  strasse: Ahornweg
+  hausnummer: "7"
+  plz: "34567"
+  ort: Ahornfeld
+  email: markus@winkler-ahornfeld.example
+  stil: { farbe: "#555555", schrift: sans, logo: "" }
+becker_privat:
+  name: "Lena Becker"
+  art: Privatperson
+  strasse: Lindenstraße
+  hausnummer: "23"
+  plz: "34569"
+  ort: Ahornfeld
+  email: lena.becker@post.example
+  stil: { farbe: "#555555", schrift: sans, logo: "" }
+krueger_privat:
+  name: "Petra Krüger (bevollmächtigt für Gertrud Lange)"
+  art: Privatperson
+  strasse: Mühlenstraße
+  hausnummer: "15"
+  plz: "45671"
+  ort: Seefeld
+  email: petra.krueger@post.example
+  stil: { farbe: "#555555", schrift: sans, logo: "" }
+ahornbank:
+  name: "Ahornbank eG"
+  art: Bank
+  beschreibung: "Genossenschaftsbank, Girokonto und Sparen"
+  strasse: Marktplatz
+  hausnummer: "2"
+  plz: "34567"
+  ort: Ahornfeld
+  telefon: 01234 7700-0
+  email: service@ahornbank.example
+  internet: www.ahornbank.example
+  stil: { farbe: "#1D4E89", schrift: sans, logo: "A" }
+nordkarte:
+  name: "Nordkarte Bank AG"
+  art: Bank
+  beschreibung: "Kreditkarten"
+  strasse: Kaistraße
+  hausnummer: "40"
+  plz: "12340"
+  ort: Hafenstadt
+  telefon: 01234 8800-0
+  email: kartenservice@nordkarte.example
+  internet: www.nordkarte.example
+  stil: { farbe: "#7A1F5C", schrift: sans, logo: "N" }
+standesamt_ahornfeld:
+  name: "Stadt Ahornfeld – Standesamt und Bürgerbüro"
+  art: Behörde
+  beschreibung: "Urkunden, Meldewesen"
+  strasse: Rathausplatz
+  hausnummer: "1"
+  plz: "34567"
+  ort: Ahornfeld
+  telefon: 01234 500-0
+  email: buergerbuero@ahornfeld.example
+  internet: www.ahornfeld.example
+  stil: { farbe: "#2F4F4F", schrift: serif, logo: "⚜" }
+familienkasse:
+  name: "Familienkasse Mitte"
+  art: Behörde
+  beschreibung: "Kindergeld"
+  strasse: Agenturweg
+  hausnummer: "9"
+  plz: "34560"
+  ort: Ahornfeld-Süd
+  telefon: 01234 4400-0
+  internet: www.familienkasse-mitte.example
+  stil: { farbe: "#003A70", schrift: sans, logo: "F" }
+finanzamt_ahornfeld:
+  name: "Finanzamt Ahornfeld"
+  art: Behörde
+  beschreibung: "Grundsteuerwerte, Einkommensteuer"
+  strasse: Steuerstraße
+  hausnummer: "3"
+  plz: "34567"
+  ort: Ahornfeld
+  telefon: 01234 600-0
+  stil: { farbe: "#1E3A5F", schrift: serif, logo: "FA" }
+physio_berg:
+  name: "Physiotherapie am Rosenweg, Inh. Anke Berg"
+  art: Praxis
+  beschreibung: "Krankengymnastik, Hausbesuche"
+  strasse: Rosenweg
+  hausnummer: "20"
+  plz: "45678"
+  ort: Bergstedt
+  telefon: 01234 3320
+  email: praxis@physio-rosenweg.example
+  stil: { farbe: "#3A9D7B", schrift: sans, logo: "P" }
+apotheke_berg:
+  name: "Rosen-Apotheke Bergstedt"
+  art: Apotheke
+  beschreibung: "Apotheke, Grippeimpfung"
+  strasse: Hauptstraße
+  hausnummer: "11"
+  plz: "45678"
+  ort: Bergstedt
+  telefon: 01234 3301
+  stil: { farbe: "#C8102E", schrift: sans, logo: "A" }
+praxis_seefeld:
+  name: "Hausarztpraxis Dr. Imhoff"
+  art: Praxis
+  beschreibung: "Allgemeinmedizin"
+  strasse: Seestraße
+  hausnummer: "6"
+  plz: "45671"
+  ort: Seefeld
+  telefon: 01234 2210
+  stil: { farbe: "#2B6CB0", schrift: sans, logo: "I" }
+jaz_ahornfeld:
+  name: "Dr. Weiß, Ärztin für Allgemeinmedizin – Jugendarbeitsschutzuntersuchungen"
+  art: Praxis
+  beschreibung: "Allgemeinmedizin"
+  strasse: Lindenstraße
+  hausnummer: "40"
+  plz: "34569"
+  ort: Ahornfeld
+  telefon: 01234 5650
+  stil: { farbe: "#4A5568", schrift: sans, logo: "W" }
+werkzeug_hahn:
+  name: "Hahn Werkzeughandel GmbH"
+  art: Lieferant
+  beschreibung: "Werkzeug, Beschläge, Maschinenzubehör – Versand"
+  strasse: Gewerbering
+  hausnummer: "44"
+  plz: "34580"
+  ort: Eichenau-Nord
+  telefon: 01234 9990-0
+  email: bestellung@hahn-werkzeug.example
+  internet: www.hahn-werkzeug.example
+  iban: DE04 1234 5678 0000 9990 44
+  ustid: DE999999970
+  kundennummer: HW-55102
+  stil: { farbe: "#E07A00", schrift: sans, logo: "H" }
+tierschutz_hafen:
+  name: "Tierschutzverein Hafenstadt e. V."
+  art: Verein
+  beschreibung: "Gemeinnütziger Verein"
+  strasse: Deichweg
+  hausnummer: "2"
+  plz: "12345"
+  ort: Hafenstadt
+  stil: { farbe: "#6B8E23", schrift: sans, logo: "T" }
+ksk_ahornfeld:
+  name: "Kreissparkasse Ahornfeld"
+  art: Bank
+  beschreibung: "Girokonto, Sparen, Baufinanzierung"
+  strasse: Sparkassenplatz
+  hausnummer: "1"
+  plz: "34567"
+  ort: Ahornfeld
+  telefon: 01234 8000-0
+  email: service@ksk-ahornfeld.example
+  internet: www.ksk-ahornfeld.example
+  stil: { farbe: "#D52B1E", schrift: sans, logo: "S" }
+technova:
+  name: "Technova Systemhaus GmbH"
+  art: Arbeitgeber
+  beschreibung: "IT-Dienstleistungen"
+  strasse: Innovationsweg
+  hausnummer: "15"
+  plz: "34560"
+  ort: Ahornfeld-Süd
+  telefon: 01234 6100-0
+  email: personal@technova.example
+  internet: www.technova.example
+  ustid: DE999999960
+  stil: { farbe: "#0B6E99", schrift: sans, logo: "T" }
+arbeitsmed_dienst:
+  name: "AMD Arbeitsmedizinischer Dienst Mitte GmbH"
+  art: Praxis
+  beschreibung: "Betriebsärztliche Betreuung"
+  strasse: Gesundheitsweg
+  hausnummer: "8"
+  plz: "34560"
+  ort: Ahornfeld-Süd
+  telefon: 01234 6550
+  stil: { farbe: "#5A7D2A", schrift: sans, logo: "+" }
+ortho_ahornfeld:
+  name: "Orthopädie am Markt, Dr. Hollmann"
+  art: Praxis
+  beschreibung: "Orthopädie, Unfallchirurgie"
+  strasse: Marktplatz
+  hausnummer: "9"
+  plz: "34567"
+  ort: Ahornfeld
+  telefon: 01234 5880
+  stil: { farbe: "#2C5282", schrift: sans, logo: "O" }
+hausarzt_ahornfeld:
+  name: "Hausarztpraxis Dr. Sommerfeld"
+  art: Praxis
+  beschreibung: "Allgemeinmedizin, Reiseimpfungen"
+  strasse: Ahornweg
+  hausnummer: "30"
+  plz: "34567"
+  ort: Ahornfeld
+  telefon: 01234 5101
+  stil: { farbe: "#276749", schrift: sans, logo: "S" }
+physio_ahornfeld:
+  name: "Physio Ahornfeld"
+  art: Praxis
+  beschreibung: "Krankengymnastik, Manuelle Therapie"
+  strasse: Lindenstraße
+  hausnummer: "2"
+  plz: "34569"
+  ort: Ahornfeld
+  telefon: 01234 5612
+  stil: { farbe: "#319795", schrift: sans, logo: "P" }
+zahnarzt_ahornfeld:
+  name: "Zahnarztpraxis Kerner"
+  art: Praxis
+  beschreibung: "Zahnmedizin"
+  strasse: Rathausplatz
+  hausnummer: "4"
+  plz: "34567"
+  ort: Ahornfeld
+  telefon: 01234 5333
+  stil: { farbe: "#3182CE", schrift: sans, logo: "Z" }
+nordkasse:
+  name: "Gesundkasse Nord"
+  art: Versicherung
+  beschreibung: "Gesetzliche Krankenversicherung"
+  strasse: Kassenring
+  hausnummer: "1"
+  plz: "12345"
+  ort: Hafenstadt
+  telefon: 01234 7000-0
+  internet: www.gesundkasse-nord.example
+  stil: { farbe: "#00857C", schrift: sans, logo: "G" }
+rentenkasse_bund:
+  name: "Rentenversicherung Mitte"
+  art: Behörde
+  beschreibung: "Gesetzliche Rentenversicherung"
+  strasse: Rentenallee
+  hausnummer: "100"
+  plz: "56700"
+  ort: Feldhausen
+  stil: { farbe: "#004B87", schrift: sans, logo: "R" }
+vorsorge_ag:
+  name: "Lindgrün Lebensversicherung AG"
+  art: Versicherung
+  beschreibung: "Altersvorsorge"
+  strasse: Lindenring
+  hausnummer: "14"
+  plz: "56783"
+  ort: Feldhausen
+  telefon: 01234 9310-0
+  stil: { farbe: "#4C8C2B", schrift: sans, logo: "L" }
+bzst:
+  name: "Bundessteueramt Mitte"
+  art: Behörde
+  beschreibung: "Steuerliche Identifikationsnummer"
+  strasse: Amtsweg
+  hausnummer: "1"
+  plz: "56700"
+  ort: Feldhausen
+  stil: { farbe: "#000000", schrift: serif, logo: "" }
+bussgeldstelle:
+  name: "Landkreis Ahornfeld – Bußgeldstelle"
+  art: Behörde
+  beschreibung: "Verkehrsordnungswidrigkeiten"
+  strasse: Kreishausstraße
+  hausnummer: "5"
+  plz: "34567"
+  ort: Ahornfeld
+  telefon: 01234 900-0
+  stil: { farbe: "#4A4A4A", schrift: serif, logo: "LK" }
+akademie_hafen:
+  name: "Weiterbildungsakademie Hafenstadt"
+  art: Schule
+  beschreibung: "Berufliche Weiterbildung"
+  strasse: Hafenkante
+  hausnummer: "12"
+  plz: "12345"
+  ort: Hafenstadt
+  stil: { farbe: "#805AD5", schrift: sans, logo: "W" }
+shop_haushalt:
+  name: "Haushaltswaren Direkt GmbH"
+  art: Lieferant
+  beschreibung: "Versandhandel"
+  strasse: Versandweg
+  hausnummer: "3"
+  plz: "56710"
+  ort: Feldhausen
+  email: service@haushaltswaren-direkt.example
+  internet: www.haushaltswaren-direkt.example
+  ustid: DE999999955
+  stil: { farbe: "#DD6B20", schrift: sans, logo: "H" }
+feldhausener:
+  name: "Feldhausener Versicherung AG"
+  art: Versicherung
+  beschreibung: "Wohngebäude- und Hausratversicherung"
+  strasse: Versicherungsplatz
+  hausnummer: "5"
+  plz: "56700"
+  ort: Feldhausen
+  telefon: 01234 7200-0
+  email: kundenservice@feldhausener.example
+  internet: www.feldhausener.example
+  stil: { farbe: "#5B2C83", schrift: serif, logo: "FV" }
+nordlicht:
+  name: "Nordlicht Versicherung VVaG"
+  art: Versicherung
+  beschreibung: "Haftpflicht, Rechtsschutz"
+  strasse: Leuchtturmweg
+  hausnummer: "3"
+  plz: "12340"
+  ort: Hafenstadt
+  telefon: 01234 7300-0
+  internet: www.nordlicht-vers.example
+  stil: { farbe: "#E0A800", schrift: sans, logo: "N" }
+ahornstrom:
+  name: "Ahornstrom GmbH"
+  art: Versorger
+  beschreibung: "Strom aus der Region"
+  strasse: Energieweg
+  hausnummer: "1"
+  plz: "34567"
+  ort: Ahornfeld
+  telefon: 01234 4100-0
+  email: kundenservice@ahornstrom.example
+  internet: www.ahornstrom.example
+  stil: { farbe: "#2E8B57", schrift: sans, logo: "⚡" }
+netzwelt:
+  name: "Netzwelt Kommunikation GmbH"
+  art: Versorger
+  beschreibung: "Internet und Telefon"
+  strasse: Glasfaserallee
+  hausnummer: "10"
+  plz: "12345"
+  ort: Hafenstadt
+  telefon: 01234 3900-0
+  email: rechnung@netzwelt.example
+  internet: www.netzwelt.example
+  stil: { farbe: "#0078D4", schrift: sans, logo: "nw" }
+plattenhandel:
+  name: "Plattenhandel Lorenz KG"
+  art: Lieferant
+  beschreibung: "Plattenwerkstoffe, Kanten, Beschläge"
+  strasse: Hafenstraße
+  hausnummer: "88"
+  plz: "34580"
+  ort: Eichenau-Nord
+  telefon: 01234 9120-0
+  email: verkauf@lorenz-platten.example
+  ustid: DE999999945
+  stil: { farbe: "#8B4513", schrift: sans, logo: "L" }
+gluecksbote:
+  name: "Glücksbote Verlag GmbH"
+  art: Sonstige
+  beschreibung: "Zeitschriften und Gewinnspiele"
+  strasse: Postfach
+  hausnummer: "1120"
+  plz: "56710"
+  ort: Feldhausen
+  stil: { farbe: "#FF1493", schrift: sans, logo: "★" }
+fensterbau:
+  name: "Fensterbau Krämer GmbH"
+  art: Handwerker
+  beschreibung: "Fenster, Türen, Rollläden"
+  strasse: Werkstraße
+  hausnummer: "17"
+  plz: "34560"
+  ort: Ahornfeld-Süd
+  telefon: 01234 5440
+  stil: { farbe: "#1F6FB2", schrift: sans, logo: "F" }
+lesezirkel:
+  name: "Lesezirkel Mitte"
+  art: Lieferant
+  beschreibung: "Zeitschriften im Abo"
+  strasse: Leseweg
+  hausnummer: "4"
+  plz: "56710"
+  ort: Feldhausen
+  stil: { farbe: "#B22222", schrift: serif, logo: "LZ" }
+baumarkt:
+  name: "Baumarkt Ahornfeld"
+  art: Lieferant
+  beschreibung: "Bauen, Wohnen, Garten"
+  strasse: Gewerbering
+  hausnummer: "2"
+  plz: "34580"
+  ort: Eichenau-Nord
+  stil: { farbe: "#FF8C00", schrift: sans, logo: "B" }
+hafenbank:
+  name: "Hafenbank Direkt AG"
+  art: Bank
+  beschreibung: "Direktbank – Geschäftskonto, Tagesgeld"
+  strasse: Kaistraße
+  hausnummer: "12"
+  plz: "12340"
+  ort: Hafenstadt
+  telefon: 01234 8500-0
+  email: service@hafenbank.example
+  internet: www.hafenbank.example
+  stil: { farbe: "#00539F", schrift: sans, logo: "H" }
+hanse_leben:
+  name: "Hanse Leben AG"
+  art: Versicherung
+  beschreibung: "Altersvorsorge, Basisrente"
+  strasse: Speicherstadt
+  hausnummer: "7"
+  plz: "12340"
+  ort: Hafenstadt
+  telefon: 01234 8600-0
+  stil: { farbe: "#123C69", schrift: serif, logo: "HL" }
+vhs_hafen:
+  name: "Volkshochschule Hafenstadt"
+  art: Schule
+  beschreibung: "Kurse für Erwachsene"
+  strasse: Bildungsweg
+  hausnummer: "3"
+  plz: "12345"
+  ort: Hafenstadt
+  stil: { farbe: "#E4002B", schrift: sans, logo: "vhs" }
+buergeramt_hafen:
+  name: "Stadt Hafenstadt – Bürgeramt"
+  art: Behörde
+  beschreibung: "Meldewesen, Ausweise"
+  strasse: Rathausmarkt
+  hausnummer: "1"
+  plz: "12345"
+  ort: Hafenstadt
+  stil: { farbe: "#1B365D", schrift: serif, logo: "⚓" }
+praxis_hafen:
+  name: "Praxis am Hafen, Dr. Lindqvist"
+  art: Praxis
+  beschreibung: "Allgemeinmedizin"
+  strasse: Hafenkante
+  hausnummer: "30"
+  plz: "12345"
+  ort: Hafenstadt
+  stil: { farbe: "#2B6CB0", schrift: sans, logo: "+" }
+kfo_ahornfeld:
+  name: "Kieferorthopädie Dr. Brandes"
+  art: Praxis
+  beschreibung: "Kieferorthopädie"
+  strasse: Ahornweg
+  hausnummer: "41"
+  plz: "34567"
+  ort: Ahornfeld
+  stil: { farbe: "#38B2AC", schrift: sans, logo: "K" }
+fuehrerscheinstelle:
+  name: "Landkreis Ahornfeld – Führerscheinstelle"
+  art: Behörde
+  beschreibung: "Fahrerlaubnisse"
+  strasse: Kreishausstraße
+  hausnummer: "5"
+  plz: "34567"
+  ort: Ahornfeld
+  stil: { farbe: "#4A4A4A", schrift: serif, logo: "LK" }
+optik_klarblick:
+  name: "Optik Klarblick"
+  art: Lieferant
+  beschreibung: "Augenoptik, Sehtest"
+  strasse: Marktplatz
+  hausnummer: "6"
+  plz: "34567"
+  ort: Ahornfeld
+  stil: { farbe: "#6B46C1", schrift: sans, logo: "◎" }
+erstehilfe:
+  name: "Hilfswerk Ahornfeld e. V. – Ausbildung"
+  art: Verein
+  beschreibung: "Erste-Hilfe-Kurse"
+  strasse: Rettungsweg
+  hausnummer: "2"
+  plz: "34567"
+  ort: Ahornfeld
+  stil: { farbe: "#C53030", schrift: sans, logo: "✚" }
+kita_sonnenblume:
+  name: "Stadt Ahornfeld – Kita Sonnenblume"
+  art: Arbeitgeber
+  beschreibung: "Kindertagesstätte"
+  strasse: Blumenweg
+  hausnummer: "8"
+  plz: "34569"
+  ort: Ahornfeld
+  stil: { farbe: "#ECC94B", schrift: sans, logo: "✿" }
+reha_bergblick:
+  name: "Rehaklinik Bergblick"
+  art: Praxis
+  beschreibung: "Kardiologische Rehabilitation"
+  strasse: Kurallee
+  hausnummer: "1"
+  plz: "45690"
+  ort: Bad Bergstedt
+  stil: { farbe: "#2F855A", schrift: serif, logo: "R" }
+versorgungsamt:
+  name: "Landesamt für Soziales Mitte – Schwerbehindertenrecht"
+  art: Behörde
+  beschreibung: "Feststellung der Behinderung"
+  strasse: Sozialring
+  hausnummer: "20"
+  plz: "56700"
+  ort: Feldhausen
+  stil: { farbe: "#2D3748", schrift: serif, logo: "LS" }
+notariat_berger:
+  name: "Notariat Dr. Berger"
+  art: Sonstige
+  beschreibung: "Notar"
+  strasse: Schloßstraße
+  hausnummer: "2"
+  plz: "34567"
+  ort: Ahornfeld
+  stil: { farbe: "#1A202C", schrift: serif, logo: "§" }
+handwerkskammer:
+  name: "Handwerkskammer Ahornfeld"
+  art: Behörde
+  beschreibung: "Handwerksrolle, Meisterprüfung"
+  strasse: Zunftplatz
+  hausnummer: "1"
+  plz: "34567"
+  ort: Ahornfeld
+  stil: { farbe: "#9C4221", schrift: serif, logo: "HWK" }
+blutspende:
+  name: "Blutspendedienst Mitte"
+  art: Verein
+  beschreibung: "Blutspende"
+  strasse: Spenderweg
+  hausnummer: "1"
+  plz: "56700"
+  ort: Feldhausen
+  stil: { farbe: "#E53E3E", schrift: sans, logo: "♥" }
+hv_kanal:
+  name: "Kanal Hausverwaltung GmbH"
+  art: Vermieter
+  beschreibung: "Hausverwaltung"
+  strasse: Am Kanal
+  hausnummer: "1"
+  plz: "12345"
+  ort: Hafenstadt
+  stil: { farbe: "#4A5568", schrift: sans, logo: "K" }
+brightline:
+  name: "Brightline Software Inc."
+  art: Lieferant
+  beschreibung: "Design and collaboration software"
+  strasse: Market Street
+  hausnummer: "500"
+  plz: "CA 94105"
+  ort: San Francisco, USA
+  email: billing@brightline.example
+  internet: www.brightline.example
+  stil: { farbe: "#5A31F4", schrift: sans, logo: "b" }
+thames_print:
+  name: "Thames Print Ltd"
+  art: Kunde
+  beschreibung: "Print and packaging"
+  strasse: Riverside Road
+  hausnummer: "14"
+  plz: "SE1 9PG"
+  ort: London, United Kingdom
+  email: purchasing@thamesprint.example
+  stil: { farbe: "#00205B", schrift: serif, logo: "T" }
+riverside_hotel:
+  name: "Riverside Hotel London"
+  art: Lieferant
+  beschreibung: "Hotel"
+  strasse: Bankside
+  hausnummer: "3"
+  plz: "SE1 9JE"
+  ort: London, United Kingdom
+  email: frontdesk@riverside-hotel.example
+  stil: { farbe: "#7B341E", schrift: serif, logo: "R" }
+design_summit:
+  name: "Euro Design Summit B.V."
+  art: Sonstige
+  beschreibung: "Conference"
+  strasse: Keizersgracht
+  hausnummer: "120"
+  plz: "1015 CW"
+  ort: Amsterdam, Netherlands
+  email: tickets@designsummit.example
+  stil: { farbe: "#E53E3E", schrift: sans, logo: "EDS" }
+fachbuch:
+  name: "Fachbuchhandlung Seitenweise GmbH"
+  art: Lieferant
+  beschreibung: "Fachbücher und Software"
+  strasse: Buchgasse
+  hausnummer: "7"
+  plz: "12345"
+  ort: Hafenstadt
+  email: rechnung@seitenweise.example
+  ustid: DE999999935
+  iban: DE10 9441 2300 0123 4567 00
+  stil: { farbe: "#276749", schrift: serif, logo: "S" }
+fahrschule:
+  name: "Fahrschule Spurwechsel"
+  art: Sonstige
+  beschreibung: "Fahrschule Klasse B, BF17"
+  strasse: Ahornweg
+  hausnummer: "12"
+  plz: "34567"
+  ort: Ahornfeld
+  email: info@spurwechsel.example
+  stil: { farbe: "#D69E2E", schrift: sans, logo: "F" }
+sundrive:
+  name: "SunDrive Rentals S.L."
+  art: Lieferant
+  beschreibung: "Car rental"
+  strasse: Carrer del Port
+  hausnummer: "8"
+  plz: "07012"
+  ort: Palma, Spain
+  email: receipts@sundrive.example
+  stil: { farbe: "#F6AD55", schrift: sans, logo: "☀" }
+xg6_stadtwerke_birkental:
+  name: Stadtwerke Birkental GmbH
+  art: Versorger
+  strasse: Werkstraße
+  hausnummer: '4'
+  plz: '34571'
+  ort: Birkental
+  email: service@sw-birkental.example
+  telefon: 01234 560100
+  iban: DE31992493319033667612
+  ustid: DE999999991
+  stil:
+    farbe: '#444'
+    schrift: sans
+    logo: ''
+xg6_zahnarztpraxis_sonnenhof:
+  name: Zahnarztpraxis Sonnenhof Dr. Mareike Feld
+  art: Arzt/Praxis
+  strasse: Wiesenring
+  hausnummer: '12'
+  plz: '34569'
+  ort: Ahornfeld
+  email: abrechnung@praxis-sonnenhof.example
+  telefon: 01234 560211
+  iban: DE92984031600349622806
+  stil:
+    farbe: '#444'
+    schrift: sans
+    logo: ''
+xg6_nordtal_versicherung:
+  name: Nordtal Sachversicherung AG
+  art: Versicherung
+  strasse: Am Versicherungspark
+  hausnummer: '8'
+  plz: '45679'
+  ort: Bergstedt
+  email: vertrag@nordtal-vers.example
+  telefon: 01234 560322
+  iban: DE46967959574735905827
+  stil:
+    farbe: '#444'
+    schrift: sans
+    logo: ''
+xg6_gemeinde_ahornfeld:
+  name: Gemeindeverwaltung Ahornfeld
+  art: Behörde
+  strasse: Rathausplatz
+  hausnummer: '1'
+  plz: '34567'
+  ort: Ahornfeld
+  email: steuern@gemeinde-ahornfeld.example
+  telefon: 01234 560400
+  stil:
+    farbe: '#444'
+    schrift: sans
+    logo: ''
+xg6_hausverwaltung_oes:
+  name: ÖS Objektservice GmbH
+  art: Sonstige
+  strasse: Am Mühlgraben
+  hausnummer: '6'
+  plz: '34567'
+  ort: Ahornfeld
+  email: abrechnung@oes-objektservice.example
+  telefon: 01234 560511
+  iban: DE13935322341540109095
+  stil:
+    farbe: '#444'
+    schrift: sans
+    logo: ''
+xg6_tischlerei_brandt:
+  name: Tischlerei Brandt GmbH
+  art: Handwerker
+  strasse: Werkstraße
+  hausnummer: '5'
+  plz: '34575'
+  ort: Eichenau
+  email: buero@tischlerei-brandt.example
+  telefon: 01234 560622
+  iban: DE31968712667201188772
+  ustid: DE999999992
+  stil:
+    farbe: '#444'
+    schrift: sans
+    logo: ''
+xg6_kontor_buerobedarf:
+  name: Kontor Bürobedarf e.K.
+  art: Lieferant
+  strasse: Papiergasse
+  hausnummer: '9'
+  plz: '12346'
+  ort: Hafenstadt
+  email: verkauf@kontor-buero.example
+  telefon: 01234 560733
+  iban: DE73911407617529491906
+  ustid: DE999999993
+  stil:
+    farbe: '#444'
+    schrift: sans
+    logo: ''
+xg6_kulturforum:
+  name: Kulturforum Ahornfeld e.V.
+  art: Verein
+  strasse: Bühnenweg
+  hausnummer: '3'
+  plz: '34567'
+  ort: Ahornfeld
+  email: post@kulturforum-ahornfeld.example
+  telefon: 01234 560844
+  stil:
+    farbe: '#444'
+    schrift: sans
+    logo: ''
+xg6_pixelwerk:
+  name: Pixelwerk Agentur GmbH
+  art: Kunde
+  strasse: Speicherstraße
+  hausnummer: '21'
+  plz: '12347'
+  ort: Hafenstadt
+  email: buchhaltung@pixelwerk.example
+  telefon: 01234 560955
+  iban: DE04934536358576445670
+  ustid: DE999999994
+  stil:
+    farbe: '#444'
+    schrift: sans
+    logo: ''
+xg6_katrin_vogt:
+  name: Katrin Vogt Grafikdesign
+  art: Sonstige
+  strasse: Am Kanal
+  hausnummer: '8'
+  plz: '12345'
+  ort: Hafenstadt
+  email: katrin@vogt-grafik.example
+  telefon: 01234 561066
+  stil:
+    farbe: '#444'
+    schrift: sans
+    logo: ''
+xg6_oezdemir_privat:
+  name: Kemal Özdemir
+  art: Privatperson
+  strasse: Birkenallee
+  hausnummer: '31'
+  plz: '34567'
+  ort: Ahornfeld
+  stil:
+    farbe: '#444'
+    schrift: sans
+    logo: ''
+xcp_lichtquell_energie:
+  name: Lichtquell Energieversorgung GmbH
+  art: Versorger
+  strasse: Sonnenring
+  hausnummer: '18'
+  plz: '34571'
+  ort: Birkental
+  telefon: 01234 681440
+  email: kundenservice@lichtquell.example
+  internet: https://www.lichtquell.example
+  iban: DE51509876547319042681
+  ustid: DE999999991
+  stil:
+    farbe: '#444'
+    schrift: sans
+    logo: ''
+xcp_zahnraum_feldhausen:
+  name: Zahnraum Feldhausen
+  art: Arzt/Praxis
+  strasse: Marktbogen
+  hausnummer: '6'
+  plz: '34573'
+  ort: Feldhausen
+  telefon: 01234 447210
+  email: praxis@zahnraum-feldhausen.example
+  iban: DE64287654310870014329
+  stil:
+    farbe: '#444'
+    schrift: sans
+    logo: ''
+xcp_sicherbund:
+  name: Sicherbund Sachschutz AG
+  art: Versicherung
+  strasse: Nordallee
+  hausnummer: '41'
+  plz: '45673'
+  ort: Birkental
+  telefon: 01234 830055
+  email: service@sicherbund.example
+  iban: DE27741258960553726190
+  stil:
+    farbe: '#444'
+    schrift: sans
+    logo: ''
+xcp_pflegeamt_bergstedt:
+  name: Pflegeamt Bergstedt
+  art: Behörde
+  strasse: Rathausbogen
+  hausnummer: '2'
+  plz: '45678'
+  ort: Bergstedt
+  telefon: 01234 718600
+  email: pflege@bergstedt-amt.example
+  stil:
+    farbe: '#444'
+    schrift: sans
+    logo: ''
+xcp_mobilstern:
+  name: Mobilstern Fahrzeughandel GmbH
+  art: Lieferant
+  strasse: Automeile
+  hausnummer: '11'
+  plz: '34572'
+  ort: Ahornfeld
+  telefon: 01234 912800
+  email: verkauf@mobilstern.example
+  iban: DE51693741250008142096
+  stil:
+    farbe: '#444'
+    schrift: sans
+    logo: ''
+xcp_haushof_service:
+  name: Haushof Objektservice GmbH
+  art: Handwerker
+  strasse: Handwerkerhof
+  hausnummer: '9'
+  plz: '34576'
+  ort: Eichenau
+  telefon: 01234 335590
+  email: rechnung@haushof.example
+  iban: DE83315792466001738294
+  ustid: DE999999992
+  stil:
+    farbe: '#444'
+    schrift: sans
+    logo: ''
+xcp_kreativdruck:
+  name: Kreativdruck Hafenstadt GmbH
+  art: Lieferant
+  strasse: Kaiweg
+  hausnummer: '14'
+  plz: '12346'
+  ort: Hafenstadt
+  telefon: 01234 761180
+  email: rechnung@kreativdruck.example
+  iban: DE76852963740492710583
+  ustid: DE999999993
+  stil:
+    farbe: '#444'
+    schrift: sans
+    logo: ''
+xcp_wohnblick_kuechen:
+  name: Wohnblick Küchenmanufaktur GmbH
+  art: Handwerker
+  strasse: Möbelring
+  hausnummer: '3'
+  plz: '34574'
+  ort: Eichenau
+  telefon: 01234 605510
+  email: beratung@wohnblick.example
+  stil:
+    farbe: '#444'
+    schrift: sans
+    logo: ''
+xcp_gesundheitskreis:
+  name: Gesundheitskreis Bergstedt e.V.
+  art: Verein
+  strasse: Parkweg
+  hausnummer: '20'
+  plz: '45677'
+  ort: Bergstedt
+  telefon: 01234 282800
+  email: post@gesundheitskreis.example
+  stil:
+    farbe: '#444'
+    schrift: sans
+    logo: ''
+xcp_petra_privat:
+  name: Petra Krüger
+  art: Privatperson
+  strasse: Mühlenstraße
+  hausnummer: '15'
+  plz: '45671'
+  ort: Seefeld
+  stil:
+    farbe: '#444'
+    schrift: sans
+    logo: ''
+xcp_oezdemir_privat:
+  name: Kemal Özdemir
+  art: Privatperson
+  strasse: Birkenallee
+  hausnummer: '31'
+  plz: '34567'
+  ort: Ahornfeld
+  stil:
+    farbe: '#444'
+    schrift: sans
+    logo: ''
+xge_stadtwerke_ahornfeld:
+  name: Stadtwerke Ahornfeld-Ost GmbH
+  art: Versorger
+  strasse: Werkweg
+  hausnummer: '12'
+  plz: '34567'
+  ort: Ahornfeld
+  telefon: 01234 55100
+  email: kundenservice@stadtwerke-ahornfeld.example
+  internet: https://www.stadtwerke-ahornfeld.example
+  iban: DE88947289963737993218
+  ustid: DE999888777
+  stil:
+    farbe: '#444'
+    schrift: sans
+    logo: ''
+xge_nordlicht_versicherung:
+  name: Nordlicht Allgemeine Versicherung AG
+  art: Versicherung
+  strasse: Hafenring
+  hausnummer: '44'
+  plz: '12345'
+  ort: Hafenstadt
+  telefon: 01234 88200
+  email: service@nordlicht-versicherung.example
+  iban: DE28923672114597117056
+  ustid: DE999777666
+  stil:
+    farbe: '#444'
+    schrift: sans
+    logo: ''
+xge_buerotechnik_bergstedt:
+  name: Bürotechnik Bergstedt GmbH
+  art: Lieferant
+  strasse: Marktplatz
+  hausnummer: '9'
+  plz: '45678'
+  ort: Bergstedt
+  telefon: 01234 33410
+  email: vertrieb@buerotechnik-bergstedt.example
+  iban: DE22967976514364484264
+  ustid: DE999666555
+  stil:
+    farbe: '#444'
+    schrift: sans
+    logo: ''
+xge_finanzamt_ahornfeld:
+  name: Finanzamt Ahornfeld
+  art: Behörde
+  strasse: Amtsstraße
+  hausnummer: '3'
+  plz: '34567'
+  ort: Ahornfeld
+  telefon: 01234 90010
+  email: poststelle@fa-ahornfeld.example
+  stil:
+    farbe: '#444'
+    schrift: sans
+    logo: ''
+xge_kuechenstudio_eichenau:
+  name: Küchenstudio Eichenau Meisterbetrieb
+  art: Handwerker
+  strasse: Waldstraße
+  hausnummer: '18'
+  plz: '34575'
+  ort: Eichenau
+  telefon: 01234 61290
+  email: auftrag@kuechenstudio-eichenau.example
+  iban: DE80932037565520574978
+  ustid: DE999555444
+  stil:
+    farbe: '#444'
+    schrift: sans
+    logo: ''
+xge_bauzentrum_feldhausen:
+  name: Bauzentrum Feldhausen KG
+  art: Lieferant
+  strasse: Industriestraße
+  hausnummer: '27'
+  plz: '34580'
+  ort: Feldhausen
+  telefon: 01234 74100
+  email: info@bauzentrum-feldhausen.example
+  iban: DE65906516902356047634
+  ustid: DE999444333
+  stil:
+    farbe: '#444'
+    schrift: sans
+    logo: ''
+xge_kling_kling_zahnmedizin:
+  name: Zahnarztpraxis Dr. med. dent. Helga Kling
+  art: Arzt/Praxis
+  strasse: Seestraße
+  hausnummer: '6'
+  plz: '45671'
+  ort: Seefeld
+  telefon: 01234 21900
+  email: praxis@dr-kling-seefeld.example
+  iban: DE88914445796556452619
+  stil:
+    farbe: '#444'
+    schrift: sans
+    logo: ''
+xge_stadtrundschau_birkental:
+  name: Stadtrundschau Birkental Verlag GmbH
+  art: Sonstige
+  strasse: Wiesenweg
+  hausnummer: '14'
+  plz: '34571'
+  ort: Birkental
+  telefon: 01234 40500
+  email: redaktion@stadtrundschau-birkental.example
+  stil:
+    farbe: '#444'
+    schrift: sans
+    logo: ''
+xge_oezdemir_privat:
+  name: Kemal Özdemir
+  art: Privatperson
+  strasse: Birkenallee
+  hausnummer: '31'
+  plz: '34567'
+  ort: Ahornfeld
+  stil:
+    farbe: '#444'
+    schrift: sans
+    logo: ''
+tannert:
+  name: "Zweirad Tannert GmbH"
+  art: Lieferant
+  beschreibung: "Motorräder, Werkstatt, Zubehör"
+  strasse: Ringstraße
+  hausnummer: "41"
+  plz: "34571"
+  ort: Birkental
+  telefon: 01234 6141-0
+  email: verkauf@zweirad-tannert.example
+  internet: www.zweirad-tannert.example
+  iban: DE37 9804 5367 9022 0741 61
+  ustid: DE999999981
+  stil: { farbe: "#B3261E", schrift: sans, logo: "H" }
+tpw:
+  name: "Technische Prüfgesellschaft Weidenau mbH, Prüfstelle Birkental"
+  art: Sonstige
+  beschreibung: "Amtlich anerkannte Überwachungsorganisation"
+  strasse: Am Prüfhof
+  hausnummer: "2"
+  plz: "34571"
+  ort: Birkental
+  telefon: 01234 6190-0
+  email: birkental@tpw-pruefung.example
+  internet: www.tpw-pruefung.example
+  ustid: DE999999982
+  stil: { farbe: "#0E6B5C", schrift: sans, logo: "T" }
+fpn:
+  name: "Fahrzeugprüfung Nordheide GmbH & Co. KG"
+  art: Sonstige
+  beschreibung: "Amtlich anerkannte Überwachungsorganisation"
+  strasse: Am Prüfgelände
+  hausnummer: "1"
+  plz: "34575"
+  ort: Eichenau
+  telefon: 01234 6270-0
+  email: eichenau@fpn-pruefung.example
+  internet: www.fpn-pruefung.example
+  iban: DE45 9264 6972 2084 1033 57
+  ustid: DE999999983
+  stil: { farbe: "#0A5CA8", schrift: sans, logo: "F" }
+velamobil:
+  name: "Vela Fahrzeugwerke AG, Homologation"
+  art: Sonstige
+  beschreibung: "Hersteller"
+  strasse: Werkstraße
+  hausnummer: "100"
+  plz: "12349"
+  ort: Hafenstadt
+  telefon: 01234 7700-0
+  email: homologation@vela-fahrzeugwerke.example
+  internet: www.vela-fahrzeugwerke.example
+  stil: { farbe: "#1F3A5F", schrift: serif, logo: "V" }
+bfz:
+  name: "Bundesstelle für Fahrzeugtechnik"
+  art: Behörde
+  beschreibung: "Typgenehmigung und Betriebserlaubnis für Fahrzeugteile"
+  strasse: Fördeweg
+  hausnummer: "2"
+  plz: "24999"
+  ort: Nordhafen
+  telefon: 01234 9900-0
+  email: typgenehmigung@bfz-fahrzeugtechnik.example
+  internet: www.bfz-fahrzeugtechnik.example
+  stil: { farbe: "#2B2B2B", schrift: sans, logo: "B" }
+radwerk:
+  name: "Radwerk Sandmoor GmbH"
+  art: Sonstige
+  beschreibung: "Hersteller von Leichtmetallrädern"
+  strasse: Gießereistraße
+  hausnummer: "14"
+  plz: "12351"
+  ort: Sandmoor
+  telefon: 01234 4410-0
+  email: gutachten@radwerk-sandmoor.example
+  internet: www.radwerk-sandmoor.example
+  stil: { farbe: "#7A1F1F", schrift: sans, logo: "R" }
+windfang:
+  name: "Windfang Motorradzubehör GmbH"
+  art: Sonstige
+  beschreibung: "Hersteller von Windschilden"
+  strasse: Kurvenweg
+  hausnummer: "8"
+  plz: "12352"
+  ort: Talbrück
+  telefon: 01234 4520-0
+  email: service@windfang-zubehoer.example
+  internet: www.windfang-zubehoer.example
+  stil: { farbe: "#0E5E6F", schrift: sans, logo: "W" }
+ag_bergstedt:
+  name: "Amtsgericht Bergstedt – Nachlassgericht"
+  art: Behörde
+  beschreibung: "Nachlass- und Verwahrsachen"
+  strasse: Gerichtsplatz
+  hausnummer: "1"
+  plz: "45678"
+  ort: Bergstedt
+  telefon: 01234 3300-0
+  email: poststelle@ag-bergstedt.example
+  internet: www.ag-bergstedt.example
+  stil: { farbe: "#333333", schrift: serif, logo: "§" }
+vorsorgeregister:
+  name: "Registerstelle für Vorsorgeurkunden"
+  art: Behörde
+  beschreibung: "Register für Vorsorgevollmachten und Betreuungsverfügungen"
+  strasse: Registerweg
+  hausnummer: "1"
+  plz: "10999"
+  ort: Hauptstadt
+  telefon: 0800 0000-000
+  email: info@vorsorgeurkunden-register.example
+  internet: www.vorsorgeurkunden-register.example
+  stil: { farbe: "#0B3D6B", schrift: sans, logo: "R" }
+zulassung_hafen:
+  name: "Stadt Hafenstadt – Kfz-Zulassungsbehörde"
+  art: Behörde
+  beschreibung: "Fahrzeugzulassung"
+  strasse: Hafenamt
+  hausnummer: "3"
+  plz: "12345"
+  ort: Hafenstadt
+  telefon: 01234 8800-0
+  email: kfz-zulassung@hafenstadt.example
+  internet: www.hafenstadt.example
+  stil: { farbe: "#1F4E79", schrift: sans, logo: "H" }
+zulassung_sandmoor:
+  name: "Landkreis Sandmoor – Straßenverkehrsamt"
+  art: Behörde
+  beschreibung: "Fahrzeugzulassung"
+  strasse: Kreishausallee
+  hausnummer: "9"
+  plz: "12350"
+  ort: Sandmoor
+  telefon: 01234 8810-0
+  email: zulassung@landkreis-sandmoor.example
+  internet: www.landkreis-sandmoor.example
+  stil: { farbe: "#2E5E3E", schrift: sans, logo: "S" }
+vela_kunden:
+  name: "Vela Fahrzeugwerke AG"
+  art: Sonstige
+  beschreibung: "Kundenbetreuung"
+  strasse: Werkstraße
+  hausnummer: "100"
+  plz: "12349"
+  ort: Hafenstadt
+  telefon: 01234 8352-000
+  email: kundenbetreuung@vela-fahrzeugwerke.example
+  internet: www.vela-fahrzeugwerke.example
+  stil: { farbe: "#1F3A5F", schrift: serif, logo: "V" }

@@ -1,0 +1,131 @@
+# P3 · Arztbriefe – bewusst allgemein gehalten
+persona: lange
+ding: Arztbriefe und Medikationspläne der Mutter
+zeitraum: 2024-03-18 bis 2025-09-16
+erzaehlung: Hausärztin und Klinikum schreiben Befundberichte. Nach dem Sturz im November 2024 gibt es einen Entlassungsbrief
+  mit Empfehlungen, die zu Pflegeantrag und Hausnotruf führen. Zwei Medikationspläne – nur der jüngere gilt.
+mappen:
+- typ: basis:organisation
+  schluessel: org_paulsen
+  werte:
+    name: Hausarztpraxis Dr. Ingrid Paulsen
+    art: Arzt/Praxis
+    telefon: 01234 6320
+- typ: basis:organisation
+  schluessel: org_klinikum
+  werte:
+    name: Klinikum Bergstedt
+    art: Arzt/Praxis
+- typ: basis:person
+  schluessel: person_mutter
+  werte:
+    vorname: Gertrud
+    nachname: Lange
+    beziehung: Familie
+- typ: gesundheit:befund
+  schluessel: arzt_2024_03
+  werte:
+    person_verweis:
+      beispiel: person_mutter
+    art: Arztbrief
+    datum: '2024-03-15'
+    praxis:
+      beispiel: org_paulsen
+- typ: gesundheit:befund
+  schluessel: klinik_2024_11
+  werte:
+    person_verweis:
+      beispiel: person_mutter
+    art: Arztbrief
+    datum: '2024-11-22'
+    praxis:
+      beispiel: org_klinikum
+- typ: gesundheit:befund
+  schluessel: arzt_2025_02
+  werte:
+    person_verweis:
+      beispiel: person_mutter
+    art: Arztbrief
+    datum: '2025-01-31'
+    praxis:
+      beispiel: org_paulsen
+- typ: gesundheit:befund
+  schluessel: arzt_2025_09
+  werte:
+    person_verweis:
+      beispiel: person_mutter
+    art: Arztbrief
+    datum: '2025-09-15'
+    praxis:
+      beispiel: org_paulsen
+- typ: gesundheit:medikamentenplan
+  schluessel: plan_2024_11
+  werte:
+    person_verweis:
+      beispiel: person_mutter
+    stand_vom: '2024-11-22'
+    ausgestellt_von:
+      beispiel: org_klinikum
+- typ: gesundheit:medikamentenplan
+  schluessel: plan_2025_09
+  werte:
+    person_verweis:
+      beispiel: person_mutter
+    stand_vom: '2025-09-16'
+    ausgestellt_von:
+      beispiel: org_paulsen
+    ersetzt:
+      beispiel: plan_2024_11
+- typ: gesundheit:medikamentenplan
+  schluessel: plan_2026_03
+  werte:
+    person_verweis:
+      beispiel: person_mutter
+    stand_vom: '2026-03-11'
+    ausgestellt_von:
+      beispiel: org_paulsen
+    ersetzt:
+      beispiel: plan_2025_09
+- typ: gesundheit:medikamentenplan
+  schluessel: plan_2026_10
+  werte:
+    person_verweis:
+      beispiel: person_mutter
+    stand_vom: '2026-10-20'
+    ausgestellt_von:
+      beispiel: org_paulsen
+    ersetzt:
+      beispiel: plan_2026_03
+- typ: gesundheit:medikamentenplan
+  schluessel: plan_apotheke
+  werte:
+    person_verweis:
+      beispiel: person_mutter
+    stand_vom: '2026-05-06'
+    ersetzt:
+      beispiel: plan_2026_03
+luecken: []
+testfragen:
+- frage: Welche Tabletten nimmt Mutter gerade?
+  treffer:
+  - p3-06
+  warum: Der neuere Plan; der von der Klinik ist überholt.
+- frage: Was ist beim Sturz passiert?
+  treffer:
+  - p3-02
+- frage: Wann war Mutter im Krankenhaus?
+  treffer:
+  - p3-02
+  warum: Im Dokument „Klinikum“ und „stationär“.
+- frage: Welche Tabletten nimmt Mama gerade?
+  treffer:
+  - p3-09
+  warum: Neuester Plan gilt.
+aehnlich:
+- - p3-01
+  - p3-05
+- - p3-03
+  - p3-06
+fallen:
+- - p3-03
+  - p3-06

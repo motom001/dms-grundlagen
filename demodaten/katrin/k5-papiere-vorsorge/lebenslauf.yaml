@@ -1,0 +1,335 @@
+# K5 · Papiere, Konten und Vorsorge einer Selbständigen
+persona: vogt
+ding: Ausweise, Geschäftskonto, Basisrente, Krankenversicherung, Weiterbildung, Vorauszahlungen
+zeitraum: 1979-08-14 bis 2026-10-28
+erzaehlung: 'Katrin ordnet ihren privaten Ordner: Ausweise und Urkunden, das neue Geschäftskonto bei einer Direktbank, die
+  Basisrente als Altersvorsorge, Nachweise für die Steuer, zwei Kurse. Nach einem schwachen Jahr beantragt sie niedrigere
+  Vorauszahlungen, legt gegen den ersten Bescheid Einspruch ein und bekommt recht.'
+mappen:
+- typ: basis:person
+  schluessel: person_katrin
+  werte:
+    vorname: Katrin
+    nachname: Vogt
+    beziehung: Familie
+- typ: basis:organisation
+  schluessel: org_hafenbank
+  werte:
+    name: Hafenbank Direkt AG
+    art: Bank
+- typ: basis:organisation
+  schluessel: org_hanse
+  werte:
+    name: Hanse Leben AG
+    art: Versicherung
+- typ: basis:organisation
+  schluessel: org_buergeramt
+  werte:
+    name: Stadt Hafenstadt – Bürgeramt
+    art: Behörde
+- typ: basis:organisation
+  schluessel: org_steueramt
+  werte:
+    name: Bundessteueramt Mitte
+    art: Behörde
+- typ: basis:organisation
+  schluessel: org_kasse
+  werte:
+    name: Gesundkasse Nord
+    art: Versicherung
+- typ: basis:organisation
+  schluessel: org_rente
+  werte:
+    name: Rentenversicherung Mitte
+    art: Behörde
+- typ: basis:organisation
+  schluessel: org_akademie
+  werte:
+    name: Weiterbildungsakademie Hafenstadt
+    art: Sonstige
+- typ: basis:organisation
+  schluessel: org_vhs
+  werte:
+    name: Volkshochschule Hafenstadt
+    art: Sonstige
+- typ: basis:organisation
+  schluessel: org_finanzamt
+  werte:
+    name: Finanzamt Hafenstadt
+    art: Behörde
+- typ: basis:organisation
+  schluessel: org_praxis
+  werte:
+    name: Praxis am Hafen, Dr. Lindqvist
+    art: Arzt/Praxis
+- typ: aemter:ausweis
+  schluessel: pass_katrin
+  werte:
+    art: Reisepass
+    person_verweis:
+      beispiel: person_katrin
+    nummer: C01X00T47
+    behoerde:
+      beispiel: org_buergeramt
+    ausgestellt_am: '2019-03-04'
+    ende: '2029-03-03'
+- typ: aemter:ausweis
+  schluessel: perso_katrin
+  werte:
+    art: Personalausweis
+    person_verweis:
+      beispiel: person_katrin
+    nummer: L01X02R39
+    behoerde:
+      beispiel: org_buergeramt
+    ausgestellt_am: '2024-06-17'
+    ende: '2034-06-16'
+- typ: aemter:urkunde
+  schluessel: geburt_katrin
+  werte:
+    art: Geburtsurkunde
+    personen:
+      beispiel: person_katrin
+    ereignis_am: '1979-08-14'
+    ort: Feldhausen
+    registernummer: G 1022/1979
+- typ: aemter:bescheinigung
+  schluessel: melde_katrin
+  werte:
+    art: Meldebescheinigung
+    person_verweis:
+      beispiel: person_katrin
+    behoerde:
+      beispiel: org_buergeramt
+    ausgestellt_am: '2026-02-03'
+- typ: aemter:bescheinigung
+  schluessel: idnr_katrin
+  werte:
+    art: Steuer-Identifikationsnummer
+    person_verweis:
+      beispiel: person_katrin
+    nummer: 99 999 999 982
+    behoerde:
+      beispiel: org_steueramt
+    ausgestellt_am: '2008-09-02'
+- typ: finanzen:konto
+  schluessel: konto_geschaeft
+  werte:
+    bank:
+      beispiel: org_hafenbank
+    art: Girokonto
+    inhaber_verweis:
+      beispiel: person_katrin
+    iban: DE89 9208 1128 7830 5203 75
+    eroeffnet_am: '2025-01-02'
+    online_zugang: ja
+- typ: finanzen:konto
+  schluessel: konto_tagesgeld_k
+  werte:
+    bank:
+      beispiel: org_hafenbank
+    art: Tagesgeld
+    inhaber_verweis:
+      beispiel: person_katrin
+    iban: DE08 9663 6555 0055 6850 93
+    eroeffnet_am: '2025-01-02'
+- typ: finanzen:freistellungsauftrag
+  schluessel: fsa_k_2025
+  werte:
+    bank:
+      beispiel: org_hafenbank
+    betrag:
+      betrag: 500.0
+      waehrung: EUR
+    jahr: '2025'
+    person_verweis:
+      beispiel: person_katrin
+- typ: finanzen:freistellungsauftrag
+  schluessel: fsa_k_2026
+  werte:
+    bank:
+      beispiel: org_hafenbank
+    betrag:
+      betrag: 1000.0
+      waehrung: EUR
+    jahr: '2026'
+    person_verweis:
+      beispiel: person_katrin
+- typ: haushalt:vorsorge
+  schluessel: ruerup
+  werte:
+    art: Rürup
+    anbieter:
+      beispiel: org_hanse
+    vertragsnummer: BR 7 004 112
+    person_verweis:
+      beispiel: person_katrin
+    beginn: '2020-01-01'
+- typ: haushalt:vorsorge
+  schluessel: grv_katrin
+  werte:
+    art: gesetzliche Rente
+    anbieter:
+      beispiel: org_rente
+    vertragsnummer: 99 140879 V 512
+    person_verweis:
+      beispiel: person_katrin
+- typ: finanzen:steuerjahr
+  schluessel: steuer_2025
+  werte:
+    jahr: '2025'
+- typ: finanzen:steuerjahr
+  schluessel: steuer_2026
+  werte:
+    jahr: '2026'
+- typ: finanzen:steuernachweis
+  schluessel: ruerup_2025
+  werte:
+    art: Altersvorsorge
+    steuerjahr:
+      beispiel: steuer_2025
+    person_verweis:
+      beispiel: person_katrin
+    von:
+      beispiel: org_hanse
+    betrag:
+      betrag: 4800.0
+      waehrung: EUR
+    ausgestellt_am: '2026-01-22'
+- typ: finanzen:steuernachweis
+  schluessel: kv_k_2025
+  werte:
+    art: Beitragsbescheinigung
+    steuerjahr:
+      beispiel: steuer_2025
+    person_verweis:
+      beispiel: person_katrin
+    von:
+      beispiel: org_kasse
+    betrag:
+      betrag: 6312.48
+      waehrung: EUR
+    ausgestellt_am: '2026-01-29'
+- typ: haushalt:bildung
+  schluessel: kurs_typo
+  werte:
+    person_verweis:
+      beispiel: person_katrin
+    art: Kurs
+    einrichtung:
+      beispiel: org_akademie
+    von: '2025-03-07'
+    bis: '2025-04-11'
+    abschluss: Teilnahme „Variable Fonts in der Praxis“
+    steuerjahr:
+      beispiel: steuer_2025
+- typ: haushalt:bildung
+  schluessel: kurs_spanisch
+  werte:
+    person_verweis:
+      beispiel: person_katrin
+    art: Kurs
+    einrichtung:
+      beispiel: org_vhs
+    von: '2026-02-24'
+    bis: '2026-06-16'
+    abschluss: Spanisch A2, Teilnahmebestätigung
+- typ: aemter:antrag
+  schluessel: antrag_vz
+  werte:
+    behoerde:
+      beispiel: org_finanzamt
+    art: Sonstiges
+    an:
+      beispiel: person_katrin
+    gestellt_am: '2026-03-02'
+    aktenzeichen: 12/345/67890
+    status: bewilligt
+- typ: aemter:bescheid
+  schluessel: vz_2026
+  werte:
+    art: Steuer
+    von:
+      beispiel: org_finanzamt
+    an:
+      beispiel: person_katrin
+    aktenzeichen: 12/345/67890
+    bescheid_vom: '2026-03-20'
+    betrag:
+      betrag: -1150.0
+      waehrung: EUR
+    zahlweise: vierteljährlich
+    einspruch_bis: '2026-04-22'
+    status: Einspruch eingelegt
+    antrag:
+      beispiel: antrag_vz
+- typ: aemter:widerspruch
+  schluessel: einspruch_vz
+  werte:
+    art: Einspruch beim Finanzamt
+    bescheid:
+      beispiel: vz_2026
+    eingelegt_am: '2026-04-08'
+    status: entschieden
+    ergebnis: abgeholfen
+- typ: aemter:bescheid
+  schluessel: vz_2026_neu
+  werte:
+    art: Steuer
+    von:
+      beispiel: org_finanzamt
+    an:
+      beispiel: person_katrin
+    aktenzeichen: 12/345/67890
+    bescheid_vom: '2026-05-06'
+    betrag:
+      betrag: -640.0
+      waehrung: EUR
+    zahlweise: vierteljährlich
+    aendert:
+      beispiel: vz_2026
+- typ: gesundheit:arbeitsunfaehigkeit
+  schluessel: au_katrin
+  werte:
+    person_verweis:
+      beispiel: person_katrin
+    beginn: '2026-10-19'
+    ende: '2026-10-28'
+    bescheinigung: Erstbescheinigung
+    arzt:
+      beispiel: org_praxis
+- typ: haus:immobilie
+  schluessel: buero_katrin
+  werte:
+    bezeichnung: Wohnung mit Arbeitszimmer Am Kanal 8
+    art: Miete
+    strasse: Am Kanal
+    hausnummer: '8'
+    plz: '12345'
+    ort: Hafenstadt
+    wohnflaeche: 74
+- typ: finanzen:kontoauszug
+  schluessel: auszug_k_2026_1
+  werte:
+    konto:
+      beispiel: konto_geschaeft
+    art: Kontoauszug
+    nummer: 1/2026
+    beginn: '2026-01-01'
+    ende: '2026-03-31'
+luecken: []
+testfragen:
+- frage: Wann läuft mein Reisepass ab?
+  treffer:
+  - k5-01
+- frage: Wie hoch sind die Vorauszahlungen jetzt?
+  treffer:
+  - k5-20
+  auch_gut:
+  - k5-18
+aehnlich:
+- - k5-08
+  - k5-09
+- - k5-18
+  - k5-20
+fallen: []

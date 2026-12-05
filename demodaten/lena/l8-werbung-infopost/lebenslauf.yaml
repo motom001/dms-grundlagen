@@ -1,0 +1,46 @@
+# L8 · Werbung und Infopost – nichts davon gehört in eine Mappe
+persona: becker
+ding: Post ohne passenden Mappentyp
+zeitraum: 2025-09-01 bis 2026-11-10
+erzaehlung: 'Was neben den wichtigen Briefen sonst noch kommt: Werbung, Newsletter, Kundenzeitschrift, Gewinnspiel, Spendenaufruf.
+  Ablago soll hier nichts oder höchstens „unsicher“ vorschlagen. Mehrere Stücke kommen von Absendern, die Lena schon kennt
+  (Bank, Versicherung, Vermieter) – genau das macht sie gefährlich.'
+mappen:
+- typ: basis:organisation
+  schluessel: org_ahornbank
+  werte:
+    name: Ahornbank eG
+    art: Bank
+- typ: basis:organisation
+  schluessel: org_shop
+  werte:
+    name: Haushaltswaren Direkt GmbH
+    art: Lieferant
+- typ: basis:organisation
+  schluessel: org_kasse
+  werte:
+    name: Gesundkasse Nord
+    art: Versicherung
+- typ: basis:organisation
+  schluessel: org_lindgruen
+  werte:
+    name: Lindgrün Versicherung AG
+    art: Versicherung
+- typ: basis:organisation
+  schluessel: org_wohnbau
+  werte:
+    name: Wohnbau Ahornfeld eG
+    art: Vermieter
+- typ: basis:organisation
+  schluessel: org_ahornstrom
+  werte:
+    name: Ahornstrom GmbH
+    art: Versorger
+luecken: []
+testfragen:
+- frage: Habe ich etwas gewonnen?
+  treffer:
+  - l8-04
+  warum: Suche muss auch Werbung finden, obwohl sie in keiner Mappe liegt.
+aehnlich: []
+fallen: []

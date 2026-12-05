@@ -1,0 +1,124 @@
+# P1 · Pflegegrad – Kette mit Frist
+persona: lange
+ding: Pflegegrad der Mutter Gertrud Lange
+zeitraum: 2025-01-08 bis 2026-01-14
+erzaehlung: Nach einem Sturz beantragt Petra Pflegeleistungen für ihre Mutter. Der Medizinische Dienst kommt auf Pflegegrad
+  1, Petra legt fristgerecht Widerspruch ein, nach erneuter Begutachtung gibt es rückwirkend Pflegegrad 2. Danach kommen halbjährlich
+  Leistungsübersichten.
+mappen:
+- typ: basis:organisation
+  schluessel: org_gesundkasse
+  werte:
+    name: Pflegekasse bei der Gesundkasse Nord
+    art: Versicherung
+- typ: basis:organisation
+  schluessel: org_mdnord
+  werte:
+    name: Medizinischer Dienst Nord
+    art: Behörde
+- typ: basis:person
+  schluessel: person_mutter
+  werte:
+    anrede: Frau
+    vorname: Gertrud
+    nachname: Lange
+    beziehung: Familie
+    geburtstag: '1944-02-14'
+    strasse: Rosenweg
+    hausnummer: '4'
+    plz: '45678'
+    ort: Bergstedt
+- typ: gesundheit:befund
+  schluessel: pflege_lange
+  werte:
+    person_verweis:
+      beispiel: person_mutter
+    art: Sonstiges
+    datum: '2025-02-14'
+    praxis:
+      beispiel: org_gesundkasse
+- typ: aemter:antrag
+  schluessel: antrag_pflege
+  werte:
+    behoerde:
+      beispiel: org_gesundkasse
+    art: Pflegegrad
+    an:
+      beispiel: person_mutter
+    gestellt_am: '2025-01-08'
+    status: bewilligt
+- typ: aemter:bescheid
+  schluessel: bescheid_pg1
+  werte:
+    art: Pflege
+    von:
+      beispiel: org_gesundkasse
+    an:
+      beispiel: person_mutter
+    bescheid_vom: '2025-02-20'
+    gilt_ab: '2025-01-01'
+    status: Einspruch eingelegt
+    antrag:
+      beispiel: antrag_pflege
+- typ: aemter:widerspruch
+  schluessel: widerspruch_pg
+  werte:
+    art: Widerspruch
+    bescheid:
+      beispiel: bescheid_pg1
+    eingelegt_am: '2025-03-12'
+    status: entschieden
+    ergebnis: abgeholfen
+- typ: aemter:bescheid
+  schluessel: bescheid_pg2
+  werte:
+    art: Pflege
+    von:
+      beispiel: org_gesundkasse
+    an:
+      beispiel: person_mutter
+    bescheid_vom: '2025-05-06'
+    gilt_ab: '2025-01-01'
+    betrag:
+      betrag: 347.0
+      waehrung: EUR
+    zahlweise: monatlich
+    aendert:
+      beispiel: bescheid_pg1
+    antrag:
+      beispiel: antrag_pflege
+    status: geprüft – in Ordnung
+luecken: []
+testfragen:
+- frage: Bis wann muss der Widerspruch zum Pflegegrad raus?
+  treffer:
+  - p1-03
+  warum: Ein Monat nach Bekanntgabe – steht nur in der Rechtsbehelfsbelehrung.
+- frage: Hat der Widerspruch geklappt?
+  treffer:
+  - p1-05
+  warum: Im Dokument „Abhilfe“, nicht „Widerspruch erfolgreich“.
+- frage: Wie viele Punkte hatte Mutter beim Gutachten?
+  treffer:
+  - p1-02
+  auch_gut:
+  - p1-05
+- frage: Wie viel Pflegegeld bekommt Mutter?
+  treffer:
+  - p1-05
+  auch_gut:
+  - p1-06
+  - p1-07
+- frage: Wann war der letzte Beratungsbesuch?
+  treffer:
+  - p1-07
+aehnlich:
+- - p1-06
+  - p1-07
+- - p1-03
+  - p1-05
+fallen:
+- - p1-03
+  - p1-05
+- - p1-01
+  - p1-04

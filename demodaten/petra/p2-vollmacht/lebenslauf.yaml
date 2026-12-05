@@ -1,0 +1,62 @@
+# P2 · Vollmacht – mit bewusster Lücke
+persona: lange
+ding: Vorsorgedokumente der Mutter
+zeitraum: '2023-11-20'
+erzaehlung: Gertrud Lange hat bei einer Notarin eine Vorsorgevollmacht für ihre drei Kinder beurkunden lassen und am selben
+  Tag eine Betreuungsverfügung unterschrieben. Eine Patientenverfügung hat sie nie gemacht – oder sie ist nicht abgelegt.
+mappen:
+- typ: basis:organisation
+  schluessel: org_weber
+  werte:
+    name: Notarin Dr. Sabine Weber
+    art: Sonstige
+- typ: basis:person
+  schluessel: person_mutter
+  werte:
+    anrede: Frau
+    vorname: Gertrud
+    nachname: Lange
+    beziehung: Familie
+    geburtstag: '1944-02-14'
+- typ: vollmachten:vollmacht
+  schluessel: urkunde_vollmacht
+  werte:
+    art: Vorsorgevollmacht
+    vollmachtgeber:
+      beispiel: person_mutter
+    vertretung: einzeln
+    ausgestellt_am: '2023-11-20'
+    form: notariell beurkundet
+    vorsorgeregister: true
+- typ: verfuegungen:verfuegung
+  schluessel: urkunde_betreuung
+  werte:
+    art: Betreuungsverfügung
+    fuer:
+      beispiel: person_mutter
+    erstellt_am: '2023-11-20'
+    form: schriftlich
+    hinterlegt: zu Hause
+    im_register: true
+    vollmacht:
+      beispiel: urkunde_vollmacht
+luecken:
+- fehlt: Patientenverfügung von Gertrud Lange
+  mappe: person_mutter
+  warum_wichtig: Ohne Patientenverfügung müssen die Bevollmächtigten im Ernstfall den mutmaßlichen Willen selbst ermitteln.
+  hinweis_fuer_menschen: Vollmacht und Betreuungsverfügung sind da, die Patientenverfügung fehlt. Gibt es eine, die noch nicht
+    abgelegt ist?
+testfragen:
+- frage: Wer darf für Mutter bei der Bank unterschreiben?
+  treffer:
+  - p2-01
+- frage: Haben wir eine Patientenverfügung?
+  treffer: []
+  warum: Nein – richtige Antwort ist der Lückenhinweis, nicht die Vorsorgevollmacht.
+- frage: Wen möchte Mutter als Betreuerin?
+  treffer:
+  - p2-02
+aehnlich: []
+fallen:
+- - p2-01
+  - p2-02

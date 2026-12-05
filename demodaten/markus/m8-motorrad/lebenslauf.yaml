@@ -1,0 +1,72 @@
+# M8 · Motorrad – Kauf und zwei Hauptuntersuchungen, die zweite mit QR-Code zum digitalen Bericht (DUB)
+# Anlass: Test mit einem echten HU-Bericht am 26.11.2026 – dms #1713, #1714, registry #277 und #278.
+persona: winkler
+ding: Gebrauchtes Motorrad Velika Roadster 900, Kennzeichen AF-MW 92
+zeitraum: 2023-03-18 bis 2026-04-14
+erzaehlung: Markus kauft im März 2023 ein gebrauchtes Motorrad bei Zweirad Tannert. Die HU im April 2024 ist ohne Mängel,
+  ebenso die im April 2026 – deren Bericht trägt erstmals einen QR-Code zum digitalen Untersuchungsbericht beim
+  Kraftfahrt-Bundesamt. Beide Berichte sind zweiseitige Scans im typischen Aufbau der Prüforganisationen.
+mappen:
+- typ: basis:organisation
+  schluessel: org_tannert
+  werte:
+    name: Zweirad Tannert GmbH
+    art: Lieferant
+    telefon: 01234 6141-0
+- typ: basis:organisation
+  schluessel: org_tpw
+  werte:
+    name: Technische Prüfgesellschaft Weidenau mbH, Prüfstelle Birkental
+    art: Sonstige
+- typ: fahrzeuge:fahrzeug
+  schluessel: fahrzeug_motorrad
+  werte:
+    bezeichnung: Velika Roadster 900
+    art: Motorrad
+    kennzeichen: AF-MW 92
+    fin: VLK9R0T0000056789
+    erstzulassung: '2022-04-08'
+    hu_faellig: '2028-04-30'
+- typ: haushalt:anschaffung
+  schluessel: anschaffung_motorrad
+  werte:
+    gegenstand: Gebrauchtes Motorrad Velika Roadster 900
+    haendler:
+      beispiel: org_tannert
+    kaufdatum: '2023-03-18'
+    preis: 8490
+- typ: fahrzeuge:hauptuntersuchung
+  schluessel: hu_motorrad_2024
+  werte:
+    fahrzeug:
+      beispiel: fahrzeug_motorrad
+    geprueft_am: '2024-04-11'
+    pruefstelle:
+      beispiel: org_tpw
+    pruefbericht_nr: P041824017733
+    kilometerstand: 6120
+    ergebnis: ohne Mängel
+    naechste_hu: '2026-04-01'
+- typ: fahrzeuge:hauptuntersuchung
+  schluessel: hu_motorrad_2026
+  werte:
+    fahrzeug:
+      beispiel: fahrzeug_motorrad
+    geprueft_am: '2026-04-14'
+    pruefstelle:
+      beispiel: org_tpw
+    pruefbericht_nr: P041826008415
+    kilometerstand: 11482
+    ergebnis: ohne Mängel
+    naechste_hu: '2028-04-01'
+# Eigene Mappe ihres Typs mit Verweis statt Dokument der übergeordneten Mappe (1.12.2026)
+- typ: fahrzeuge:gutachten
+  schluessel: ga_m8_04
+  werte:
+    fahrzeug: {beispiel: fahrzeug_motorrad}
+    art: ABE
+- typ: fahrzeuge:zulassungsbescheinigung
+  schluessel: zb_m8_05
+  werte:
+    fahrzeug: {beispiel: fahrzeug_motorrad}
+    teil: Teil I

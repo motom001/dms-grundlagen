@@ -1,0 +1,94 @@
+# L4 · Hausratversicherung – mit bewusster Lücke
+persona: becker
+ding: Hausratversicherung Lindgrün HR-3381-2207
+zeitraum: 2022-12-02 bis 2025-12-02
+erzaehlung: Lena zahlt jedes Jahr ihre Hausratversicherung. 2025 wird ihr Fahrrad am Bahnhof gestohlen; sie meldet den Schaden,
+  die Versicherung zahlt 490 €. Den Versicherungsschein hat Lena nie abgelegt.
+mappen:
+- typ: basis:organisation
+  schluessel: org_lindgruen
+  werte:
+    name: Lindgrün Versicherung AG
+    art: Versicherung
+    telefon: 01234 9300-0
+- typ: vertraege:vertrag
+  schluessel: vertrag_hausrat
+  werte:
+    bezeichnung: Hausratversicherung
+    von:
+      beispiel: org_lindgruen
+    art:
+      vorgabe: versicherung
+    versicherung_art: Hausrat
+    vertragsnummer: HR-3381-2207
+    verlaengerung: verlängert sich um
+    verlaengerung_um:
+      anzahl: 12
+      einheit: monate
+    kuendigungsfrist:
+      anzahl: 3
+      einheit: monate
+    kuendigung_zum: Laufzeitende
+    betrag:
+      betrag: 104.9
+      waehrung: EUR
+    zahlweise: jährlich
+    hauptfaelligkeit: '2027-01-01'
+    selbstbeteiligung:
+      betrag: 150.0
+      waehrung: EUR
+# Rechnungen als eigene Mappe mit Verweis (Thomas, 1.12.2026)
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_l4_01
+  werte:
+    von: {beispiel: org_lindgruen}
+    datum: '2022-12-02'
+    gehoert_zu: {beispiel: vertrag_hausrat}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_l4_02
+  werte:
+    von: {beispiel: org_lindgruen}
+    datum: '2023-12-02'
+    gehoert_zu: {beispiel: vertrag_hausrat}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_l4_03
+  werte:
+    von: {beispiel: org_lindgruen}
+    datum: '2024-12-02'
+    gehoert_zu: {beispiel: vertrag_hausrat}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_l4_04
+  werte:
+    von: {beispiel: org_lindgruen}
+    datum: '2025-12-02'
+    gehoert_zu: {beispiel: vertrag_hausrat}
+luecken:
+- fehlt: Versicherungsschein der Hausratversicherung
+  mappe: vertrag_hausrat
+  warum_wichtig: Nur der Versicherungsschein nennt Beginn, Laufzeit und die genauen Bedingungen; die Beitragsrechnungen zeigen
+    nur den Betrag.
+  hinweis_fuer_menschen: Du zahlst jedes Jahr für die Hausratversicherung, aber der Versicherungsschein fehlt. Die Versicherung
+    schickt dir auf Nachfrage eine Kopie.
+testfragen:
+- frage: Was war mit dem geklauten Fahrrad?
+  treffer:
+  - l4-05
+  - l4-06
+  warum: Im Dokument „Entwendung“.
+- frage: Wie viel hat die Versicherung fürs Fahrrad gezahlt?
+  treffer:
+  - l4-06
+- frage: Wie hoch ist unsere Hausrat versichert?
+  treffer:
+  - l4-04
+  auch_gut:
+  - l4-01
+- frage: Wann habe ich die Hausratversicherung abgeschlossen?
+  treffer: []
+  warum: Steht nur im fehlenden Versicherungsschein – richtige Antwort ist der Lückenhinweis.
+aehnlich:
+- - l4-01
+  - l4-02
+- - l4-05
+  - l4-06
+fallen: []

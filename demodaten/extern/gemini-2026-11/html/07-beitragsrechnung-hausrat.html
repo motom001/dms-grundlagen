@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <title>Beitragsrechnung Hausratversicherung</title>
+  <style>
+    @page { size: A4; margin: 18mm; }
+    body { font-family: "Trebuchet MS", Helvetica, sans-serif; color: #1b2631; margin: 0; padding: 22px; background: #fff; font-size: 10pt; line-height: 1.45; }
+    .top { display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #154360; padding-bottom: 10px; margin-bottom: 18px; }
+    .logo { font-size: 16pt; font-weight: 800; color: #154360; letter-spacing: 0.6px; }
+    .logo span { color: #d35400; }
+    .contact { text-align: right; font-size: 8.5pt; color: #4d5656; }
+    .grid { display: flex; justify-content: space-between; margin-bottom: 18px; }
+    .addr { width: 52%; }
+    .window-line { font-size: 7.5pt; color: #707b7c; border-bottom: 1px solid #bdc3c7; margin-bottom: 6px; padding-bottom: 2px; }
+    .meta { width: 43%; background: #ebf5fb; border-left: 4px solid #154360; padding: 10px 12px; font-size: 8.8pt; }
+    .meta td { padding: 2px 4px; }
+    h1 { font-size: 13.5pt; color: #154360; margin: 8px 0 10px 0; }
+    table.bill { width: 100%; border-collapse: collapse; margin: 12px 0 16px 0; font-size: 9.5pt; }
+    table.bill th { background: #154360; color: #fff; text-align: left; padding: 7px 9px; }
+    table.bill td { padding: 7px 9px; border-bottom: 1px solid #d5dbdb; }
+    table.bill td.r, table.bill th.r { text-align: right; }
+    .sum td { font-weight: 700; background: #f4f6f7; border-top: 2px solid #154360; border-bottom: 2px solid #154360; }
+    .box-info { background: #fef9e7; border: 1px solid #f7dc6f; padding: 9px 12px; font-size: 8.8pt; margin-top: 12px; }
+    .legal { font-size: 7.8pt; color: #616a6b; margin-top: 16px; }
+    .footer { margin-top: 20px; border-top: 1px solid #ccd1d1; padding-top: 8px; font-size: 7.8pt; color: #566573; display: flex; justify-content: space-between; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <div class="logo">NORDLICHT <span>VERSICHERUNG</span></div>
+      <div style="font-size: 8.5pt; color: #566573;">Nordlicht Allgemeine Versicherung AG • Hafenstadt</div>
+    </div>
+    <div class="contact">
+      Hafenring 44 • 12345 Hafenstadt<br />
+      Tel. 01234 88200 • service@nordlicht-versicherung.example
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="addr">
+      <div class="window-line">Nordlicht Allgemeine Versicherung AG • Hafenring 44 • 12345 Hafenstadt</div>
+      <strong>Frau Lena Becker</strong><br />
+      Lindenstraße 23<br />
+      34569 Ahornfeld
+    </div>
+    <table class="meta">
+      <tr><td><strong>Beitragsrechnung:</strong></td><td>BEI-2026-55210</td></tr>
+      <tr><td><strong>Versicherungsschein-Nr.:</strong></td><td>NL-HR-773109</td></tr>
+      <tr><td><strong>Tarif / Sparte:</strong></td><td>Hausrat Komfort Plus</td></tr>
+      <tr><td><strong>Briefdatum:</strong></td><td>01.03.2026</td></tr>
+      <tr><td><strong>Hauptfälligkeit:</strong></td><td><strong>01.04.2026</strong></td></tr>
+    </table>
+  </div>
+
+  <h1>Beitragsrechnung zur Hausratversicherung (Vertragsjahr 2026/2027)</h1>
+  <p>Sehr geehrte Frau Becker, für Ihren bestehenden Hausratversicherungsvertrag zum Risikoort <strong>Lindenstraße 23, 34569 Ahornfeld</strong> (Versicherungssumme 65.000,00 EUR) stellen wir den Jahresbeitrag für den Zeitraum <strong>01.04.2026 bis 01.04.2027</strong> in Rechnung:</p>
+
+  <table class="bill">
+    <thead>
+      <tr>
+        <th>Leistungsbestandteil</th>
+        <th>Versicherungszeitraum</th>
+        <th class="r">Betrag (EUR)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Grundbeitrag Hausratversicherung (inkl. Elementarschutz)</td>
+        <td>01.04.2026 – 01.04.2027</td>
+        <td class="r">156,30</td>
+      </tr>
+      <tr>
+        <td>Versicherungsteuer (19 % gemäß VersStG)</td>
+        <td>01.04.2026 – 01.04.2027</td>
+        <td class="r">29,70</td>
+      </tr>
+      <tr class="sum">
+        <td>Rechnungsbetrag (Jahresbeitrag brutto)</td>
+        <td>fällig am 01.04.2026</td>
+        <td class="r">186,00</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="box-info">
+    <strong>Hinweis zur Zahlungsweise:</strong> Der fällige Jahresbeitrag von <strong>186,00 EUR</strong> wird vereinbarungsgemäß am <strong>01.04.2026</strong> per SEPA-Lastschrift von Ihrem hinterlegten Girokonto (Mandatsreferenz NL-2022-7731) eingezogen. Ein gesonderter Versicherungsschein wird bei unverändertem Vertragsinhalt nicht ausgestellt.
+  </div>
+
+  <div class="legal">
+    Hinweis zum Steuerrecht: Versicherungsbeiträge unterliegen der Versicherungsteuer (19 %) und nicht der Umsatzsteuer. Bewahren Sie diese Beitragsrechnung bitte zusammen mit Ihrem Versicherungsschein NL-HR-773109 auf.
+  </div>
+
+  <div class="footer">
+    <span>Nordlicht Allgemeine Versicherung AG • Vorstand: M. Lindner, S. König</span>
+    <span>IBAN: DE28923672114597117056 • USt-IdNr.: DE999777666</span>
+  </div>
+</body>
+</html>

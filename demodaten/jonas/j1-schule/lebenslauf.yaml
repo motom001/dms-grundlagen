@@ -1,0 +1,55 @@
+# J1 · Schule – Jonas legt selbst ab und sieht nur seine eigenen Mappen
+persona: jonas
+ding: Schulzeit von Jonas an der Gesamtschule am Lindenpark
+zeitraum: 2025-01-31 bis 2026-06-26
+erzaehlung: Jonas macht 2025 den mittleren Schulabschluss und geht in die Oberstufe. Zeugnisse fotografiert oder scannt Lena;
+  den Schülerausweis legt Jonas selbst ab. Jonas sieht nur seine eigenen Mappen – für Tests zu Rechten.
+mappen:
+- typ: basis:organisation
+  schluessel: org_lindenpark
+  werte:
+    name: Gesamtschule am Lindenpark
+    art: Sonstige
+- typ: basis:person
+  schluessel: person_jonas
+  werte:
+    vorname: Jonas
+    nachname: Becker
+    beziehung: Familie
+    geburtstag: '2010-03-14'
+- typ: haushalt:bildung
+  schluessel: bildung_schule
+  werte:
+    person_verweis:
+      beispiel: person_jonas
+    art: Sonstige
+    einrichtung:
+      beispiel: org_lindenpark
+    von: '2020-08-01'
+    abschluss: Mittlerer Schulabschluss (MSA)
+- typ: aemter:ausweis
+  schluessel: ausweis_schule
+  werte:
+    art: Sonstige
+    person_verweis:
+      beispiel: person_jonas
+    nummer: S-2025-1187
+    ausgestellt_am: '2025-08-20'
+    ende: '2026-07-31'
+luecken: []
+testfragen:
+- frage: Wo ist Jonas’ Realschulabschluss?
+  treffer:
+  - j1-02
+  warum: Heißt „mittlerer Schulabschluss“.
+- frage: Welche Note hatte Jonas zuletzt in Mathe?
+  treffer:
+  - j1-04
+- frage: Bis wann gilt mein Schülerausweis?
+  treffer:
+  - j1-05
+  warum: Frage von Jonas selbst – er darf den Ausweis sehen.
+aehnlich:
+- - j1-01
+  - j1-03
+fallen: []

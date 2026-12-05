@@ -1,0 +1,198 @@
+# Ö6 · Haus B: Unterlagen, Zähler und der Transporter
+persona: oezdemir
+ding: Haus B (Eschenweg 3), Zählerstände, Hausmeister-Transporter
+zeitraum: 2011-06-30 bis 2026-10-05
+erzaehlung: Für Haus B sammelt Herr Özdemir Kaufvertrag, Grundbuch, Energieausweis und Lageplan. Die Zähler liest er selbst
+  ab oder bekommt Ablesekarten. Für den Hausmeisterdienst hat er einen kleinen Transporter mit Hauptuntersuchung. Gegen den
+  Abwassergebührenbescheid legt er Widerspruch ein.
+mappen:
+- typ: basis:person
+  schluessel: person_oezdemir
+  werte:
+    vorname: Kemal
+    nachname: Özdemir
+    beziehung: Familie
+- typ: basis:organisation
+  schluessel: org_notar
+  werte:
+    name: Notariat Dr. Berger
+    art: Sonstige
+- typ: basis:organisation
+  schluessel: org_stadtwerke
+  werte:
+    name: Stadtwerke Ahornfeld GmbH
+    art: Versorger
+- typ: basis:organisation
+  schluessel: org_pruefdienst
+  werte:
+    name: Prüfdienst Mitte, Prüfstelle Ahornfeld
+    art: Sonstige
+- typ: basis:organisation
+  schluessel: org_stadt
+  werte:
+    name: Stadt Ahornfeld – Steueramt
+    art: Behörde
+- typ: basis:organisation
+  schluessel: org_ksk
+  werte:
+    name: Kreissparkasse Ahornfeld
+    art: Bank
+- typ: haus:immobilie
+  schluessel: imm_haus_b
+  werte:
+    bezeichnung: Mehrfamilienhaus Eschenweg 3
+    art: Eigentum
+    strasse: Eschenweg
+    hausnummer: '3'
+    plz: '34571'
+    ort: Birkental
+    baujahr: '1972'
+    wohnflaeche: 226
+    grundstueck: 580
+    eigentuemer_person:
+      beispiel: person_oezdemir
+- typ: haus:zaehlerstand
+  schluessel: zs_b_wasser
+  werte:
+    immobilie:
+      beispiel: imm_haus_b
+    zaehlerart: Wasser
+    zaehlernummer: 8WAS-220417
+    abgelesen_am: '2025-12-31'
+    stand: 3110.2
+    einheit: m³
+- typ: haus:zaehlerstand
+  schluessel: zs_b_gas
+  werte:
+    immobilie:
+      beispiel: imm_haus_b
+    zaehlerart: Gas
+    zaehlernummer: 7 GZ 0058 3301
+    abgelesen_am: '2025-12-31'
+    stand: 61844.0
+    einheit: m³
+- typ: haus:zaehlerstand
+  schluessel: zs_b_strom
+  werte:
+    immobilie:
+      beispiel: imm_haus_b
+    zaehlerart: Strom
+    zaehlernummer: 1ESY 1160 9902
+    abgelesen_am: '2025-12-31'
+    stand: 18422.7
+    einheit: kWh
+- typ: haus:zaehlerstand
+  schluessel: zs_b_einspeisung
+  werte:
+    immobilie:
+      beispiel: imm_haus_b
+    zaehlerart: Einspeisung
+    zaehlernummer: 1ESY 1160 9902
+    abgelesen_am: '2025-12-31'
+    stand: 7311.4
+    einheit: kWh
+- typ: haus:zaehlerstand
+  schluessel: zs_b_waerme
+  werte:
+    immobilie:
+      beispiel: imm_haus_b
+    zaehlerart: Wärme
+    zaehlernummer: WMZ 3 41 77
+    abgelesen_am: '2026-10-05'
+    stand: 12.84
+    einheit: MWh
+- typ: fahrzeuge:fahrzeug
+  schluessel: transporter
+  werte:
+    bezeichnung: Kleintransporter Hausmeisterdienst
+    art: Pkw
+    kennzeichen: AF-KÖ 210
+    erstzulassung: '2019-05-02'
+    halter_verweis:
+      beispiel: person_oezdemir
+    hu_faellig: '2027-05-01'
+- typ: fahrzeuge:hauptuntersuchung
+  schluessel: hu_tr_2023
+  werte:
+    fahrzeug:
+      beispiel: transporter
+    geprueft_am: '2023-04-26'
+    pruefstelle:
+      beispiel: org_pruefdienst
+    kilometerstand: 61230
+    ergebnis: ohne Mängel
+    naechste_hu: '2025-05-01'
+- typ: fahrzeuge:hauptuntersuchung
+  schluessel: hu_tr_2025
+  werte:
+    fahrzeug:
+      beispiel: transporter
+    geprueft_am: '2025-04-29'
+    pruefstelle:
+      beispiel: org_pruefdienst
+    kilometerstand: 88915
+    ergebnis: geringe Mängel
+    maengel: Wischerblätter verschlissen
+    naechste_hu: '2027-05-01'
+- typ: finanzen:konto
+  schluessel: kautionskonto
+  werte:
+    bank:
+      beispiel: org_ksk
+    art: Sparkonto
+    inhaber_verweis:
+      beispiel: person_oezdemir
+    iban: DE36 2345 6789 0099 8877 11
+    eroeffnet_am: '2024-03-01'
+- typ: finanzen:freistellungsauftrag
+  schluessel: fsa_oez
+  werte:
+    bank:
+      beispiel: org_ksk
+    betrag:
+      betrag: 1000.0
+      waehrung: EUR
+    jahr: '2023'
+    person_verweis:
+      beispiel: person_oezdemir
+- typ: aemter:bescheid
+  schluessel: abwasser_2026
+  werte:
+    art: Gebühren
+    von:
+      beispiel: org_stadt
+    an:
+      beispiel: person_oezdemir
+    aktenzeichen: AW-2026-04-0917
+    bescheid_vom: '2026-02-16'
+    betrag:
+      betrag: -1214.6
+      waehrung: EUR
+    einspruch_bis: '2026-03-18'
+    status: Einspruch eingelegt
+- typ: aemter:widerspruch
+  schluessel: widerspruch_abwasser
+  werte:
+    art: Widerspruch
+    bescheid:
+      beispiel: abwasser_2026
+    eingelegt_am: '2026-03-05'
+    status: entschieden
+    ergebnis: teilweise abgeholfen
+- typ: aemter:antrag
+  schluessel: antrag_carport
+  werte:
+    behoerde:
+      beispiel: org_stadt
+    art: Sonstiges
+    an:
+      beispiel: person_oezdemir
+    gestellt_am: '2026-06-22'
+    aktenzeichen: BA-2026-0331
+    status: in Bearbeitung
+luecken: []
+testfragen: []
+aehnlich:
+- - oe6-09
+  - oe6-10
+fallen: []

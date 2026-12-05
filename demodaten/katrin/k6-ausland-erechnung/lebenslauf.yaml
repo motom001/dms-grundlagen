@@ -1,0 +1,147 @@
+# K6 · Ausland, englische Schreiben und E-Rechnungen
+persona: vogt
+ding: Software-Abo aus den USA, Kunde in London, Konferenz in Amsterdam, Fachbücher als ZUGFeRD, eigene XRechnung
+zeitraum: 2025-09-01 bis 2026-10-31
+erzaehlung: Katrin arbeitet auch für Kunden im Ausland und kauft Software in den USA. Dazu kommen Rechnungen als ZUGFeRD-PDF
+  mit zwei Steuersätzen und ihre erste eigene XRechnung an eine Agentur.
+mappen:
+- typ: basis:organisation
+  schluessel: org_brightline
+  werte:
+    name: Brightline Software Inc.
+    art: Lieferant
+- typ: basis:organisation
+  schluessel: org_thames
+  werte:
+    name: Thames Print Ltd
+    art: Kunde
+- typ: basis:organisation
+  schluessel: org_hotel
+  werte:
+    name: Riverside Hotel London
+    art: Lieferant
+- typ: basis:organisation
+  schluessel: org_summit
+  werte:
+    name: Euro Design Summit B.V.
+    art: Sonstige
+- typ: basis:organisation
+  schluessel: org_fachbuch
+  werte:
+    name: Fachbuchhandlung Seitenweise GmbH
+    art: Lieferant
+- typ: basis:organisation
+  schluessel: org_pixelwerk
+  werte:
+    name: Pixelwerk Agentur GmbH
+    art: Kunde
+- typ: basis:organisation
+  schluessel: org_vogt
+  werte:
+    name: Katrin Vogt Grafikdesign
+    art: Sonstige
+- typ: basis:person
+  schluessel: person_katrin
+  werte:
+    vorname: Katrin
+    nachname: Vogt
+    beziehung: Familie
+- typ: vertraege:vertrag
+  schluessel: abo_brightline
+  werte:
+    bezeichnung: Brightline Team (Jahresabo)
+    von:
+      beispiel: org_brightline
+    art: 
+      vorgabe: sonstiges
+    vertragsnummer: BL-ACC-77120
+    beginn: '2025-11-01'
+    betrag:
+      betrag: 540.0
+      waehrung: EUR
+    zahlweise: jährlich
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_brightline
+  werte:
+    von:
+      beispiel: org_brightline
+    rechnungsnummer: INV-2025-118842
+    datum: '2025-11-01'
+    betrag:
+      betrag: 540.0
+      waehrung: EUR
+    gehoert_zu:
+      beispiel: abo_brightline
+- typ: vertraege:vertrag
+  schluessel: po_thames
+  werte:
+    bezeichnung: Packaging design spring range
+    von:
+      beispiel: org_thames
+    art: 
+      vorgabe: sonstiges
+    vertragsnummer: PO-44817
+    beginn: '2026-02-09'
+    betrag:
+      betrag: 3200.0
+      waehrung: EUR
+    zahlweise: einmalig
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_hotel
+  werte:
+    von:
+      beispiel: org_hotel
+    rechnungsnummer: F-30917
+    datum: '2026-02-13'
+    betrag:
+      betrag: 612.0
+      waehrung: EUR
+- typ: haushalt:bildung
+  schluessel: summit_2026
+  werte:
+    person_verweis:
+      beispiel: person_katrin
+    art: Sonstige
+    einrichtung:
+      beispiel: org_summit
+    von: '2026-06-11'
+    bis: '2026-06-12'
+    abschluss: Teilnahme Euro Design Summit 2026
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_fachbuch_1
+  werte:
+    von:
+      beispiel: org_fachbuch
+    rechnungsnummer: SW-26-03311
+    datum: '2026-03-18'
+    betrag:
+      betrag: 244.88
+      waehrung: EUR
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_fachbuch_2
+  werte:
+    von:
+      beispiel: org_fachbuch
+    rechnungsnummer: SW-26-07754
+    datum: '2026-07-02'
+    betrag:
+      betrag: 85.6
+      waehrung: EUR
+- typ: rechnung_bestellung:rechnung
+  schluessel: ar_pixelwerk
+  werte:
+    von:
+      beispiel: org_vogt
+    rechnungsnummer: 2026-031
+    datum: '2026-10-31'
+    betrag:
+      betrag: 2142.0
+      waehrung: EUR
+luecken: []
+testfragen: []
+aehnlich:
+- - k6-06
+  - k6-07
+fallen:
+- - k6-01
+  - k6-02

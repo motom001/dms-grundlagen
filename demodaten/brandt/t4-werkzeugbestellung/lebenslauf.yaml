@@ -1,0 +1,75 @@
+# T4 · Werkzeugbestellung – Bestellung, Teillieferung und Rechnung
+persona: brandt
+ding: Bestellung B-2026-08812 beim Hahn Werkzeughandel
+zeitraum: 2026-09-02 bis 2026-09-18
+erzaehlung: Frau Brandt bestellt Sägeblätter und Beschläge. Ein Artikel kommt später; erst danach kommt die Rechnung über
+  alles.
+mappen:
+- typ: basis:organisation
+  schluessel: org_hahn
+  werte:
+    name: Hahn Werkzeughandel GmbH
+    art: Lieferant
+- typ: rechnung_bestellung:bestellung
+  schluessel: best_08812
+  werte:
+    von:
+      beispiel: org_hahn
+    bestellnummer: B-2026-08812
+    datum: '2026-09-02'
+    betrag:
+      betrag: 1032.68
+      waehrung: EUR
+    lieferstand: angekommen
+    ruecksendefrist: '2026-09-30'
+- typ: rechnung_bestellung:lieferschein
+  schluessel: ls_1
+  werte:
+    von:
+      beispiel: org_hahn
+    datum: '2026-09-04'
+    lieferscheinnummer: LS-771203
+    bestellnummer: B-2026-08812
+    bestellung:
+      beispiel: best_08812
+    vollstaendig: teilweise
+- typ: rechnung_bestellung:lieferschein
+  schluessel: ls_2
+  werte:
+    von:
+      beispiel: org_hahn
+    datum: '2026-09-15'
+    lieferscheinnummer: LS-771688
+    bestellnummer: B-2026-08812
+    bestellung:
+      beispiel: best_08812
+    vollstaendig: ja
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_hahn
+  werte:
+    von:
+      beispiel: org_hahn
+    rechnungsnummer: RE-2026-30419
+    datum: '2026-09-18'
+    faellig_am: '2026-10-02'
+    betrag:
+      betrag: 1032.68
+      waehrung: EUR
+    gehoert_zu:
+      beispiel: best_08812
+luecken: []
+testfragen:
+- frage: Sind die Topfbänder von Hahn schon da?
+  treffer:
+  - t4-03
+  auch_gut:
+  - t4-02
+- frage: Bis wann können wir die Hahn-Rechnung mit Skonto zahlen?
+  treffer:
+  - t4-04
+aehnlich:
+- - t4-02
+  - t4-03
+fallen:
+- - t4-01
+  - t4-04

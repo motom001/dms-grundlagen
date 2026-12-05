@@ -1,0 +1,269 @@
+# M3 · Auto – Kauf, Zulassung, Versicherung, Werkstatt, HU
+persona: winkler
+ding: Gebrauchter Vela Kombi 1.6, Kennzeichen AF-MW 714
+zeitraum: 2022-03-05 bis 2026-04-09
+erzaehlung: Markus kauft im März 2022 einen gebrauchten Kombi beim Autohaus Feldmann, lässt ihn zu und versichert ihn bei
+  Hanse Mobil. Feldmann übernimmt Inspektionen, Bremsen und Räderwechsel. Die HU 2023 ist ohne Mängel, 2025 gibt es einen
+  geringen Mangel, der eine Woche später behoben wird. Der Versicherungsbeitrag sinkt erst und steigt 2025 wegen der Typklasse.
+mappen:
+- typ: basis:organisation
+  schluessel: org_feldmann
+  werte:
+    name: Autohaus Feldmann GmbH
+    art: Lieferant
+    telefon: 01234 5900-0
+- typ: basis:organisation
+  schluessel: org_hansemobil
+  werte:
+    name: Hanse Mobil Versicherung AG
+    art: Versicherung
+- typ: basis:organisation
+  schluessel: org_pruefdienst
+  werte:
+    name: Prüfdienst Mitte, Prüfstelle Ahornfeld
+    art: Sonstige
+- typ: vertraege:vertrag
+  schluessel: vertrag_kfz
+  werte:
+    bezeichnung: Kfz-Versicherung Kombi
+    von:
+      beispiel: org_hansemobil
+    art:
+      vorgabe: versicherung
+    versicherung_art: Kfz
+    vertragsnummer: KV-5528-1903
+    beginn: '2022-03-09'
+    verlaengerung: verlängert sich um
+    verlaengerung_um:
+      anzahl: 12
+      einheit: monate
+    kuendigungsfrist:
+      anzahl: 1
+      einheit: monate
+    kuendigung_zum: Jahresende
+    betrag:
+      betrag: 529.8
+      waehrung: EUR
+    zahlweise: jährlich
+    hauptfaelligkeit: '2026-01-01'
+    selbstbeteiligung:
+      betrag: 150.0
+      waehrung: EUR
+- typ: fahrzeuge:fahrzeug
+  schluessel: fahrzeug_kombi
+  werte:
+    bezeichnung: Vela Kombi
+    art: Pkw
+    kennzeichen: AF-MW 714
+    fin: VEL1K0T0000012345
+    erstzulassung: '2019-06-14'
+    hu_faellig: '2027-05-31'
+    versicherung:
+      beispiel: vertrag_kfz
+- typ: haushalt:anschaffung
+  schluessel: anschaffung_kombi
+  werte:
+    gegenstand: Gebrauchtwagen Vela Kombi 1.6
+    haendler:
+      beispiel: org_feldmann
+    kaufdatum: '2022-03-05'
+    preis: 16900
+    seriennummer: VEL1K0T0000012345
+- typ: fahrzeuge:hauptuntersuchung
+  schluessel: hu_2023
+  werte:
+    fahrzeug:
+      beispiel: fahrzeug_kombi
+    geprueft_am: '2023-06-05'
+    pruefstelle:
+      beispiel: org_pruefdienst
+    kilometerstand: 70400
+    ergebnis: ohne Mängel
+    naechste_hu: '2025-06-01'
+- typ: fahrzeuge:hauptuntersuchung
+  schluessel: hu_2025
+  werte:
+    fahrzeug:
+      beispiel: fahrzeug_kombi
+    geprueft_am: '2025-05-20'
+    pruefstelle:
+      beispiel: org_pruefdienst
+    kilometerstand: 91870
+    ergebnis: geringe Mängel
+    maengel: Kennzeichenbeleuchtung hinten links ohne Funktion
+    nachpruefung_bis: '2025-06-20'
+    naechste_hu: '2027-05-01'
+- typ: fahrzeuge:fahrzeug
+  schluessel: anhaenger
+  werte:
+    bezeichnung: Pkw-Anhänger 750 kg
+    art: Anhänger
+    kennzeichen: AF-MW 77
+    fin: WAN0000ANH0007788
+    erstzulassung: '2016-04-11'
+    hu_faellig: '2028-04-30'
+- typ: fahrzeuge:hauptuntersuchung
+  schluessel: hu_anh_2022
+  werte:
+    fahrzeug:
+      beispiel: anhaenger
+    geprueft_am: '2022-04-07'
+    pruefstelle:
+      beispiel: org_pruefdienst
+    ergebnis: ohne Mängel
+    naechste_hu: '2024-04-01'
+- typ: fahrzeuge:hauptuntersuchung
+  schluessel: hu_anh_2024
+  werte:
+    fahrzeug:
+      beispiel: anhaenger
+    geprueft_am: '2024-04-18'
+    pruefstelle:
+      beispiel: org_pruefdienst
+    ergebnis: erhebliche Mängel
+    maengel: Beleuchtung hinten rechts ohne Funktion; Reifen porös
+    nachpruefung_bis: '2024-05-18'
+- typ: fahrzeuge:hauptuntersuchung
+  schluessel: hu_anh_2024_np
+  werte:
+    fahrzeug:
+      beispiel: anhaenger
+    geprueft_am: '2024-04-29'
+    pruefstelle:
+      beispiel: org_pruefdienst
+    ergebnis: ohne Mängel
+    naechste_hu: '2026-04-01'
+- typ: fahrzeuge:hauptuntersuchung
+  schluessel: hu_anh_2026
+  werte:
+    fahrzeug:
+      beispiel: anhaenger
+    geprueft_am: '2026-04-09'
+    pruefstelle:
+      beispiel: org_pruefdienst
+    pruefbericht_nr: 0DE0AHF0PDM004211
+    ergebnis: ohne Mängel
+    naechste_hu: '2028-04-01'
+# Rechnungen als eigene Mappe mit Verweis (Thomas, 1.12.2026)
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_m3_04
+  werte:
+    von: {beispiel: org_hansemobil}
+    datum: '2022-11-18'
+    gehoert_zu: {beispiel: vertrag_kfz}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_m3_05
+  werte:
+    von: {beispiel: org_hansemobil}
+    datum: '2023-11-18'
+    gehoert_zu: {beispiel: vertrag_kfz}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_m3_06
+  werte:
+    von: {beispiel: org_hansemobil}
+    datum: '2024-11-18'
+    gehoert_zu: {beispiel: vertrag_kfz}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_m3_07
+  werte:
+    von: {beispiel: org_feldmann}
+    datum: '2022-09-12'
+    betrifft: {beispiel: fahrzeug_kombi}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_m3_09
+  werte:
+    von: {beispiel: org_feldmann}
+    datum: '2023-10-17'
+    betrifft: {beispiel: fahrzeug_kombi}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_m3_10
+  werte:
+    von: {beispiel: org_feldmann}
+    datum: '2024-09-03'
+    betrifft: {beispiel: fahrzeug_kombi}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_m3_11
+  werte:
+    von: {beispiel: org_feldmann}
+    datum: '2024-11-05'
+    betrifft: {beispiel: fahrzeug_kombi}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_m3_13
+  werte:
+    von: {beispiel: org_feldmann}
+    datum: '2025-05-28'
+    betrifft: {beispiel: fahrzeug_kombi}
+# Eigene Mappe ihres Typs mit Verweis statt Dokument der übergeordneten Mappe (1.12.2026)
+- typ: fahrzeuge:zulassungsbescheinigung
+  schluessel: zb_m3_02
+  werte:
+    fahrzeug: {beispiel: fahrzeug_kombi}
+    teil: Teil I
+- typ: fahrzeuge:gutachten
+  schluessel: ga_m3_18
+  werte:
+    fahrzeug: {beispiel: fahrzeug_kombi}
+    art: Teilegutachten
+- typ: fahrzeuge:gutachten
+  schluessel: ga_m3_19
+  werte:
+    fahrzeug: {beispiel: fahrzeug_kombi}
+    art: § 19 Abs. 3 StVZO
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_m3_20
+  werte:
+    von: {beispiel: null}
+    datum: '2022-03-18'
+    betrifft: {beispiel: fahrzeug_kombi}
+- typ: fahrzeuge:zulassungsbescheinigung
+  schluessel: zb_m3_21
+  werte:
+    fahrzeug: {beispiel: anhaenger}
+    teil: Teil I
+- typ: fahrzeuge:gutachten
+  schluessel: ga_m3_22
+  werte:
+    fahrzeug: {beispiel: fahrzeug_kombi}
+    art: ABE
+- typ: fahrzeuge:rueckruf
+  schluessel: rueckruf_m3_23
+  werte:
+    fahrzeug: {beispiel: fahrzeug_kombi}
+luecken: []
+testfragen:
+- frage: Wann muss das Auto wieder zum TÜV?
+  treffer:
+  - m3-12
+  warum: Im Dokument steht „Hauptuntersuchung“, nicht TÜV; der Prüfer heißt Prüfdienst Mitte.
+- frage: Was hat das Auto gekostet?
+  treffer:
+  - m3-01
+- frage: Wann wurden die Bremsen gemacht?
+  treffer:
+  - m3-09
+- frage: Warum ist die Autoversicherung 2025 teurer geworden?
+  treffer:
+  - m3-06
+- frage: Wie ist unsere Fahrgestellnummer?
+  treffer:
+  - m3-02
+  - m3-01
+  warum: Im Dokument steht „Fahrzeug-Identifizierungsnummer“ bzw. FIN.
+- frage: Ist der Mangel von der letzten HU behoben?
+  treffer:
+  - m3-13
+  auch_gut:
+  - m3-12
+- frage: Bis wann kann ich die Kfz-Versicherung kündigen?
+  treffer:
+  - m3-03
+aehnlich:
+- - m3-07
+  - m3-10
+- - m3-08
+  - m3-12
+- - m3-04
+  - m3-05
+fallen:
+- - m3-12
+  - m3-13

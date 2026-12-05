@@ -1,0 +1,58 @@
+# P7 · Nachlass des Vaters – Testament in amtlicher Verwahrung, Eröffnung, Erbschein, Kontovollmacht über den Tod hinaus
+# Anlass: registry #282 (Vollmachten), #283 (Verfügungen), #284 (Idee Nachlass). Sterbeurkunde liegt in P4.
+persona: lange
+ding: Nachlass von Walter Lange († 03.11.2019)
+zeitraum: 2011-03-15 bis 2020-02-18
+erzaehlung: Walter und Gertrud Lange haben 2011 ein gemeinschaftliches Testament geschrieben und beim Amtsgericht hinterlegt.
+  Walter hatte Petra 2016 eine Kontovollmacht über den Tod hinaus gegeben. Nach seinem Tod im November 2019 eröffnet das
+  Nachlassgericht das Testament und benachrichtigt die Kinder. Die Bank will trotz Vollmacht für die Umschreibung einen
+  Erbnachweis; Gertrud beantragt einen Erbschein. Die Rentenkasse zahlt den Vorschuss für das Sterbevierteljahr.
+mappen:
+- typ: basis:person
+  schluessel: person_walter
+  werte:
+    vorname: Walter
+    nachname: Lange
+    beziehung: Familie
+    geburtstag: '1940-07-12'
+- typ: basis:organisation
+  schluessel: org_ag_bergstedt
+  werte:
+    name: Amtsgericht Bergstedt – Nachlassgericht
+    art: Behörde
+- typ: basis:organisation
+  schluessel: org_ahornbank_lange
+  werte:
+    name: Ahornbank eG
+    art: Bank
+- typ: vollmachten:vollmacht
+  schluessel: kontovollmacht_vater
+  werte:
+    art: Kontovollmacht
+    vollmachtgeber:
+      beispiel: person_walter
+    gegenueber:
+      beispiel: org_ahornbank_lange
+    ausgestellt_am: '2016-05-09'
+    ueber_tod_hinaus: true
+    form: schriftlich
+- typ: verfuegungen:verfuegung
+  schluessel: testament_eltern
+  werte:
+    art: Gemeinschaftliches Testament
+    fuer:
+      beispiel: person_walter
+    erstellt_am: '2011-03-01'
+    form: handschriftlich
+    hinterlegt: beim Amtsgericht
+    im_register: true
+- typ: aemter:urkunde
+  schluessel: erbschein_vater
+  werte:
+    art: Sonstige
+    personen:
+      beispiel: person_walter
+    stelle:
+      beispiel: org_ag_bergstedt
+    registernummer: VI 512/19
+    ausgestellt_am: '2020-02-18'

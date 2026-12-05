@@ -1,0 +1,144 @@
+# P5 · Gesundheit – Physiotherapie, Impfungen, eigene Krankmeldung
+persona: petra
+ding: Herzschwäche der Mutter mit Physiotherapie, Impfungen; Petras eigene Krankmeldung
+zeitraum: 2025-09-15 bis 2026-10-20
+erzaehlung: Nach dem Arztbrief vom September 2025 verordnet die Hausärztin der Mutter Krankengymnastik. Im Herbst 2026 bekommt
+  die Mutter die Grippeimpfung in der Apotheke; Petra fotografiert dafür den Impfpass. Petra selbst ist zwischendurch eine
+  Woche krankgeschrieben.
+mappen:
+- typ: basis:organisation
+  schluessel: org_paulsen
+  werte:
+    name: Hausarztpraxis Dr. Ingrid Paulsen
+    art: Arzt/Praxis
+- typ: basis:organisation
+  schluessel: org_physio_berg
+  werte:
+    name: Physiotherapie am Rosenweg
+    art: Arzt/Praxis
+- typ: basis:organisation
+  schluessel: org_apotheke
+  werte:
+    name: Rosen-Apotheke Bergstedt
+    art: Sonstige
+- typ: basis:organisation
+  schluessel: org_imhoff
+  werte:
+    name: Hausarztpraxis Dr. Imhoff
+    art: Arzt/Praxis
+- typ: basis:person
+  schluessel: person_mutter
+  werte:
+    vorname: Gertrud
+    nachname: Lange
+    beziehung: Familie
+- typ: basis:person
+  schluessel: person_petra
+  werte:
+    vorname: Petra
+    nachname: Krüger
+    beziehung: Familie
+- typ: gesundheit:behandlungsfall
+  schluessel: fall_herz
+  werte:
+    person_verweis:
+      beispiel: person_mutter
+    bezeichnung: Herzschwäche
+    icd: I50.13
+    fachgebiet: Innere Medizin
+    praxis:
+      beispiel: org_paulsen
+    festgestellt_am: '2025-09-15'
+    status: chronisch
+- typ: gesundheit:therapie
+  schluessel: physio_2025
+  werte:
+    behandlungsfall:
+      beispiel: fall_herz
+    art: Physiotherapie
+    bezeichnung: Krankengymnastik (Hausbesuch)
+    verordnet_von:
+      beispiel: org_paulsen
+    beginn: '2025-10-06'
+    einheiten: 6
+    verordnung_bis: '2025-10-14'
+    status: abgeschlossen
+- typ: gesundheit:gesundheitspass
+  schluessel: impfpass_mutter
+  werte:
+    person_verweis:
+      beispiel: person_mutter
+    art: Impfpass
+    letzter_eintrag_am: '2026-10-20'
+- typ: gesundheit:impfung
+  schluessel: grippe_2026
+  werte:
+    person_verweis:
+      beispiel: person_mutter
+    gegen: Grippe
+    datum: '2026-10-20'
+    impfstoff: Influenza-Hochdosis 2026/27
+    naechste_auffrischung: '2027-10-01'
+    gesundheitspass:
+      beispiel: impfpass_mutter
+- typ: gesundheit:arbeitsunfaehigkeit
+  schluessel: au_petra
+  werte:
+    person_verweis:
+      beispiel: person_petra
+    beginn: '2026-02-09'
+    ende: '2026-02-13'
+    bescheinigung: Erstbescheinigung
+    arbeitsunfall: false
+    arzt:
+      beispiel: org_imhoff
+- typ: gesundheit:therapie
+  schluessel: physio_2025_2
+  werte:
+    behandlungsfall:
+      beispiel: fall_herz
+    art: Physiotherapie
+    bezeichnung: Krankengymnastik (Hausbesuch), Folgeverordnung
+    verordnet_von:
+      beispiel: org_paulsen
+    einheiten: 6
+    status: abgeschlossen
+- typ: gesundheit:arbeitsunfaehigkeit
+  schluessel: au_petra_2
+  werte:
+    person_verweis:
+      beispiel: person_petra
+    beginn: '2026-02-14'
+    ende: '2026-02-20'
+    bescheinigung: Folgebescheinigung
+    arzt:
+      beispiel: org_imhoff
+- typ: gesundheit:medikamentenplan
+  schluessel: plan_p5_2026
+  werte:
+    person_verweis:
+      beispiel: person_mutter
+    stand_vom: '2026-10-20'
+    ausgestellt_von:
+      beispiel: org_apotheke
+luecken: []
+testfragen:
+- frage: Wann war Mama zuletzt gegen Grippe geimpft?
+  treffer:
+  - p5-05
+  auch_gut:
+  - p5-04
+- frage: Wie viele Physio-Termine hat die Hausärztin verordnet?
+  treffer:
+  - p5-01
+  auch_gut:
+  - p5-02
+- frage: Wann war ich krankgeschrieben?
+  treffer:
+  - p5-03
+aehnlich:
+- - p5-04
+  - p5-05
+- - p5-01
+  - p5-02
+fallen: []

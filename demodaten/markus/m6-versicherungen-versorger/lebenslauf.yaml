@@ -1,0 +1,181 @@
+# M6 · Versicherungen und Versorger – Versicherungsschein oder Beitragsrechnung?
+persona: winkler
+ding: Wohngebäude, Haftpflicht, Strom, Internet
+zeitraum: 2024-12-01 bis 2026-10-15
+erzaehlung: 'Vier Absender, je zwei bis drei Dokumentarten, die sich zum Verwechseln ähnlich sehen: Versicherungsschein, Nachtrag
+  und Beitragsrechnung; Vertragsbestätigung, Abschlagsänderung und Jahresabrechnung; Rechnung, Zahlungserinnerung und Mahnung.'
+mappen:
+- typ: basis:person
+  schluessel: person_markus
+  werte:
+    vorname: Markus
+    nachname: Winkler
+    beziehung: Familie
+- typ: basis:organisation
+  schluessel: org_feldhausener
+  werte:
+    name: Feldhausener Versicherung AG
+    art: Versicherung
+- typ: basis:organisation
+  schluessel: org_nordlicht
+  werte:
+    name: Nordlicht Versicherung VVaG
+    art: Versicherung
+- typ: basis:organisation
+  schluessel: org_ahornstrom
+  werte:
+    name: Ahornstrom GmbH
+    art: Versorger
+- typ: basis:organisation
+  schluessel: org_netzwelt
+  werte:
+    name: Netzwelt Kommunikation GmbH
+    art: Versorger
+- typ: vertraege:vertrag
+  schluessel: vg_wohngebaeude
+  werte:
+    bezeichnung: Wohngebäudeversicherung Ahornweg 7
+    von:
+      beispiel: org_feldhausener
+    art: 
+      vorgabe: versicherung
+    vertragsnummer: WG-4471-0098
+    beginn: '2025-01-01'
+    betrag:
+      betrag: 612.4
+      waehrung: EUR
+    zahlweise: jährlich
+    kuendigungsfrist:
+      anzahl: 3
+      einheit: monate
+- typ: vertraege:vertrag
+  schluessel: vg_haftpflicht
+  werte:
+    bezeichnung: Privathaftpflicht
+    von:
+      beispiel: org_nordlicht
+    art: 
+      vorgabe: versicherung
+    vertragsnummer: PH 22 801 557
+    betrag:
+      betrag: 68.9
+      waehrung: EUR
+    zahlweise: jährlich
+- typ: vertraege:vertrag
+  schluessel: vg_strom
+  werte:
+    bezeichnung: Strom Ahornweg 7
+    von:
+      beispiel: org_ahornstrom
+    art: 
+      vorgabe: strom
+    vertragsnummer: AS-1020-7781
+    beginn: '2025-03-01'
+    betrag:
+      betrag: 94.0
+      waehrung: EUR
+    zahlweise: monatlich
+- typ: vertraege:vertrag
+  schluessel: vg_internet
+  werte:
+    bezeichnung: Internet und Telefon
+    von:
+      beispiel: org_netzwelt
+    art: 
+      vorgabe: internet
+    vertragsnummer: NW-55-310 882
+    betrag:
+      betrag: 44.99
+      waehrung: EUR
+    zahlweise: monatlich
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_wg_2026
+  werte:
+    von:
+      beispiel: org_feldhausener
+    rechnungsnummer: BR-2026-0098-1
+    datum: '2025-12-01'
+    faellig_am: '2026-01-01'
+    betrag:
+      betrag: 648.15
+      waehrung: EUR
+    gehoert_zu:
+      beispiel: vg_wohngebaeude
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_ph_2026
+  werte:
+    von:
+      beispiel: org_nordlicht
+    datum: '2026-01-05'
+    faellig_am: '2026-02-01'
+    betrag:
+      betrag: 68.9
+      waehrung: EUR
+    gehoert_zu:
+      beispiel: vg_haftpflicht
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_strom_2025
+  werte:
+    von:
+      beispiel: org_ahornstrom
+    rechnungsnummer: JA-2026-114 772
+    datum: '2026-03-12'
+    faellig_am: '2026-03-26'
+    betrag:
+      betrag: -86.4
+      waehrung: EUR
+    gehoert_zu:
+      beispiel: vg_strom
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_nw_2026_08
+  werte:
+    von:
+      beispiel: org_netzwelt
+    rechnungsnummer: R-2026-08-310882
+    datum: '2026-08-03'
+    faellig_am: '2026-08-17'
+    betrag:
+      betrag: 44.99
+      waehrung: EUR
+    gehoert_zu:
+      beispiel: vg_internet
+    mahnstufe: 1. Mahnung
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_nw_2026_09
+  werte:
+    von:
+      beispiel: org_netzwelt
+    rechnungsnummer: R-2026-09-310882
+    datum: '2026-09-02'
+    faellig_am: '2026-09-16'
+    betrag:
+      betrag: 44.99
+      waehrung: EUR
+    gehoert_zu:
+      beispiel: vg_internet
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_strom_abschlag
+  werte:
+    von:
+      beispiel: org_ahornstrom
+    rechnungsnummer: AP-2026-7781
+    datum: '2026-03-12'
+    betrag:
+      betrag: 88.0
+      waehrung: EUR
+    gehoert_zu:
+      beispiel: vg_strom
+luecken: []
+testfragen: []
+aehnlich:
+- - m6-01
+  - m6-03
+- - m6-08
+  - m6-09
+fallen:
+- - m6-01
+  - m6-02
+- - m6-05
+  - m6-06
+- - m6-09
+  - m6-10
