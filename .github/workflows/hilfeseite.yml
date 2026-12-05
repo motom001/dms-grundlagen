@@ -81,6 +81,9 @@ jobs:
           gh release download "$TAG" --repo motom001/dms -p handbuch.tar.gz -D "$RUNNER_TEMP"
           mkdir -p "$RUNNER_TEMP/handbuecher"
           tar -xzf "$RUNNER_TEMP/handbuch.tar.gz" -C "$RUNNER_TEMP/handbuecher" --no-same-owner --no-same-permissions
+          # Nur Dateien und Ordner: Symlinks o. Ä. könnten sonst Dateien vom Runner in die Seite holen.
+          fremd=$(find "$RUNNER_TEMP/handbuecher" ! -type f ! -type d)
+          if [ -n "$fremd" ]; then echo "::error title=Handbücher::Unerwartete Einträge im Anhang: $fremd"; exit 1; fi
 
       - name: Seite zusammenstellen
         if: steps.release.outputs.veroeffentlichen != 'false'
