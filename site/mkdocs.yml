@@ -10,6 +10,8 @@ copyright: Inhalte unter CC BY 4.0, Programme unter der Apache-2.0; Name und Log
 
 theme:
   name: material
+  # Kopfband für Einstiegsseiten (overrides/main.html)
+  custom_dir: overrides
   logo: marke/ablago-app-blau.svg
   favicon: marke/favicon.svg
   language: de
@@ -37,6 +39,7 @@ theme:
 
 extra_css:
   - stylesheets/ablago.css
+  - stylesheets/grundlagen.css
 
 plugins:
   - search:
