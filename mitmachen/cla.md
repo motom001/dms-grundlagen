@@ -14,7 +14,7 @@ Ablago ist offen und soll es bleiben. Damit das so bleibt, muss klar sein, dass 
 - **Keine Pflichten danach.** Du musst für deinen Beitrag keinen Support leisten und gibst keine Gewährleistung.
 - **Einmal reicht.** Die Zustimmung gilt für alle künftigen Beiträge in allen Ablago-Repositories.
 
-Ausgenommen sind der Maintainer und Bots wie Dependabot. Wer nur Issues schreibt oder kommentiert, muss nicht zustimmen.
+Ausgenommen sind der Maintainer und die Bots Dependabot und GitHub Actions. Wer nur Issues schreibt oder kommentiert, muss nicht zustimmen.
 
 ## So geht es
 
@@ -30,7 +30,7 @@ Ausgenommen sind der Maintainer und Bots wie Dependabot. Wer nur Issues schreibt
 
 4. Die Prüfung „CLA“ wird grün. Die Zustimmung gilt für alle Ablago-Repositories, du gibst sie also nur einmal ab.
 
-Gespeichert werden dein GitHub-Name, deine GitHub-Kennnummer, Datum, Pull Request und der Link zu deinem Kommentar. Das liegt öffentlich im Zweig `cla-unterschriften` des Repositorys, in dem du zugestimmt hast. Weitere Angaben wie Anschrift oder E-Mail-Adresse brauchen wir nicht.
+Gespeichert werden dein GitHub-Name, deine GitHub-Kennnummer, Datum, Pull Request und der Link zu deinem Kommentar. Das liegt öffentlich im Zweig `cla-unterschriften` des Repositorys, in dem du zugestimmt hast. Weitere Angaben wie Anschrift oder E-Mail-Adresse brauchen wir nicht. Die Einträge werden als Nachweis, dass du die Rechte eingeräumt hast, dauerhaft aufbewahrt und bleiben deshalb auch in der Git-Historie.
 
 Mit dem Beitrag stimmen auch alle zu, von denen Commits im Pull Request stammen. Schreibt der Bot, dass ein Commit zu keinem GitHub-Konto gehört, trag die E-Mail-Adresse dieses Commits in deinem GitHub-Konto ein und schreib danach `recheck`.
 
