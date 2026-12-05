@@ -19,32 +19,71 @@ Die Seite hat drei Teile: [Ablago in zehn Sätzen](#ablago-in-zehn-sätzen), [St
 
 ## Starten
 
+Ein Befehl startet Ablago samt Datenbank. Danach richtest du es im Browser ein und legst mit einer erfundenen Beispiel-Familie los.
+
 ### Ablago zum Ausprobieren
 
-```sh
-docker run -d --name ablago-test -p 8080:3000 -v ablago-test:/data ghcr.io/motom001/dms-komplett:main
-docker logs ablago-test 2>&1 | grep -A1 Einrichtungscode
-```
+1. **Starten**
 
-Dann `http://localhost:8080` öffnen (oder die Adresse deines Geräts), den **Einrichtungscode** eingeben und dem Assistenten folgen. Statt `:main` geht auch `:stabil`. Wie es auf einem NAS ohne Konsole geht, steht unter [Ein Container: dms-komplett](https://help.ablago.app/installieren/aktuell/komplett/).
+    ```sh
+    docker run -d --name ablago-test -p 8080:3000 -v ablago-test:/data ghcr.io/motom001/dms-komplett:main
+    ```
 
-**Keine eigenen Testdokumente?** Wähl im Assistenten unter *Optionales → Beispiele* **Mit einer Beispiel-Ablage starten**. Später geht das unter *Werkbank → Ablage aufbauen → Beispiel-Ablage* ([Beispiel-Ablage](https://help.ablago.app/admin/aktuell/beispielablage/)). Das ist eine erfundene Familie mit Verträgen, Rechnungen, Versicherungen, Fristen und Post. Nimm keine echten Dokumente, wenn du Bildschirmfotos teilen willst.
+2. **Einrichtungscode holen**
 
-**Realistische Post zum Testen?** Die [Demo-Daten](../demodaten/README.md) enthalten je Persona viele erfundene Briefe, Rechnungen, Scans, Fotos und E-Mails. Kopier den Ordner einer Persona, etwa `demodaten/ausgabe/lena`, an einen eigenen Ort und binde die Kopie beim Start zusätzlich als Eingangsordner ein: `-v /pfad/zur/kopie:/eingang`. Die Dokumente landen dann in „Neue Post“. Ablago räumt den Eingangsordner danach auf, deshalb immer eine Kopie einbinden. Was Ablago bei jedem Dokument erkennen sollte, steht neben der Vorlage in `demodaten/lena/`.
+    ```sh
+    docker logs ablago-test 2>&1 | grep -A1 Einrichtungscode
+    ```
 
-Aufräumen: `docker rm -f ablago-test && docker volume rm ablago-test`.
+3. **Einrichten:** `http://localhost:8080` öffnen (oder die Adresse deines Geräts), den Code eingeben und dem Assistenten folgen.
+4. **Beispiel-Ablage wählen:** im Assistenten unter *Optionales → Beispiele* **Mit einer Beispiel-Ablage starten**. Dann hast du eine Familie mit Verträgen, Rechnungen, Versicherungen, Fristen und Post.
+
+!!! tip "Nur erfundene Daten"
+    Willst du Bildschirmfotos teilen, nimm keine echten Dokumente.
+
+??? info "`:main` oder `:stabil`?"
+    `:main` ist der neueste Stand, gut zum Mittesten. `:stabil` hat sich mindestens drei Tage bewährt, gut für einen ruhigen Blick. Tausche dafür im Befehl nur das Ende aus.
+
+??? info "Ohne Konsole, etwa auf einem NAS"
+    Die Anleitung mit Oberfläche steht unter [Ein Container: dms-komplett](https://help.ablago.app/installieren/aktuell/komplett/).
+
+??? info "Mehr echte Post zum Testen: die Demo-Daten"
+    Die [Demo-Daten](../demodaten/README.md) enthalten je Persona viele erfundene Briefe, Rechnungen, Scans, Fotos und E-Mails. So kommen sie in „Neue Post“:
+
+    1. Kopier den Ordner einer Persona, etwa `demodaten/ausgabe/lena`, an einen eigenen Ort. Ablago räumt den Eingangsordner nach dem Einlesen auf, deshalb immer eine **Kopie**.
+    2. Starte Ablago statt mit Schritt 1 mit dem Eingangsordner:
+
+        ```sh
+        docker run -d --name ablago-test -p 8080:3000 -v ablago-test:/data -v /pfad/zur/kopie:/eingang ghcr.io/motom001/dms-komplett:main
+        ```
+
+    Was Ablago bei jedem Dokument erkennen sollte, steht neben der Vorlage in `demodaten/lena/`.
+
+??? info "Beispiel-Ablage später dazunehmen"
+    Unter *Werkbank → Ablage aufbauen → Beispiel-Ablage* ([so geht es](https://help.ablago.app/admin/aktuell/beispielablage/)).
+
+??? info "Aufräumen"
+    ```sh
+    docker rm -f ablago-test && docker volume rm ablago-test
+    ```
 
 ### Lasttest
 
-Der Lasttest misst, wie viel Ablago auf **deinem** Gerät verkraftet. Das hilft dem Projekt sehr, weil Messungen von weiteren Geräten fehlen. Er läuft in einem **eigenen, neuen Container**, nie in einer Installation mit eigenen Daten. Die Stufe `gross` legt 200.000 Mappen an und steigert die Last, bis die Grenze erreicht ist. Das dauert etwa 40–80 Minuten und braucht 3–5 GB Platz und 4 GB Arbeitsspeicher.
+Der Lasttest misst, wie viel Ablago auf **deinem** Gerät verkraftet. Das hilft dem Projekt sehr, weil Messungen von weiteren Geräten fehlen. Er dauert etwa 40–80 Minuten und läuft von allein.
 
-```sh
-docker run -d --rm --name ablago-lasttest -p 8099:3000 -e DMS_LASTTEST=gross ghcr.io/motom001/dms-komplett:stabil
-```
+1. **Andere Container anhalten**, auch den zum Ausprobieren. Sonst misst du sie mit.
+2. **Starten**, immer in einem eigenen, neuen Container:
 
-Dann `http://localhost:8099` öffnen, unter **Beschreibe dein Gerät** Modell und Ausstattung eintragen (ohne Namen oder Rechnernamen) und warten. Am Ende trägt der Knopf **Formular „Messergebnis Lasttest“** das Ergebnis in ein Formular bei GitHub ein. **Test beenden und Container herunterfahren** räumt auf. Alles Weitere steht unter [Lasttest selbst durchführen](https://help.ablago.app/admin/aktuell/lasttest/).
+    ```sh
+    docker run -d --rm --name ablago-lasttest -p 8099:3000 -e DMS_LASTTEST=gross ghcr.io/motom001/dms-komplett:stabil
+    ```
 
-Lass während des Lasttests nichts anderes auf dem Gerät laufen, auch nicht den Container zum Ausprobieren. Sonst misst du ihn mit.
+3. `http://localhost:8099` öffnen, unter **Beschreibe dein Gerät** Modell und Ausstattung eintragen (ohne Namen oder Rechnernamen) und warten.
+4. **Ergebnis einreichen:** Der Knopf **Formular „Messergebnis Lasttest“** trägt es in ein Formular bei GitHub ein.
+5. **Test beenden und Container herunterfahren** räumt auf.
+
+??? info "Was der Lasttest braucht und tut"
+    Die Stufe `gross` legt 200.000 Mappen an und steigert die Last, bis die Grenze erreicht ist. Dafür braucht er 3–5 GB Platz und 4 GB Arbeitsspeicher. Nie in einer Installation mit eigenen Daten starten. Alles Weitere steht unter [Lasttest selbst durchführen](https://help.ablago.app/admin/aktuell/lasttest/).
 
 ## Prompt für deine KI { #prompt }
 
