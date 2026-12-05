@@ -45,3 +45,6 @@
 @media (max-width: 720px) { .md-typeset .g-zahlen h2 + ol { grid-template-columns: 1fr; } }
 /* Langer Prompt: scrollt in sich, Kopierknopf bleibt oben sichtbar. */
 .md-typeset .g-zahlen pre > code { max-height: 560px; white-space: pre-wrap; }
+
+/* Brotkrumen (overrides/partials/path.html): am Handy umbrechen statt seitlich schieben. */
+.ablago-brotkrumen .md-path__list { flex-wrap: wrap; }

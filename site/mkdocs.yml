@@ -20,6 +20,8 @@ theme:
   features:
     - navigation.sections
     - navigation.indexes
+    # Brotkrumen mit Weg zurück zur Übersicht (overrides/partials/path.html)
+    - navigation.path
     - navigation.top
     - navigation.footer
     - search.suggest
@@ -68,6 +70,8 @@ validation:
     unrecognized_links: warn
 
 extra:
+  # Logo und erste Brotkrume führen zur Startseite der Hilfeseite (Übersicht über alle Handbücher)
+  homepage: ./
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/motom001/dms-grundlagen
