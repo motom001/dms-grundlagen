@@ -1,0 +1,28 @@
+{#-
+  Ersetzt Materials Brotkrumen (navigation.path): „Übersicht › Grundlagen › Bereich“ über jeder Seite.
+  Übersicht ist die Startseite der Hilfeseite (site/start/, liegt an der Wurzel), Grundlagen der Überblick.
+  Das Logo oben links führt ebenfalls zur Übersicht (extra.homepage). Gleich gebaut wie in den Handbüchern aus dms.
+-#}
+{% import "partials/path-item.html" as item with context %}
+{% set ueberblick = page and page.url == "ueberblick/" %}
+<nav class="md-path ablago-brotkrumen" aria-label="Du bist hier">
+  <ol class="md-path__list">
+    <li class="md-path__item">
+      <a href="{{ config.extra.homepage | url }}" class="md-path__link"><span class="md-ellipsis">Übersicht</span></a>
+    </li>
+    <li class="md-path__item">
+      {% if ueberblick %}
+        <span class="md-path__link" aria-current="page"><span class="md-ellipsis">Grundlagen</span></span>
+      {% else %}
+        <a href="{{ 'ueberblick/' | url }}" class="md-path__link"><span class="md-ellipsis">Grundlagen</span></a>
+      {% endif %}
+    </li>
+    {% if page %}
+      {% for nav_item in page.ancestors | reverse %}
+        {% if not (nav_item.children and (nav_item.children | first) == page) %}
+          {{ item.render(nav_item) }}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  </ol>
+</nav>
