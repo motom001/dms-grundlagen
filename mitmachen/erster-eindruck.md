@@ -15,7 +15,7 @@ Die Seite hat drei Teile: [Ablago in zehn Sätzen](#ablago-in-zehn-sätzen), [St
 7. Fachliches wie Mappentypen, Erkennung und Automatisierungen kommt aus **Paketen** im [Katalog](https://catalog.ablago.app/).
 8. Am schnellsten startest du mit **einem Container**: `dms-komplett` enthält Ablago und die Datenbank.
 9. Die Image-Tags: `:main` ist der Stand nach jedem Merge, `:latest` das Wochen-Release (dienstags) und `:stabil` ein Release, das sich mindestens drei Tage ohne schweren Fehler bewährt hat. Zum Mittesten nimm `:main`, für einen ruhigen Blick `:stabil` (mehr unter [Release](https://help.ablago.app/entwickler/aktuell/release/#image-tags)).
-10. Rückmeldungen gehen als Issue in das Repository [motom001/dms](https://github.com/motom001/dms/issues). Am einfachsten mit dem [Prompt](#prompt) unten.
+10. Rückmeldungen gehen als Issue in das Repository [motom001/dms](https://github.com/motom001/dms/issues). Am einfachsten mit dem [Prompt](#prompt) unten. Reichst du später selbst einen Pull Request ein, stimmst du beim ersten Mal einmalig dem [CLA](cla.md) zu.
 
 ## Starten
 
