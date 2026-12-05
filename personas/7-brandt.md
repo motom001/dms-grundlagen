@@ -1,0 +1,42 @@
+# 7 · Kleinbetrieb – Tischlerei Brandt (Fokus)
+
+![Büroleiterin und IT-Dienstleister vor der Tischlerei](grafiken/persona-7-brandt.svg)
+
+- **Wer:** 12 Mitarbeitende, Büroleiterin Frau Brandt, ein externer IT-Dienstleister betreut Microsoft 365 und einen kleinen Server.
+- **Ziele:** Aufträge, Rechnungen, Lieferanten, Personalakten (streng getrennt), Urlaubsvertretung, Post per E-Mail und Scanner.
+- **Administration:** Der IT-Dienstleister installiert und aktualisiert, die Büroleiterin pflegt Benutzer und Mappentypen.
+- **Braucht:** Anmeldung über Microsoft 365, Zwei-Faktor, Archivmodus, Rechte je Rolle, Postfächer, Vertretung.
+- **Lücke heute:** abgestufte Administratorrechte ([#282](https://github.com/motom001/dms/issues/282)) – seit Kleinbetriebe zum Fokus gehören, ein offener Punkt.
+
+## Ihr Alltag in Papier
+
+Im Demo-Satz: die **Tischlerei Brandt** mit Aufträgen, Lieferanten, Maschinen und Fuhrpark (alles erfunden). Die Dokumente liegen unter [`demodaten/ausgabe/brandt/`](../demodaten/ausgabe/brandt/), die richtige Antwort zu jedem Dokument steht in [`demodaten/brandt/`](../demodaten/brandt/).
+
+<!-- demodaten:anfang -->
+Im Demo-Satz hat diese Persona **67 Dokumente** in 8 Lebensläufen. Erzeugt von `personas/aktualisieren.py`, nicht von Hand ändern.
+
+- **[T1 · Einbauküche für eine Kundin – von der Anfrage bis zur Reklamation](../demodaten/brandt/t1-einbaukueche/)** · 10 Dokumente  
+  Frau Seidel fragt eine Küche nach Maß an. Die Tischlerei misst auf, schickt ein Angebot, bekommt den Auftrag und stellt den Abschlag. Das Material kommt vom Holzhändler auf Kommission. Nach Montage und Abnahme folgt die Schlussrechnung. Im Sommer verziehen sich zwei Fronten – Reklamation und Austausch unter Gewährleistung.
+- **[T2 · Holzhändler – Konditionen, Lieferscheine und Rechnungen](../demodaten/brandt/t2-holzhaendler/)** · 22 Dokumente  
+  Zu Jahresbeginn kommen Preisliste und Rahmenvereinbarung. Danach etwa monatlich Lieferschein und Rechnung. Im Mai gibt es eine Teillieferung; die Rechnung berechnet nur das Gelieferte. Die Lieferung im April ist für den Kundenauftrag Seidel (T1).
+- **[T3 · Formatkreissäge – mit fehlender Prüfung 2025](../demodaten/brandt/t3-formatkreissaege/)** · 6 Dokumente · 1 bewusste Lücke  
+  Die Tischlerei kauft Ende 2022 eine neue Formatkreissäge. Die Anleitung verlangt eine jährliche Sicherheitsprüfung; 2023 und 2024 gibt es Protokolle. Gerlach wartet die Maschine. Die Prüfung im November 2025 fehlt – Stichtag des Satzes ist der 01.10.2026.
+- **[T4 · Werkzeugbestellung – Bestellung, Teillieferung und Rechnung](../demodaten/brandt/t4-werkzeugbestellung/)** · 4 Dokumente  
+  Frau Brandt bestellt Sägeblätter und Beschläge. Ein Artikel kommt später; erst danach kommt die Rechnung über alles.
+- **[T5 · Arbeitsschutz – Pflichtvorsorge in der Werkstatt](../demodaten/brandt/t5-arbeitsschutz/)** · 2 Dokumente  
+  Die Tischlerei schickt zwei Mitarbeitende zur Pflichtvorsorge wegen Lärm und Holzstaub. Frau Brandt legt die Vorsorgebescheinigungen je Person ab und braucht die nächsten Termine.
+- **[T6 · Plattenhandel – Angebot, Auftragsbestätigung, Rechnung, Gutschrift](../demodaten/brandt/t6-plattenhandel/)** · 5 Dokumente  
+  Vier Schreiben eines Lieferanten mit fast gleicher Positionstabelle. Nur Überschrift und Kleingedrucktes unterscheiden sie. Eine Platte kommt beschädigt an und wird gutgeschrieben.
+- **[T7 · Betriebspapiere: Meisterbrief, Vorsorgen, Firmentransporter](../demodaten/brandt/t7-betrieb-papiere/)** · 7 Dokumente  
+  Für die Betriebsprüfung der Berufsgenossenschaft sucht Frau Brandt Meisterbrief und Handwerkskarte zusammen. Dazu Vorsorgen für Lackierer, Azubi und Feuchtarbeit sowie die HU-Berichte des Firmentransporters.
+- **[T8 · Fuhrpark – Erdgas-Kombi und Kompakttraktor der Tischlerei: Fahrzeugpapiere, HU mit Gasanlagenprüfung, Zweitschrift](../demodaten/brandt/t8-fuhrpark/)** · 11 Dokumente  
+  Die Tischlerei fährt seit 2015 einen Kombi mit Erdgasantrieb (Fahrzeugbrief, CoC, Fahrzeugschein). Die HU im Mai 2026 kommt mehr als zwei Monate zu spät; der Prüfer stellt zwei erhebliche Mängel an der Bremse fest, die noch während der Prüfung behoben werden – Ergebnis ohne erkennbare Mängel. Am selben Tag gibt es die Gasanlagenprüfung als eigenes Blatt. Für den Kompakttraktor auf dem Holzplatz fordert Frau Brandt eine Zweitschrift des HU-Berichts an; unter „km-Stand“ stehen dort Betriebsstunden. Der 12-t-Lkw mit Pritsche und Ladekran wurde 2020 als Fahrgestell (CoC unvollständig) gekauft und mit Aufbau einzeln genehmigt; er muss halbjährlich zur Sicherheitsprüfung.
+<!-- demodaten:ende -->
+
+## Wie gut Ablago heute zurechtkommt
+
+Im [Blindversuch vom 01.12.2026](../demodaten/blindversuch/auswertung.md) hat Claude den Mappentyp bei dieser Persona zu 70 % richtig bestimmt. Wie Ablago selbst abschneidet, misst der [Prüfstand](../demodaten/README.md) jede Woche; die Berichte liegen unter [`demodaten/berichte/`](../demodaten/berichte/).
+
+---
+
+[Zurück zu allen Personas](README.md)
