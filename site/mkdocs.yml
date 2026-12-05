@@ -1,0 +1,106 @@
+# Grundlagen auf der Hilfeseite (site/KONZEPT.md). Quellen stellt site/bauen.py nach _bau/docs/ zusammen.
+site_name: Ablago – Grundlagen
+site_description: "Warum Ablago, für wen, nach welchen Grundsätzen – für alle Versionen und Clients"
+site_url: !ENV [SITE_URL, 'https://help.ablago.app/']
+repo_url: https://github.com/motom001/dms-grundlagen
+repo_name: motom001/dms-grundlagen
+docs_dir: ../_bau/docs
+site_dir: ../_bau/site
+copyright: Inhalte unter CC BY 4.0, Programme unter der Apache-2.0; Name und Logo sind davon nicht erfasst · <a href="https://github.com/sponsors/motom001">Projekt unterstützen</a> · Die Hilfeseite lädt nichts von Dritten
+
+theme:
+  name: material
+  logo: marke/ablago-app-blau.svg
+  favicon: marke/favicon.svg
+  language: de
+  # Keine Schrift von Google: Systemschrift, nichts von fremden Diensten.
+  font: false
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle: { icon: material/weather-night, name: Dunkle Darstellung }
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle: { icon: material/weather-sunny, name: Helle Darstellung }
+
+extra_css:
+  - stylesheets/ablago.css
+
+plugins:
+  - search:
+      lang: de
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      # Anker wie bei GitHub (mit Umlauten), damit dieselben Verweise auf GitHub und hier gehen.
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.keys
+
+# Tote Verweise und fehlende Anker brechen den Bau ab (mit --strict).
+validation:
+  links:
+    not_found: warn
+    anchors: warn
+    unrecognized_links: warn
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/motom001/dms-grundlagen
+      name: Grundlagen auf GitHub
+
+nav:
+  - Überblick: ueberblick.md
+  - Warum Ablago:
+      - warum/index.md
+      - Wofür ein DMS?: warum/wofuer.md
+      - Was Ablago kann: warum/kann.md
+  - Personas:
+      - personas/index.md
+      - personas/1-lena.md
+      - personas/2-jonas.md
+      - personas/3-markus.md
+      - personas/4-petra.md
+      - personas/5-oezdemir.md
+      - personas/6-katrin.md
+      - personas/7-brandt.md
+      - personas/8-mittelstand.md
+      - personas/9-konzern.md
+  - Grundsätze:
+      - grundsaetze/index.md
+      - Grundsätze der Bedienung: grundsaetze/grundsaetze.md
+      - Musterkatalog: grundsaetze/musterkatalog.md
+  - Anwendungsfälle:
+      - anwendungsfaelle/index.md
+      - Apps: anwendungsfaelle/apps.md
+      - Browser: anwendungsfaelle/web.md
+  - Bedienelemente: elemente/index.md
+  - Demo-Daten:
+      - demodaten/index.md
+      - Format: demodaten/FORMAT.md
+      - Blindversuch: demodaten/blindversuch/auswertung.md
+  - Mitmachen:
+      - mitmachen/index.md
+      - Erster Eindruck: mitmachen/erster-eindruck.md
+      - Issues richtig anlegen: mitmachen/issues.md

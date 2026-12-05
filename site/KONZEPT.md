@@ -1,6 +1,6 @@
 # Konzept: Hilfeseite aus dms-grundlagen
 
-**Stand:** 05.12.2026 · Entwurf, noch nichts umgestellt.
+**Stand:** 05.12.2026 · Vom Maintainer gewählt (Variante A: Hilfeseite aus dms-grundlagen). Umstellung läuft, siehe [Reihenfolge](#reihenfolge).
 
 ## Heute
 
@@ -26,7 +26,7 @@ Alle heutigen Adressen bleiben gültig. Neu sind nur die Ordner der Grundlagen a
 
 1. **dms baut weiter die Handbücher** mit jedem Release, wie heute, veröffentlicht sie aber nicht mehr selbst. Stattdessen hängt `handbuch.yml` den fertigen Ordner als Datei an das Release (`handbuch.tar.gz`, ohne Startseite).
 2. **dms-grundlagen baut die Seite:** Ein Workflow `site/` baut die Grundlagen mit MkDocs (gleiches Aussehen wie die Handbücher, gleiche Prüfungen auf tote Verweise), lädt `handbuch.tar.gz` aus dem neuesten Release von dms (öffentlich, ohne Token) und stellt beides mit Startseite, 404, Suche und Kurzadressen zusammen. Veröffentlicht wird über GitHub Pages dieses Repos.
-3. **Wann neu gebaut wird:** bei jedem Merge auf `main` hier, von Hand, und wenn dms ein neues Release hat. Dafür prüft der Workflow stündlich, ob das neueste Release von dms schon veröffentlicht ist (kein Token nötig). Später kann dms das direkt anstoßen.
+3. **Wann neu gebaut wird:** bei jedem Merge auf `main` hier, von Hand, und wenn dms ein neues Release hat. Dafür vergleicht der Workflow stündlich das neueste Release von dms mit `handbuch-version.txt` auf der Seite (kein Token nötig). Später kann dms das direkt anstoßen.
 4. **Die eigene Adresse** help.ablago.app zieht in den Pages-Einstellungen von dms nach dms-grundlagen. DNS ändert sich nicht (beide Repos gehören zum selben Konto). Das muss der Maintainer selbst umstellen; dabei ist die Seite wenige Minuten nicht erreichbar.
 
 ## Umgezogene Seiten: Weiterleitungen
@@ -44,10 +44,12 @@ Die alten Seiten bleiben in dms als kurze Seite mit Verweis stehen, damit auch d
 
 ## Reihenfolge
 
-1. Inhalte hierher (PRs je Bereich), in dms und dms-clients zunächst nur Verweise für Entwicklerseiten.
-2. MkDocs-Bau der Grundlagen hier, nur bauen und prüfen (Workflow, `prüfen: Sicherheit`).
-3. dms hängt `handbuch.tar.gz` an jedes Release (Workflow, `prüfen: Sicherheit`), veröffentlicht vorerst weiter selbst.
-4. Zusammenstellen und Veröffentlichen hier, erst als Probe unter der Pages-Adresse des Repos.
-5. Adresse umziehen, Veröffentlichen in dms abschalten, Weiterleitungen und Verweise in den Benutzerseiten setzen.
+1. Inhalte hierher (PRs je Bereich), in dms und dms-clients zunächst nur Verweise. **Erledigt.**
+2. MkDocs-Bau der Grundlagen hier: `site/bauen.py` und `site/mkdocs.yml`, Workflow `hilfeseite.yml`. In jedem Pull Request baut er die Grundlagen streng (tote Verweise und Anker brechen ab).
+3. dms hängt `handbuch.tar.gz` an jedes Release (Job `handbuch-anhaengen` in `image.yml`), veröffentlicht vorerst weiter selbst.
+4. Zusammenstellen (`site/zusammenstellen.py`) und Veröffentlichen hier, erst als Probe unter `motom001.github.io/dms-grundlagen/`. Dafür muss in diesem Repo unter *Settings → Pages* die Quelle „GitHub Actions“ eingestellt sein.
+5. Adresse umziehen: in dms unter *Settings → Pages* die eigene Adresse entfernen, hier `help.ablago.app` eintragen. Danach das Veröffentlichen in dms abschalten, Weiterleitungen und Verweise in den Benutzerseiten setzen.
+
+Die Startseite (`site/start/`) ist eine Kopie aus dms (`docs/handbuch/start/`) mit einer Karte „Grundlagen“ und den Grundlagen in der Suche. Die Offline-Hilfe in jeder Installation nutzt weiter die Fassung in dms.
 
 Englisch: Die Grundlagen sind zunächst nur Deutsch. Die englischen Fassungen von Personas, Grundsätzen und Musterkatalog bleiben bis dahin im englischen Entwicklerhandbuch.
