@@ -2,13 +2,13 @@
 
 Ablago soll Menschen helfen, die Informationen ihres Lebens zu ordnen. Damit Begriffe, Voreinstellungen und neue Funktionen zusammenpassen, richten wir uns nach **neun Personas**: erfundene, aber typische Menschen, vom kleinen Haushalt bis zum Konzern. Die Namen sind nur Merkhilfen.
 
-**Stand:** 03.11.2026 (Ablago 0.158). Der Fokus ist eine bewusste Entscheidung des Maintainers. Seit dem 03.11.2026 gehören Selbständige und kleine Betriebe dazu; der Fokus wird regelmäßig geprüft. Änderungen stehen unten unter [Fokus-Entscheidungen](#fokus-entscheidungen).
+Der Fokus ist eine bewusste Entscheidung des Maintainers und wird regelmäßig geprüft.
 
 ## Die Skala
 
 ![Skala von Stufe 1 (Einsteiger-Familie) bis Stufe 9 (Großunternehmen) mit Fokus-Markierung](grafiken/personas-skala.svg)
 
-| Stufe | Persona | Größe | Wer administriert | Fokus Stand heute |
+| Stufe | Persona | Größe | Wer administriert | Fokus |
 |---|---|---|---|---|
 | 1 | Einsteiger-Familie (Lena) | 2–4 Personen | die Einsteigerin selbst | **Kernfokus** |
 | 2 | Familienmitglied (Jonas) | – | wird administriert | **Kernfokus** |
@@ -29,9 +29,10 @@ Ablago soll Menschen helfen, die Informationen ihres Lebens zu ordnen. Damit Beg
 
 **Warum dieser Schnitt?**
 
-- Ablago ist als **Haushalts-DMS** entstanden: Mappen statt Ordner, Sicherung mit Notfallblatt, Installation über die App-Stores von Heimservern.
-- Für Selbständige und kleine Betriebe ist schon viel da (Archivmodus, Verfahrensdokumentation, Rechte je Rolle, Postfächer, Vertretung, Zwei-Faktor, Anmeldung über einen Anbieter, Automatisierungen). Deshalb gehören sie seit dem 03.11.2026 zum **Fokus** – die Richtung für Stufe 1–3 bestimmen sie aber nicht.
-- Den Mittelstand **unterstützen** wir: Was ohne Nachteil für Stufe 1–3 geht, darf rein. Konzerne setzen Dinge voraus, die Ablago heute nicht hat und die die Einrichtung für Stufe 1 schwerer machen würden.
+- Ablago ist ein **Haushalts-DMS**: Mappen statt Ordner, Sicherung mit Notfallblatt, Installation über die App-Stores von Heimservern.
+- **Selbständige und kleine Betriebe** finden, was sie brauchen: Archivmodus, Verfahrensdokumentation, Rechte je Rolle, Postfächer, Vertretung, Zwei-Faktor, Anmeldung über einen Anbieter, Automatisierungen. Ablago verkraftet auch größere Installationen ([Was Ablago verkraftet](https://help.ablago.app/admin/aktuell/verkraftet/)). Die Richtung für Stufe 1–3 bestimmen sie aber nicht.
+- Den **Mittelstand** unterstützen wir: Was ohne Nachteil für Stufe 1–3 geht, darf rein.
+- **Konzerne** setzen Dinge voraus, die die Einrichtung für Stufe 1 schwerer machen würden. Dafür bauen wir bewusst nicht.
 
 ## Die Entscheidungsregel
 
@@ -74,16 +75,5 @@ Jede Persona hat eine eigene Seite: wer sie ist, was sie braucht, woran sie sche
 | 9 | [Großunternehmen – Konzernbereich (nicht im Fokus)](9-konzern.md) |
 
 Im Benutzerhandbuch steht eine Kurzform ([Wofür Ablago gedacht ist](https://help.ablago.app/benutzer/aktuell/wofuer/)). Maßgeblich ist diese Fassung.
-
-## Fokus-Entscheidungen
-
-| Datum | Entscheidung | Begründung |
-|---|---|---|
-| 31.10.2026 | Kernfokus Stufe 1–3, Fokus 4–5, unterstützt 6–7, nicht im Fokus 8–9 | Entstanden als Haushalts-DMS. Funktionen für Firmen nur, wenn sie Stufe 1–3 nicht komplizierter machen. |
-| 31.10.2026 | Abgestufte Administratorrechte zurückgestellt ([#282](https://github.com/motom001/dms/issues/282)) | betrifft Stufe 7–9, erst wenn Kleinbetriebe in den Fokus rücken |
-| 31.10.2026 | Zielgruppen als Labels an den Issues | alle, die mitentwickeln, arbeiten mit demselben Fokus |
-| 31.10.2026 | Werkbank anpassen: neue Installationen starten mit der Vorlage „Haushalt“ ([#281](https://github.com/motom001/dms/issues/281)) | Stufe 1–3 sehen nur, was sie brauchen; bestehende Installationen zeigen weiter alles |
-| 03.11.2026 | Kernfokus Stufe 1–3, **Fokus 4–7** (Selbständige und Kleinbetrieb neu), **unterstützt 8**, nicht im Fokus 9 | (1) Die Funktionen sind schon da: Archivmodus, Verfahrensdokumentation, Rechte je Rolle, Postfächer, Vertretung, Anmeldung über einen Anbieter und Automatisierungen helfen genau Selbständigen und kleinen Betrieben. (2) Die Lasttests haben es gezeigt: Nach der Optimierung verkraftet Ablago deutlich größere Installationen ([Was Ablago verkraftet](https://help.ablago.app/admin/aktuell/verkraftet/), [#576](https://github.com/motom001/dms/issues/576)). (3) Deshalb öffnen wir den Bereich bewusst und treiben die Leistung weiter voran. Im Zweifel gewinnt weiter die Einfachheit für Stufe 1–3. |
-| 04.11.2026 | Die Installation heißt neutral „Ablage“ statt „Haushalt“ ([#700](https://github.com/motom001/dms/issues/700)) | passt für zu Hause wie für Betriebe; „Haushalt“ und „Betrieb“ bleiben die Namen der Werkbank-Vorlagen |
 
 Die Grafiken entstehen in [motom001/dms](https://github.com/motom001/dms) mit `docs/handbuch/werkzeuge/personas_grafiken.py` und liegen hier als Kopie unter `grafiken/`. Wer eine Persona ändert, ändert dort die Karte mit und kopiert sie hierher.
