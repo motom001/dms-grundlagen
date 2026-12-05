@@ -12,7 +12,7 @@ Was zu einer bestimmten Version von Ablago gehört, bleibt bei Ablago selbst: da
 | [Anwendungsfälle](anwendungsfaelle/) | Was Menschen mit Ablago tun wollen, je Client (Web, iOS, Android, Home Assistant) |
 | [Bedienelemente](elemente/) | Katalog der Bedienelemente: Zweck, Beispiel und Code je Client |
 | [Demo-Daten](demodaten/) | Demo-Satz „Lebensläufe“: rund 580 erfundene Dokumente je Persona, mit richtiger Antwort zu jedem Dokument, Prüfstand-Berichten und Blindversuch |
-| [Mitmachen](mitmachen/) | Erster Eindruck, Issues richtig anlegen |
+| [Mitmachen](mitmachen/) | Erster Eindruck, Issues richtig anlegen, Zustimmung zum CLA |
 | [Hilfeseite bauen](site/) | Bau der Hilfeseite, die das versionierte Web-Handbuch einbindet |
 
 Die Bereiche hängen zusammen: Eine Persona hat Anwendungsfälle, ein Anwendungsfall braucht Bedienelemente, und die Demo-Daten zeigen, wie gut Ablago den Alltag der Persona heute schon trägt.
