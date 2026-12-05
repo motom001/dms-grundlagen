@@ -2,7 +2,7 @@
 
 Du kennst dich mit Dokumentenmanagement aus und schaust dir Ablago zum ersten Mal an? Dann ist dein **erster Eindruck** das Wertvollste, was du beitragen kannst. Er ist einmalig: Beim zweiten oder dritten Durchgang hast du dich schon an die Stolpersteine gewöhnt, und vieles geht verloren. Deshalb lass von Anfang an eine KI mithören. Du diktierst einfach, was dir auffällt, und sie sortiert es hinterher.
 
-Die Seite hat drei Teile: [Ablago in zehn Sätzen](#ablago-in-zehn-satzen), [Starten](#starten) und den [Prompt für deine KI](#prompt).
+Die Seite hat drei Teile: [Ablago in zehn Sätzen](#ablago-in-zehn-sätzen), [Starten](#starten) und den [Prompt für deine KI](#prompt).
 
 ## Ablago in zehn Sätzen
 

@@ -1,0 +1,19 @@
+# site
+
+Bau der Hilfeseite help.ablago.app: die Grundlagen aus diesem Repo, darunter die Handbücher aus [motom001/dms](https://github.com/motom001/dms). Wie das zusammenkommt, steht im [Konzept](KONZEPT.md).
+
+| Datei | Wofür |
+|---|---|
+| `bauen.py` | stellt die Seiten der Bereiche nach `_bau/docs/` zusammen; Verweise auf Dateien, die nicht auf die Hilfeseite kommen, zeigen danach auf GitHub |
+| `mkdocs.yml`, `requirements.txt` | MkDocs mit Material, feste Versionen wie die Handbücher in dms |
+| `zusammenstellen.py` | Grundlagen, Handbücher, Startseite, Suche und Kurzadressen zu einer Seite |
+| `start/` | Startseite, Seite „nicht gefunden“ und Suche über alles |
+| `docs-zusatz/` | Aussehen und Logo wie die Handbücher |
+
+Lokal bauen:
+
+```sh
+pip install --require-hashes -r site/requirements.txt
+python3 site/bauen.py && mkdocs build -f site/mkdocs.yml --strict
+python3 site/zusammenstellen.py _bau/seite _bau/site   # ohne Handbücher
+```

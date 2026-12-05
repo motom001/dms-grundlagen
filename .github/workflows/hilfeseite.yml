@@ -1,0 +1,121 @@
+# Hilfeseite help.ablago.app (site/KONZEPT.md): die Grundlagen aus diesem Repo, darunter die Handbücher aus dem neuesten
+# Release von motom001/dms (Anhang handbuch.tar.gz, öffentlich, ohne Token).
+#
+#   Pull Request          → nur Grundlagen bauen und prüfen (tote Verweise und Anker brechen ab)
+#   Push auf main, Hand   → bauen, Handbücher holen, zusammenstellen, veröffentlichen
+#   stündlich             → wie oben, aber nur, wenn dms seitdem ein neues Release mit Handbüchern hat
+name: Hilfeseite
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+
+# Grundsätzlich nur lesen; Schreibrechte bekommt nur der Job, der veröffentlicht.
+permissions:
+  contents: read
+
+concurrency:
+  group: hilfeseite-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      veroeffentlichen: ${{ steps.release.outputs.veroeffentlichen }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.15'
+
+      # Stündlich nur weiter, wenn das neueste Release von dms mit Handbüchern nicht schon online ist.
+      - id: release
+        name: Neuestes Release von dms mit Handbüchern
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EREIGNIS: ${{ github.event_name }}
+        run: |
+          tag=$(gh api 'repos/motom001/dms/releases?per_page=30' \
+            -q '[.[] | select(.draft | not) | select(.prerelease | not) | select(any(.assets[]; .name == "handbuch.tar.gz"))][0].tag_name // ""')
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if [ -z "$tag" ]; then
+            echo "::warning title=Keine Handbücher::Kein Release von dms hat bisher handbuch.tar.gz – die Seite entsteht nur mit den Grundlagen."
+          fi
+          online=$(curl -fsS "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/handbuch-version.txt" 2>/dev/null \
+            || curl -fsS https://help.ablago.app/handbuch-version.txt 2>/dev/null || true)
+          if [ "$EREIGNIS" = schedule ] && [ "$online" = "$tag" ]; then
+            echo "Handbücher $tag sind schon online – nichts zu tun."
+            echo "veroeffentlichen=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "veroeffentlichen=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Werkzeuge installieren
+        if: steps.release.outputs.veroeffentlichen != 'false'
+        run: pip install --quiet --require-hashes -r site/requirements.txt
+
+      - name: Grundlagen bauen und prüfen
+        if: steps.release.outputs.veroeffentlichen != 'false'
+        env:
+          NO_MKDOCS_2_WARNING: '1'
+        run: |
+          python3 site/bauen.py
+          mkdocs build -f site/mkdocs.yml --strict
+          python3 personas/aktualisieren.py --pruefen
+
+      - name: Handbücher holen
+        if: steps.release.outputs.veroeffentlichen == 'true' && steps.release.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          gh release download "$TAG" --repo motom001/dms -p handbuch.tar.gz -D "$RUNNER_TEMP"
+          mkdir -p "$RUNNER_TEMP/handbuecher"
+          tar -xzf "$RUNNER_TEMP/handbuch.tar.gz" -C "$RUNNER_TEMP/handbuecher" --no-same-owner --no-same-permissions
+          # Nur Dateien und Ordner: Symlinks o. Ä. könnten sonst Dateien vom Runner in die Seite holen.
+          fremd=$(find "$RUNNER_TEMP/handbuecher" ! -type f ! -type d)
+          if [ -n "$fremd" ]; then echo "::error title=Handbücher::Unerwartete Einträge im Anhang: $fremd"; exit 1; fi
+
+      - name: Seite zusammenstellen
+        if: steps.release.outputs.veroeffentlichen != 'false'
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          if [ -n "$TAG" ]; then
+            python3 site/zusammenstellen.py seite _bau/site "$RUNNER_TEMP/handbuecher"
+          else
+            python3 site/zusammenstellen.py seite _bau/site
+          fi
+          printf '%s' "$TAG" > seite/handbuch-version.txt
+
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        if: steps.release.outputs.veroeffentlichen == 'true'
+        with:
+          path: seite
+
+  veroeffentlichen:
+    needs: bauen
+    if: github.event_name != 'pull_request' && needs.bauen.outputs.veroeffentlichen == 'true'
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.bereitstellen.outputs.page_url }}
+    steps:
+      - id: bereitstellen
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
