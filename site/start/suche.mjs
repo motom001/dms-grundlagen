@@ -225,9 +225,9 @@ export function starteSuche(ort, { ordner = 'aktuell/', sprache = 'de', fokus = 
   let laden = null;
   const lade = () =>
     (laden ??= Promise.all(
-      // Die Grundlagen (dms-grundlagen) liegen ohne Versionsordner auf oberster Ebene und nur auf Deutsch.
-      [...(unter ? [] : ['grundlagen']), ...HANDBUECHER].map(async (handbuch) => {
-        const basis = handbuch === 'grundlagen' ? WURZEL : new URL(`${handbuch}/${ordner}${unter}`, WURZEL);
+      // Die Grundlagen (dms-grundlagen) liegen ohne Versionsordner auf oberster Ebene, die englischen unter en/.
+      ['grundlagen', ...HANDBUECHER].map(async (handbuch) => {
+        const basis = handbuch === 'grundlagen' ? new URL(unter, WURZEL) : new URL(`${handbuch}/${ordner}${unter}`, WURZEL);
         try {
           const r = await fetch(new URL('search/search_index.json', basis));
           if (!r.ok) return null;

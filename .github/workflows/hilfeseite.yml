@@ -70,6 +70,7 @@ jobs:
         run: |
           python3 site/bauen.py
           mkdocs build -f site/mkdocs.yml --strict
+          mkdocs build -f site/mkdocs.en.yml --strict
           python3 personas/aktualisieren.py --pruefen
 
       - name: Handbücher holen

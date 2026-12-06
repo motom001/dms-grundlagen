@@ -49,3 +49,6 @@ mitmachen/erster-eindruck.md:
   vorspann: Für Fachleute aus dem Dokumentenmanagement
   bildtext: Erster Eindruck
   klasse: g-zahlen
+
+en/ueberblick.md:
+  karten: true
