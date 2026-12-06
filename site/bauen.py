@@ -2,7 +2,12 @@
 """
 Stellt die Quellen der Grundlagen für MkDocs zusammen (site/KONZEPT.md).
 
-    python3 site/bauen.py            # schreibt _bau/docs/, danach: mkdocs build -f site/mkdocs.yml --strict
+    python3 site/bauen.py            # schreibt _bau/docs/ und _bau/docs-en/, danach:
+                                     #   mkdocs build -f site/mkdocs.yml --strict
+                                     #   mkdocs build -f site/mkdocs.en.yml --strict
+
+Englisch: Die Seiten unter en/ (gleicher Aufbau wie die deutschen Ordner) werden ein eigener Bau nach /en/. Bilder,
+auf die sie außerhalb von en/ verweisen (z. B. warum/grafiken/kippen.en.svg), kommen mit an dieselbe Stelle.
 
 Übernommen werden die Markdown-Seiten und Bilder der Bereiche. Vom Demo-Satz nur die erklärenden Seiten und die
 Berichte, nicht die Dokumente selbst. Verweise auf alles, was nicht auf der Hilfeseite liegt (Ordner ohne README,
@@ -17,6 +22,8 @@ import yaml
 
 WURZEL = Path(__file__).resolve().parents[1]
 ZIEL = WURZEL / '_bau' / 'docs'
+ZIEL_EN = WURZEL / '_bau' / 'docs-en'
+EN = WURZEL / 'en'
 GITHUB = 'https://github.com/motom001/dms-grundlagen'
 BEREICHE = ('warum', 'grundsaetze', 'personas', 'anwendungsfaelle', 'elemente', 'mitmachen')
 BILDER = ('.svg', '.png', '.jpg', '.jpeg', '.webp')
@@ -36,7 +43,9 @@ def quellen() -> list[Path]:
 
 
 def ziel_von(quelle: Path) -> Path:
-    rel = quelle.relative_to(WURZEL)
+    rel = quelle.resolve().relative_to(WURZEL)
+    if rel.parts and rel.parts[0] == 'en':
+        rel = Path(*rel.parts[1:])
     if rel == Path('README.md'):
         return Path('ueberblick.md')
     if rel.name == 'README.md':
@@ -110,14 +119,26 @@ def gestalten(text: str, angaben: dict) -> str:
     return text
 
 
-def main() -> int:
-    if ZIEL.exists():
-        shutil.rmtree(ZIEL)
-    dateien = quellen()
+def quellen_en() -> list[Path]:
+    dateien = [p for p in EN.rglob('*') if p.is_file() and (p.suffix == '.md' or p.suffix in BILDER)]
+    # Bilder außerhalb von en/, auf die die englischen Seiten verweisen
+    for seite in [p for p in dateien if p.suffix == '.md']:
+        for m in VERWEIS.finditer(seite.read_text(encoding='utf-8')):
+            ziel = m.group(2).partition('#')[0]
+            if re.match(r'^[a-z]+:', ziel) or not ziel:
+                continue
+            pfad = (seite.parent / ziel).resolve()
+            if pfad.suffix in BILDER and pfad.is_file() and EN not in pfad.parents and pfad not in dateien:
+                dateien.append(pfad)
+    return dateien
+
+
+def bauen(dateien: list[Path], ziel_ordner: Path, gestaltung: dict) -> None:
+    if ziel_ordner.exists():
+        shutil.rmtree(ziel_ordner)
     vorhanden = {p.resolve() for p in dateien}
-    gestaltung = yaml.safe_load(SEITEN.read_text(encoding='utf-8')) or {}
     for q in dateien:
-        z = ZIEL / ziel_von(q)
+        z = ziel_ordner / ziel_von(q)
         z.parent.mkdir(parents=True, exist_ok=True)
         if q.suffix == '.md':
             text = umschreiben(q.read_text(encoding='utf-8'), q.resolve(), vorhanden)
@@ -125,8 +146,14 @@ def main() -> int:
             z.write_text(text, encoding='utf-8')
         else:
             shutil.copy(q, z)
-    shutil.copytree(WURZEL / 'site' / 'docs-zusatz', ZIEL, dirs_exist_ok=True)
-    print(f'{len(dateien)} Dateien nach {ZIEL.relative_to(WURZEL)}')
+    shutil.copytree(WURZEL / 'site' / 'docs-zusatz', ziel_ordner, dirs_exist_ok=True)
+    print(f'{len(dateien)} Dateien nach {ziel_ordner.relative_to(WURZEL)}')
+
+
+def main() -> int:
+    gestaltung = yaml.safe_load(SEITEN.read_text(encoding='utf-8')) or {}
+    bauen(quellen(), ZIEL, {k: v for k, v in gestaltung.items() if not k.startswith('en/')})
+    bauen(quellen_en(), ZIEL_EN, {k.removeprefix('en/'): v for k, v in gestaltung.items() if k.startswith('en/')})
     return 0
 
 

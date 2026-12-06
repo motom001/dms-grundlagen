@@ -15,6 +15,7 @@ Aufbau wie bisher aus dms (veroeffentlichen.py dort), nur dass Startseite, Suche
   /notfall/, /emergency/                   Kurzadressen vom Notfallblatt – nie entfernen oder umbenennen
   /<handbuch>/index.html → aktuell/        /<handbuch>/aktuell/[en/] aus dms
   /ueberblick/, /warum/, /personas/ …      Grundlagen
+  /en/ueberblick/, /en/warum/ …           englische Grundlagen (site/mkdocs.en.yml)
 """
 import json
 import shutil
@@ -67,10 +68,19 @@ def main() -> int:
             umleiten(ausgabe / kurz / 'index.html', f'../{ziel}')
 
     # Grundlagen: alles außer der eigenen 404 (die Seite „nicht gefunden“ kommt aus start/ und kennt alte Adressen).
+    # Englische Grundlagen (site/mkdocs.en.yml) liegen in <grundlagen>/en/ und kommen nach /en/ neben die englische
+    # Startseite; deren index.html kommt danach aus start/en/.
     for f in grundlagen.iterdir():
-        if f.name in HANDBUECHER or f.name in KURZADRESSEN or f.name in SPRACHEN:
+        if f.name in HANDBUECHER or f.name in KURZADRESSEN:
             sys.exit(f'Grundlagen belegen {f.name}/, das gehört den Handbüchern')
         if f.name in ('404.html', 'sitemap.xml', 'sitemap.xml.gz'):
+            continue
+        if f.name in SPRACHEN:
+            (ausgabe / f.name).mkdir(exist_ok=True)
+            for g in f.iterdir():
+                if g.name in HANDBUECHER or g.name in ('index.html', '404.html', 'sitemap.xml', 'sitemap.xml.gz'):
+                    continue
+                (shutil.copytree if g.is_dir() else shutil.copy)(g, ausgabe / f.name / g.name)
             continue
         (shutil.copytree if f.is_dir() else shutil.copy)(f, ausgabe / f.name)
 

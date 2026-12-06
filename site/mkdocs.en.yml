@@ -1,0 +1,46 @@
+# Englische Grundlagen (site/bauen.py → _bau/docs-en/), auf der Hilfeseite unter /en/ neben der englischen Startseite.
+INHERIT: mkdocs.yml
+site_name: Ablago – Basics
+site_description: "Why Ablago, who we build for, and the principles behind every interface – for all versions and clients"
+site_url: !ENV [SITE_URL_EN, 'https://help.ablago.app/en/']
+docs_dir: ../_bau/docs-en
+site_dir: ../_bau/site/en
+copyright: Content under CC BY 4.0, programs under Apache-2.0; the name and logo are not covered · <a href="https://github.com/sponsors/motom001">Support the project</a> · The help site loads nothing from third parties
+
+theme:
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle: { icon: material/weather-night, name: Dark mode }
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle: { icon: material/weather-sunny, name: Light mode }
+
+plugins:
+  - search:
+      lang: en
+
+extra:
+  # Logo und erste Brotkrume: englische Startseite (/en/)
+  homepage: ./
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/motom001/dms-grundlagen
+      name: Basics on GitHub
+
+nav:
+  - Overview: ueberblick.md
+  - Why Ablago:
+      - What is a DMS for?: warum/wofuer.md
+      - What Ablago can do: warum/kann.md
+  - Personas: personas/index.md
+  - Principles:
+      - Usability principles: grundsaetze/grundsaetze.md
+      - Pattern catalogue: grundsaetze/musterkatalog.md
+  - Get involved:
+      - First impression: mitmachen/erster-eindruck.md
