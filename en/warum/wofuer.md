@@ -1,5 +1,7 @@
 # What is a DMS for? {#wofur-ein-dms}
 
+A **DMS** is a **document management system**: a digital filing cabinet for letters, contracts, invoices and all other paperwork. It keeps the documents, links them to the right things (the car, the flat, the electricity contract) and reminds you of deadlines. Ablago is such a DMS.
+
 "I never forget an invoice, and I always cancel my contracts on time." Quite possibly that's true. This page doesn't want to convince you otherwise or scare you. It shows **when** a DMS makes a difference – and invites you to a small self-check.
 
 ## Why you often don't feel the problem {#warum-man-das-problem-oft-nicht-spurt}

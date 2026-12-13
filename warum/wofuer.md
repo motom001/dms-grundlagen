@@ -1,5 +1,7 @@
 # Wofür ein DMS?
 
+Ein **DMS** ist ein **Dokumentenmanagementsystem**: eine digitale Ablage für Post, Verträge, Rechnungen und alles andere Papier. Es bewahrt die Dokumente auf, ordnet sie den richtigen Dingen zu (dem Auto, der Wohnung, dem Stromvertrag) und erinnert an Fristen. Ablago ist so ein DMS.
+
 „Ich vergesse doch nie eine Rechnung, und meine Verträge kündige ich rechtzeitig.“ Gut möglich, dass das stimmt. Diese Seite will dich nicht vom Gegenteil überzeugen und auch keine Angst machen. Sie zeigt, **wann** ein DMS einen Unterschied macht – und lädt dich zu einem kleinen Selbstcheck ein.
 
 ## Warum man das Problem oft nicht spürt
