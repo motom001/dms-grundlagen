@@ -83,6 +83,7 @@ nav:
       - warum/index.md
       - Wofür ein DMS?: warum/wofuer.md
       - Was Ablago kann: warum/kann.md
+      - Ablago und eine klassische Dokumentenverwaltung: warum/vergleich.md
   - Personas:
       - personas/index.md
       - personas/1-lena.md
