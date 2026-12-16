@@ -11,7 +11,7 @@ erwartung:
   mappe: auszug_2024_07
   felder:
     auszug_2024_07:
-      nummer: 7/2024
+      nummer: 07/2024
       beginn: '2024-07-01'
       ende: '2024-07-31'
   kurzfassung: Kontoauszug 7/2024 des Girokontos bei der Kreissparkasse für Juli 2024, neuer Saldo 13.177,84 €.

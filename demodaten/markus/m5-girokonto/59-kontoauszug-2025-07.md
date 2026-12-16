@@ -11,7 +11,7 @@ erwartung:
   mappe: auszug_2025_07
   felder:
     auszug_2025_07:
-      nummer: 7/2025
+      nummer: 07/2025
       beginn: '2025-07-01'
       ende: '2025-07-31'
   kurzfassung: Kontoauszug 7/2025 des Girokontos bei der Kreissparkasse für Juli 2025, neuer Saldo 16.983,66 €.

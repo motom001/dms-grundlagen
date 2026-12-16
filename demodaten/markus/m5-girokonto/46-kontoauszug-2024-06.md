@@ -11,7 +11,7 @@ erwartung:
   mappe: auszug_2024_06
   felder:
     auszug_2024_06:
-      nummer: 6/2024
+      nummer: 06/2024
       beginn: '2024-06-01'
       ende: '2024-06-30'
   kurzfassung: Kontoauszug 6/2024 des Girokontos bei der Kreissparkasse für Juni 2024, neuer Saldo 12.855,04 €.

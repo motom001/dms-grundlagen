@@ -11,7 +11,7 @@ erwartung:
   mappe: auszug_2025_03
   felder:
     auszug_2025_03:
-      nummer: 3/2025
+      nummer: 03/2025
       beginn: '2025-03-01'
       ende: '2025-03-31'
   kurzfassung: Kontoauszug 3/2025 des Girokontos bei der Kreissparkasse für März 2025, neuer Saldo 15.396,18 €.

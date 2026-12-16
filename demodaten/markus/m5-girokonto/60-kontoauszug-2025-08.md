@@ -11,7 +11,7 @@ erwartung:
   mappe: auszug_2025_08
   felder:
     auszug_2025_08:
-      nummer: 8/2025
+      nummer: 08/2025
       beginn: '2025-08-01'
       ende: '2025-08-31'
   kurzfassung: Kontoauszug 8/2025 des Girokontos bei der Kreissparkasse für August 2025, neuer Saldo 17.487,09 €.

@@ -389,7 +389,7 @@ mappen:
   werte:
     konto:
       beispiel: konto_ksk
-    nummer: 1/2024
+    nummer: 01/2024
     art: Kontoauszug
     beginn: '2024-01-01'
     ende: '2024-01-31'
@@ -398,7 +398,7 @@ mappen:
   werte:
     konto:
       beispiel: konto_ksk
-    nummer: 2/2024
+    nummer: 02/2024
     art: Kontoauszug
     beginn: '2024-02-01'
     ende: '2024-02-29'
@@ -407,7 +407,7 @@ mappen:
   werte:
     konto:
       beispiel: konto_ksk
-    nummer: 3/2024
+    nummer: 03/2024
     art: Kontoauszug
     beginn: '2024-03-01'
     ende: '2024-03-31'
@@ -416,7 +416,7 @@ mappen:
   werte:
     konto:
       beispiel: konto_ksk
-    nummer: 4/2024
+    nummer: 04/2024
     art: Kontoauszug
     beginn: '2024-04-01'
     ende: '2024-04-30'
@@ -425,7 +425,7 @@ mappen:
   werte:
     konto:
       beispiel: konto_ksk
-    nummer: 5/2024
+    nummer: 05/2024
     art: Kontoauszug
     beginn: '2024-05-01'
     ende: '2024-05-31'
@@ -434,7 +434,7 @@ mappen:
   werte:
     konto:
       beispiel: konto_ksk
-    nummer: 6/2024
+    nummer: 06/2024
     art: Kontoauszug
     beginn: '2024-06-01'
     ende: '2024-06-30'
@@ -443,7 +443,7 @@ mappen:
   werte:
     konto:
       beispiel: konto_ksk
-    nummer: 7/2024
+    nummer: 07/2024
     art: Kontoauszug
     beginn: '2024-07-01'
     ende: '2024-07-31'
@@ -452,7 +452,7 @@ mappen:
   werte:
     konto:
       beispiel: konto_ksk
-    nummer: 8/2024
+    nummer: 08/2024
     art: Kontoauszug
     beginn: '2024-08-01'
     ende: '2024-08-31'
@@ -461,7 +461,7 @@ mappen:
   werte:
     konto:
       beispiel: konto_ksk
-    nummer: 9/2024
+    nummer: 09/2024
     art: Kontoauszug
     beginn: '2024-09-01'
     ende: '2024-09-30'
@@ -497,7 +497,7 @@ mappen:
   werte:
     konto:
       beispiel: konto_ksk
-    nummer: 1/2025
+    nummer: 01/2025
     art: Kontoauszug
     beginn: '2025-01-01'
     ende: '2025-01-31'
@@ -506,7 +506,7 @@ mappen:
   werte:
     konto:
       beispiel: konto_ksk
-    nummer: 2/2025
+    nummer: 02/2025
     art: Kontoauszug
     beginn: '2025-02-01'
     ende: '2025-02-28'
@@ -515,7 +515,7 @@ mappen:
   werte:
     konto:
       beispiel: konto_ksk
-    nummer: 3/2025
+    nummer: 03/2025
     art: Kontoauszug
     beginn: '2025-03-01'
     ende: '2025-03-31'
@@ -524,7 +524,7 @@ mappen:
   werte:
     konto:
       beispiel: konto_ksk
-    nummer: 4/2025
+    nummer: 04/2025
     art: Kontoauszug
     beginn: '2025-04-01'
     ende: '2025-04-30'
@@ -533,7 +533,7 @@ mappen:
   werte:
     konto:
       beispiel: konto_ksk
-    nummer: 5/2025
+    nummer: 05/2025
     art: Kontoauszug
     beginn: '2025-05-01'
     ende: '2025-05-31'
@@ -542,7 +542,7 @@ mappen:
   werte:
     konto:
       beispiel: konto_ksk
-    nummer: 6/2025
+    nummer: 06/2025
     art: Kontoauszug
     beginn: '2025-06-01'
     ende: '2025-06-30'
@@ -551,7 +551,7 @@ mappen:
   werte:
     konto:
       beispiel: konto_ksk
-    nummer: 7/2025
+    nummer: 07/2025
     art: Kontoauszug
     beginn: '2025-07-01'
     ende: '2025-07-31'
@@ -560,7 +560,7 @@ mappen:
   werte:
     konto:
       beispiel: konto_ksk
-    nummer: 8/2025
+    nummer: 08/2025
     art: Kontoauszug
     beginn: '2025-08-01'
     ende: '2025-08-31'
@@ -569,7 +569,7 @@ mappen:
   werte:
     konto:
       beispiel: konto_ksk
-    nummer: 9/2025
+    nummer: 09/2025
     art: Kontoauszug
     beginn: '2025-09-01'
     ende: '2025-09-30'

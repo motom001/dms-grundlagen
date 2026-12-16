@@ -11,7 +11,7 @@ erwartung:
   mappe: auszug_2024_09
   felder:
     auszug_2024_09:
-      nummer: 9/2024
+      nummer: 09/2024
       beginn: '2024-09-01'
       ende: '2024-09-30'
   kurzfassung: Kontoauszug 9/2024 des Girokontos bei der Kreissparkasse für September 2024, neuer Saldo 13.754,74 €.

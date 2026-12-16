@@ -11,7 +11,7 @@ erwartung:
   mappe: auszug_2025_09
   felder:
     auszug_2025_09:
-      nummer: 9/2025
+      nummer: 09/2025
       beginn: '2025-09-01'
       ende: '2025-09-30'
   kurzfassung: Kontoauszug 9/2025 des Girokontos bei der Kreissparkasse für September 2025, neuer Saldo 17.867,02 €.

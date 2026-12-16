@@ -11,7 +11,7 @@ erwartung:
   mappe: auszug_2024_01
   felder:
     auszug_2024_01:
-      nummer: 1/2024
+      nummer: 01/2024
       beginn: '2024-01-01'
       ende: '2024-01-31'
   kurzfassung: Kontoauszug 1/2024 des Girokontos bei der Kreissparkasse für Januar 2024, neuer Saldo 10.900,52 €.
