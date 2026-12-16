@@ -31,7 +31,7 @@ That Claude takes part is visible on purpose: commits carry `Co-Authored-By: Cla
 ??? info "What the AI does not decide alone"
     - **What gets built.** Without an issue and a goal from the maintainer, no new functionality is created.
     - **Design and principles.** The [principles of the interface](../grundsaetze/grundsaetze.md) and the [pattern catalogue](../grundsaetze/musterkatalog.md) are only changed together with the maintainer.
-    - **Approvals.** Only the maintainer sets the label `freigegeben` (approved); a workflow removes it again when anyone else sets it.
+    - **Approvals.** An issue is approved when it moves from status *Draft* to *Backlog*. Only collaborators of the repositories may do that; a pull request for an issue in *Draft* goes back to draft automatically ([Where an issue stands](https://github.com/motom001/dms/blob/main/CONTRIBUTING.en.md#where-an-issue-stands)).
     - **Making vulnerabilities public.** Findings are first fixed internally and then published with a neutral title ([security policy](https://github.com/motom001/dms/security/policy)).
     - **Real documents.** No real document goes into a repository. Tests use [made-up demo data](https://help.ablago.app/demodaten/).
 
