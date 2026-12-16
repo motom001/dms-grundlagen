@@ -16,6 +16,7 @@ Both make sense. If you mainly want to get rid of paper and find it again, a cla
 | **Deadlines** | mostly via fields or add-ons | built in: notice periods, warranties, reminders, calendar |
 | **For whom** | one person or a small team | a family or a small business, everyone with their own account and permissions |
 | **Running it** | self-hosted, Docker | self-hosted: Docker, NAS app stores, Windows, Raspberry Pi |
+| **Licence** | often copyleft (GPL, AGPL) | Apache-2.0, permissive ([what that means](#lizenz)) |
 
 ## Capturing paperwork { #erfassen }
 
@@ -88,6 +89,18 @@ Both make sense. If you mainly want to get rid of paper and find it again, a cla
 | Template for the procedural documentation | no | yes |
 | Data subject access request (Art. 15 GDPR) | no | yes, as a ZIP with cover sheet |
 | Sign-in via a provider (OpenID Connect) | partly | yes |
+
+## Licence: what you may do with the code { #lizenz }
+
+Ablago is licensed under **Apache-2.0**. Many classic document managers use a **copyleft licence** such as GPL-3.0 or AGPL-3.0. For use at home this makes no difference: both are free of charge, and you may use them freely. It matters when you pass the code on, build it into your own product or run Ablago for others.
+
+| Kind of licence | Examples | What it allows | What it requires |
+|---|---|---|---|
+| **Permissive** | Apache-2.0, MIT | use, change, pass on, also in your own and in sold products | keep the licence and copyright notices; your own code may stay closed. Apache-2.0 also covers patents explicitly. |
+| **Copyleft** | GPL-3.0, AGPL-3.0 | use, change, pass on | whoever passes it on must publish changes and programs built on it under the same licence; with the AGPL this already applies when you offer the program to others as a service over the network. |
+| **Source available** (not open) | various | read the code | use, changes or passing it on are restricted, for example to private use or against a licence fee. |
+
+We chose Apache-2.0 on purpose: a service provider who sets up Ablago for customers, a business that connects it to its own programs, or someone who sells a package should be able to do so without legal hurdles. The name and logo of Ablago are not covered by the licence. This is not legal advice; the text of each licence applies.
 
 ## Where a classic document manager is ahead { #wo-klassisch-vorn }
 
