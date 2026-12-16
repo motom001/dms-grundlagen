@@ -4,6 +4,17 @@ Ablago entsteht offen und mit KI-Unterstützung, aber nicht nach dem Muster „K
 
 ![Kreislauf einer Änderung: Idee und Ziel, Code und Entwurf, automatische Prüfungen, Prüfung aus Sichten, ausprobieren und entscheiden, Release, Rückmeldung von außen, nächste Idee](grafiken/so-arbeiten-wir.svg){ .grafik }
 
+## Warum mit KI { #warum-ki }
+
+Ablago wird zu einem großen Teil mit KI programmiert. Das ist eine bewusste Entscheidung, und wir sagen es offen.
+
+- **Die KI setzt um, was ein Mensch sich ausgedacht hat.** Was Ablago können soll, wie eine Familie ihre Unterlagen ordnet und wann eine Kündigungsfrist wirklich zählt, ist Prozess- und Fachwissen. Das steckt in dem Menschen, der Ablago entwirft. Eine KI kann nur abbilden, was hineingegeben wurde.
+- **Der Maintainer ist ausgebildeter Softwareentwickler.** Er versteht, was die KI schreibt, liest die Änderungen und entscheidet. Mit KI geht es wesentlich schneller, nicht anders.
+- **Geprüft wird von außen, nicht nach Gefühl.** Jede Änderung läuft durch Linter, strenge Typprüfung, Tests, CodeQL und weitere [Werkzeuge](#werkzeuge). Die [OpenSSF Scorecard](https://scorecard.dev/viewer/?uri=github.com/motom001/dms) bewertet öffentlich, wie das Projekt mit Sicherheit umgeht, und der [Prüfstand](#pruefstand) misst jede Woche mit erfundenen Dokumenten, wie gut Ablago Post erkennt.
+- **Der Code ist dokumentiert und soll lesbar bleiben.** Jeder Fachordner hat ein README, Größengrenzen halten Dateien und Funktionen klein, und das [Entwicklerhandbuch](https://help.ablago.app/entwickler/aktuell/) beschreibt den Aufbau.
+
+Du entwickelst selbst Software? Dann interessiert uns besonders, **wie schnell du dich im Code zurechtfindest**. Schreib es uns in den [Diskussionen](https://github.com/motom001/dms/discussions) oder als Issue, auch wenn die Antwort „gar nicht“ lautet.
+
 ## 1 · Wer was macht { #aufgabenteilung }
 
 | Wer | Aufgabe |

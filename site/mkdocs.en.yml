@@ -38,9 +38,11 @@ nav:
   - Why Ablago:
       - What is a DMS for?: warum/wofuer.md
       - What Ablago can do: warum/kann.md
+      - Ablago and a classic document manager: warum/vergleich.md
   - Personas: personas/index.md
   - Principles:
       - Usability principles: grundsaetze/grundsaetze.md
       - Pattern catalogue: grundsaetze/musterkatalog.md
   - Get involved:
+      - How we work: mitmachen/so-arbeiten-wir.md
       - First impression: mitmachen/erster-eindruck.md
