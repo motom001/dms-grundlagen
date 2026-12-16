@@ -11,7 +11,7 @@ erwartung:
   mappe: auszug_2024_08
   felder:
     auszug_2024_08:
-      nummer: 8/2024
+      nummer: 08/2024
       beginn: '2024-08-01'
       ende: '2024-08-31'
   kurzfassung: Kontoauszug 8/2024 des Girokontos bei der Kreissparkasse für August 2024, neuer Saldo 13.392,48 €.

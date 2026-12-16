@@ -11,7 +11,7 @@ erwartung:
   mappe: auszug_2024_03
   felder:
     auszug_2024_03:
-      nummer: 3/2024
+      nummer: 03/2024
       beginn: '2024-03-01'
       ende: '2024-03-31'
   kurzfassung: Kontoauszug 3/2024 des Girokontos bei der Kreissparkasse für März 2024, neuer Saldo 11.700,34 €.

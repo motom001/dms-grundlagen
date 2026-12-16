@@ -11,7 +11,7 @@ erwartung:
   mappe: auszug_2024_05
   felder:
     auszug_2024_05:
-      nummer: 5/2024
+      nummer: 05/2024
       beginn: '2024-05-01'
       ende: '2024-05-31'
   kurzfassung: Kontoauszug 5/2024 des Girokontos bei der Kreissparkasse für Mai 2024, neuer Saldo 12.347,59 €.
