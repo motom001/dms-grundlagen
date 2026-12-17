@@ -29,7 +29,7 @@ Dass Claude mitarbeitet, ist gewollt sichtbar: Commits tragen `Co-Authored-By: C
 ??? info "Was die KI nicht allein entscheidet"
     - **Was gebaut wird.** Ohne Issue und Ziel vom Maintainer entsteht kein neuer Funktionsumfang.
     - **Gestaltung und Grundsätze.** Die [Grundsätze der Bedienung](../grundsaetze/grundsaetze.md) und der [Musterkatalog](../grundsaetze/musterkatalog.md) werden nur mit dem Maintainer geändert.
-    - **Freigaben.** Das Label `freigegeben` setzt allein der Maintainer; ein Workflow nimmt es wieder weg, wenn jemand anderes es setzt.
+    - **Freigaben.** Freigegeben ist ein Issue, wenn es vom Status *Draft* nach *Backlog* geschoben ist. Das dürfen nur Collaborators der Repositories; ein Pull Request zu einem Issue im *Draft* geht automatisch zurück in den Entwurf ([Wo ein Issue steht](https://github.com/motom001/dms/blob/main/CONTRIBUTING.md#wo-ein-issue-steht)).
     - **Sicherheitslücken öffentlich machen.** Funde werden erst intern behoben und dann mit neutralem Titel veröffentlicht ([Sicherheitsrichtlinie](https://github.com/motom001/dms/security/policy)).
     - **Echte Dokumente.** Kein echtes Dokument kommt in ein Repository. Geprüft wird mit [erfundenen Demo-Daten](../demodaten/README.md).
 
