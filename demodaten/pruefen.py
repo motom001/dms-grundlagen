@@ -129,5 +129,10 @@ if '--abdeckung' in sys.argv and typen:
     for k, t in typen.items():
         if any(r.get('art') == 'dokumente' for r in t['register']):
             print(f"{abdeckung[k]:4d}  {k}  ({t['name']})")
+# extern/ hält Antworten fremder KI-Assistenten fest, so wie sie kamen – Fehler darin sind Befund, kein Fehler des Satzes.
+extern = [f for f in fehler if f'{os.sep}extern{os.sep}' in f]
+fehler = [f for f in fehler if f not in extern]
+if extern:
+    print('Hinweise zu extern/ (Antworten fremder KI-Assistenten, unverändert):\n' + '\n'.join(extern))
 print('\n'.join(fehler) if fehler else f'in Ordnung: {len(ids)} Dokumente')
 sys.exit(1 if fehler else 0)

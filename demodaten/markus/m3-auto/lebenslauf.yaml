@@ -7,6 +7,11 @@ erzaehlung: Markus kauft im März 2022 einen gebrauchten Kombi beim Autohaus Fel
   geringen Mangel, der eine Woche später behoben wird. Der Versicherungsbeitrag sinkt erst und steigt 2025 wegen der Typklasse.
 mappen:
 - typ: basis:organisation
+  schluessel: org_zulassung_af
+  werte:
+    name: Landkreis Ahornfeld – Zulassungsstelle
+    art: Behörde
+- typ: basis:organisation
   schluessel: org_feldmann
   werte:
     name: Autohaus Feldmann GmbH
@@ -212,7 +217,7 @@ mappen:
 - typ: rechnung_bestellung:rechnung
   schluessel: re_m3_20
   werte:
-    von: {beispiel: null}
+    von: {beispiel: org_zulassung_af}
     datum: '2022-03-18'
     betrifft: {beispiel: fahrzeug_kombi}
 - typ: fahrzeuge:zulassungsbescheinigung

@@ -7,6 +7,16 @@ erzaehlung: Für Haus A kommen über das Jahr Grundsteuerbescheid, Versicherung,
   Wohnung 2 wechselt 2025 der Mieter (Ö1).
 mappen:
 - typ: basis:organisation
+  schluessel: org_stadtwerke
+  werte:
+    name: Stadtwerke Ahornfeld GmbH
+    art: Versorger
+- typ: basis:organisation
+  schluessel: org_stadt
+  werte:
+    name: Stadt Ahornfeld – Steueramt
+    art: Behörde
+- typ: basis:organisation
   schluessel: org_awa
   werte:
     name: Abfallwirtschaft Ahornfeld
