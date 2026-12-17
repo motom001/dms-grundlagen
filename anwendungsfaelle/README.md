@@ -4,7 +4,7 @@ Was Menschen mit Ablago tun wollen, beschrieben aus Sicht der [Personas](../pers
 
 | Seite | Gilt für | Fälle |
 |---|---|---|
-| [Anwendungsfälle der Apps](apps.md) | alle Clients mit Bildschirm: iPhone, iPad, Android und später weitere | 1–24, mit Matrix Fall × Persona und Entwürfen für iOS (Bilder unter [`ios/`](ios/)) |
+| [Anwendungsfälle der Apps](apps.md) | alle Clients mit Bildschirm: iPhone, iPad, Android und später weitere | 1–24, mit Matrix Fall × Persona und Entwürfen für iOS (Bilder unter [`ios/`](ios/)) und einem [klickbaren Entwurf](klickentwurf/index.html) der drei Abläufe der ersten Version |
 | [Anwendungsfälle im Browser](web.md) | die Weboberfläche am Computer, am Tablet und am Handy | W1–W41, mit Matrix und Übergängen zwischen App und Browser |
 
 **Noch ohne eigene Seite:** Android (eigene Entwürfe nach den Gewohnheiten der Plattform, siehe „Plattform-Gewohnheiten“ in den Fällen der Apps), Home Assistant und Homey. Für die Hausautomatisierung beschreibt das Benutzerhandbuch heute, was geht ([Hausautomatisierung](https://help.ablago.app/benutzer/aktuell/hausautomatisierung/)); die Integrationen selbst liegen in [dms-clients](https://github.com/motom001/dms-clients) und [dms-clients-homeassistant](https://github.com/motom001/dms-clients-homeassistant).
