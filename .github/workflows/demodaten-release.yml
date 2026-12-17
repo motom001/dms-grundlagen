@@ -1,0 +1,109 @@
+# Demo-Daten als Release (#11): je Persona eine ZIP, je Lebenslauf eine kleine ZIP und das Verzeichnis demodaten.json,
+# das Ablago liest (dms #1918, „Demo-Daten laden“). Vor dem Bau prüft pruefen.py den Satz, danach jede ZIP für sich.
+#
+#   Pull Request (Demo-Satz)  → nur prüfen und bauen, kein Release
+#   Push auf main (Demo-Satz) → Release demodaten-JJJJ-MM-TT (am selben Tag mit -2, -3 …)
+#   Hand                      → wie Push
+#
+# Das neueste Release ist immer das der Demo-Daten (das Repository hat keine anderen); Ablago liest darum
+# https://github.com/motom001/dms-grundlagen/releases/latest/download/demodaten.json und lädt die ZIPs aus dem Tag im Verzeichnis.
+name: Demo-Daten
+
+on:
+  pull_request:
+    paths:
+      - 'demodaten/**'
+      - '!demodaten/berichte/**'
+      - '!demodaten/blindversuch/**'
+      - 'personas/[0-9]-*.md'
+      - '.github/workflows/demodaten-release.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'demodaten/**'
+      - '!demodaten/berichte/**'
+      - '!demodaten/blindversuch/**'
+      - 'personas/[0-9]-*.md'
+      - '.github/workflows/demodaten-release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: demodaten-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: dms-grundlagen
+          persist-credentials: false
+      # pruefen.py prüft Mappentypen und Felder gegen die aktuellen Pakete, wenn dms-registry daneben liegt.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: motom001/dms-registry
+          path: dms-registry
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.15'
+      - run: pip install --quiet --require-hashes -r dms-grundlagen/demodaten/werkzeuge/requirements.txt
+      - name: Demo-Satz prüfen
+        run: python3 dms-grundlagen/demodaten/pruefen.py
+      - name: ZIPs und demodaten.json bauen, jede ZIP für sich prüfen
+        env:
+          COMMIT: ${{ github.sha }}
+        run: |
+          tag="demodaten-$(date -u +%F)"
+          python3 dms-grundlagen/demodaten/werkzeuge/release.py --ziel dist --tag "$tag" --commit "$COMMIT" --selbstpruefung
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: demodaten
+          path: dist/
+          retention-days: 7
+
+  veroeffentlichen:
+    needs: bauen
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: demodaten-veroeffentlichen
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: demodaten
+          path: dist
+      - name: Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          tag=$(jq -r .tag dist/demodaten.json)
+          n=1
+          while gh release view "$tag" --repo "$REPO" >/dev/null 2>&1; do
+            n=$((n + 1)); tag="$(jq -r .tag dist/demodaten.json)-$n"
+          done
+          # Der Tag im Verzeichnis muss zum Release passen.
+          jq --arg t "$tag" '.tag = $t' dist/demodaten.json > dist/verzeichnis.json && mv dist/verzeichnis.json dist/demodaten.json
+          personas=$(jq '[.eintraege[] | select(.art == "persona")] | length' dist/demodaten.json)
+          laeufe=$(jq '[.eintraege[] | select(.art == "lebenslauf")] | length' dist/demodaten.json)
+          dokumente=$(jq '[.eintraege[] | select(.art == "persona") | .dokumente] | add' dist/demodaten.json)
+          {
+            echo "Demo-Daten für Ablago: $personas Personas, $laeufe Lebensläufe, $dokumente erfundene Dokumente."
+            echo
+            echo "Je Persona eine ZIP, je Lebenslauf eine kleine ZIP; \`demodaten.json\` beschreibt alle (Titel, Größe, SHA-256, nötige Pakete). Ablago lädt sie unter Werkbank → Ablage aufbauen → Demo-Daten."
+            echo
+            echo "Lizenz: CC BY 4.0 – Namensnennung „Ablago-Demo-Daten, https://github.com/motom001/dms-grundlagen“."
+          } > notiz.md
+          gh release create "$tag" dist/*.zip dist/demodaten.json --repo "$REPO" --target "$COMMIT" \
+            --title "Demo-Daten $tag" --notes-file notiz.md --latest

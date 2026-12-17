@@ -96,6 +96,17 @@ Der Satz soll nicht zeigen, dass alles klappt, sondern **wo Ablago an seine Gren
 3. **Auch Fragen ohne Treffer** – wenn die Antwort in keinem Dokument steht, bleibt `treffer` leer und `warum` erklärt es. Ein gutes System sagt dann „weiß ich nicht“ statt zu raten.
 4. **Ergebnisse vergleichbar halten** – Ids und richtige Antworten nicht nachträglich ändern, sondern ergänzen, damit sich alte und neue Läufe vergleichen lassen.
 
+## Als Release für Ablago (#11)
+
+Ablago lädt die Demo-Daten unter **Werkbank → Ablage aufbauen → Demo-Daten** (dms #1918), ohne Git und ohne Befehle. Dafür baut der Workflow „Demo-Daten“ bei jeder Änderung am Satz auf `main` ein Release `demodaten-JJJJ-MM-TT` mit diesen Anhängen:
+
+- **je Persona eine ZIP** (`lena.zip`) und **je Lebenslauf eine kleine ZIP** (`lena-l2-handyvertrag.zip`). Jede ZIP steht für sich: `LIESMICH.md`, `gemeinsam/`, die Lösungen unter `<persona>/<lebenslauf>/` und die Dokumente unter `ausgabe/<persona>/<lebenslauf>/` – derselbe Aufbau wie hier, der Prüfstand kann eine ausgepackte ZIP direkt lesen. Gleicher Inhalt gibt dieselbe Prüfsumme.
+- **`demodaten.json`**, das Verzeichnis, das Ablago liest (`format: 1`): je Eintrag `id`, `art` (`persona` oder `lebenslauf`), `persona`, `titel`, `beschreibung` in Alltagssprache (bei Lebensläufen dazu `untertitel` und `zeitraum`), `datei`, `groesse`, `sha256`, `dokumente`, `formen` (Zahl je Form), `pakete` (die Pakete aus dms-registry, deren Mappentypen der Eintrag braucht) und `herkunft` (Link auf den Ordner bei diesem Commit). Personas nennen ihre `lebenslaeufe`. Oben stehen `tag`, `commit`, `quelle`, `lizenz` und `namensnennung`.
+
+Das neueste Release dieses Repositorys ist immer das der Demo-Daten. Ablago liest darum `https://github.com/motom001/dms-grundlagen/releases/latest/download/demodaten.json` und lädt die ZIPs aus `releases/download/<tag>/<datei>`.
+
+Vor dem Bau läuft `pruefen.py` (mit dms-registry daneben), danach prüft `release.py --selbstpruefung` jede ZIP ausgepackt für sich. Von Hand: `python3 demodaten/werkzeuge/release.py --ziel dist --selbstpruefung` (braucht `pip install -r demodaten/werkzeuge/requirements.txt`). Fehler in `extern/` (Antworten fremder KI-Assistenten, so wie sie kamen) meldet `pruefen.py` nur als Hinweis; `extern/` kommt nicht ins Release.
+
 ## Prüfstand (dms #1679)
 
 Der Workflow `.github/workflows/pruefstand.yml` (im Wurzelverzeichnis des Repos) misst wöchentlich (montags) und von Hand, wie gut Ablago diesen Satz einordnet und ausfüllt: Er startet das gewählte Image (Vorgabe `ghcr.io/motom001/dms-komplett:latest`), lässt das Werkzeug `server/werkzeuge/pruefstand/` aus motom001/dms laufen und legt den Bericht unter `berichte/` (Markdown und JSON) und als Artefakt ab. Läufe: messen und lernen, je ohne und mit „KI lokal – Ähnlichkeit“, dazu „Ungleichgewicht“ mit 0, 50 und 200 aufgefüllten Kontoauszügen (dms #1672). Verglichen wird mit dem letzten Bericht, nur über gleiche Dokument-Ids; schlechtere Zahlen erscheinen als Warnung. Was beim Anlegen der Mappen nicht klappte (etwa die absichtlich ungültigen IBANs), steht im Bericht unter „Hinweise beim Aufbau“.
