@@ -6,6 +6,18 @@ Gilt für alle Clients mit Bildschirm: iPhone, iPad, Android und später weitere
 
 Die Fälle im Browser (W1–W41) stehen in [web.md](web.md).
 
+## Klickbarer Entwurf
+
+Die drei Abläufe der ersten Version zum Durchklicken, iPhone zuerst, auf Deutsch und Englisch: **[Klickentwurf öffnen](klickentwurf/index.html)**. Am Rechner steht das Handy neben einer Leiste mit Sprache, Abläufen und Lage (ohne Netz, Mitteilungen mit Titeln); am Handy öffnet der Knopf „Entwurf“ oben dieselbe Leiste. Ein Entwurf, keine App: Er lädt nichts von Dritten und speichert nichts (dms-clients#72).
+
+| Ablauf | Fälle | Was man ausprobiert |
+|---|---|---|
+| 1 · Post erfassen | [1](#fall-1), [2](#fall-2) | Brief fotografieren (löst von selbst aus, ruhiger Hinweis bei wenig Licht, mehrere Seiten werden ein PDF), aus Mail, Bank-App oder App der Krankenkasse teilen |
+| 2 · Nachschlagen und vorzeigen | [7](#fall-7), [8](#fall-8), [9](#fall-9) | kurze Suche nach Name oder Nummer, Mappe mit Feldern zuerst, Vorzeigen im Vollbild mit Zoom, Favoriten ohne Netz mit Face ID |
+| 3 · Zu erledigen | [11](#fall-11), [13](#fall-13) | Mitteilung auf dem Sperrbildschirm, „Deine Aufgabe“ mit Erledigt · Weitergeben · Später, wischen in der Liste, Post zuordnen |
+
+Direkt zu einem Ablauf: `#ablauf=1`, `#ablauf=1-mail`, `#ablauf=2`, `#ablauf=3`, auf Englisch mit `sprache=en` davor (`#sprache=en&ablauf=3`). Die Leiste enthält auch eine kurze Anleitung für einen Test mit Lena; Ergebnisse gehören ins Issue, ohne echte Namen.
+
 ## Inhalt
 
 1. [Personas](#personas)

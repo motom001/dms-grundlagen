@@ -27,6 +27,7 @@ EN = WURZEL / 'en'
 GITHUB = 'https://github.com/motom001/dms-grundlagen'
 BEREICHE = ('warum', 'grundsaetze', 'personas', 'anwendungsfaelle', 'elemente', 'mitmachen')
 BILDER = ('.svg', '.png', '.jpg', '.jpeg', '.webp')
+KLICKENTWURF = ('.html', '.css', '.js')
 # Vom Demo-Satz nur Erklärungen und Berichte (die Dokumente selbst sind über 100 MB).
 DEMODATEN = ('README.md', 'FORMAT.md', 'blindversuch/README.md', 'blindversuch/auswertung.md', 'berichte/*.md')
 SEITEN = WURZEL / 'site' / 'seiten.yml'
@@ -37,6 +38,8 @@ def quellen() -> list[Path]:
     dateien = [WURZEL / 'README.md']
     for b in BEREICHE:
         dateien += [p for p in (WURZEL / b).rglob('*') if p.is_file() and (p.suffix == '.md' or p.suffix in BILDER)]
+    # Klickbare Entwürfe laufen ohne Bau: ihre Seiten, Stile und Skripte kommen unverändert mit.
+    dateien += [p for p in (WURZEL / 'anwendungsfaelle').glob('klickentwurf*/*') if p.is_file() and p.suffix in KLICKENTWURF]
     for muster in DEMODATEN:
         dateien += sorted((WURZEL / 'demodaten').glob(muster))
     return dateien
