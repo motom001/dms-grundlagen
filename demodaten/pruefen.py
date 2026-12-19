@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prüft den Demo-Satz: Kopf jedes Dokuments, Verweise auf Absender, Empfänger, Mappen und Dokument-Ids.
 
-Liegt dms-registry daneben (oder steht der Pfad in DMS_REGISTRY), prüft es zusätzlich, ob jeder Mappentyp und jedes
+Liegt dms-registry daneben (oder steht der Pfad in ABLAGO_REGISTRY), prüft es zusätzlich, ob jeder Mappentyp und jedes
 Feld in `werte` und `erwartung.felder` in den aktuellen Paketen existiert. `--abdeckung` listet je Mappentyp mit
 Dokumenten-Register, wie viele Dokumente des Satzes dort abgelegt werden.
 """
@@ -32,7 +32,7 @@ fehler = []
 orgs = yaml.safe_load((WURZEL / 'gemeinsam/organisationen.yaml').read_text())
 personen = yaml.safe_load((WURZEL / 'gemeinsam/personen.yaml').read_text())
 ids = {}
-REG = pathlib.Path(os.environ.get('DMS_REGISTRY') or next(
+REG = pathlib.Path(os.environ.get('ABLAGO_REGISTRY') or next(
     (p for p in (WURZEL.parent / 'dms-registry', WURZEL.parent.parent / 'dms-registry') if p.is_dir()), WURZEL.parent / 'dms-registry'))
 typen = {}
 for f in sorted(REG.glob('pakete/*/inhalt/mappentypen.yaml')):
