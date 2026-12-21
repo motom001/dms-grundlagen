@@ -208,7 +208,7 @@ def selbstpruefung(ziel: Path) -> list[str]:
                 f.extractall(tmp)
             shutil.copy(DEMO / 'pruefen.py', tmp)
             r = subprocess.run([sys.executable, '-I', 'pruefen.py'], cwd=tmp, capture_output=True, text=True,
-                               env={**os.environ, 'DMS_REGISTRY': os.environ.get('DMS_REGISTRY', str(WURZEL.parent / 'dms-registry'))})
+                               env={**os.environ, 'ABLAGO_REGISTRY': os.environ.get('ABLAGO_REGISTRY', str(WURZEL.parent / 'dms-registry'))})
             if r.returncode:
                 schlecht.append(f'{z.name}:\n{r.stdout}{r.stderr}')
     return schlecht
