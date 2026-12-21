@@ -75,7 +75,7 @@ Der Lasttest misst, wie viel Ablago auf **deinem** Gerät verkraftet. Das hilft 
 2. **Starten**, immer in einem eigenen, neuen Container:
 
     ```sh
-    docker run -d --rm --name ablago-lasttest -p 8099:3000 -e DMS_LASTTEST=gross ghcr.io/motom001/dms-komplett:stabil
+    docker run -d --rm --name ablago-lasttest -p 8099:3000 -e ABLAGO_LASTTEST=gross ghcr.io/motom001/dms-komplett:stabil
     ```
 
 3. `http://localhost:8099` öffnen, unter **Beschreibe dein Gerät** Modell und Ausstattung eintragen (ohne Namen oder Rechnernamen) und warten.
@@ -109,7 +109,7 @@ b) Wie willst du einsteigen?
    B) Lasttest zuerst: Er läuft 40–80 Minuten von allein und misst mein Gerät. Danach kommt Look & Feel.
    Sag dazu, dass der Lasttest dem Projekt sehr hilft, weil Messungen von weiteren Geräten fehlen.
 c) Hast du eigene Testdokumente? Wenn nicht: Im Einrichtungsassistenten unter „Optionales → Beispiele“ die Beispiel-Ablage wählen (später: Werkbank → Ablage aufbauen → Beispiel-Ablage). Keine echten persönlichen Dokumente, wenn ich Bildschirmfotos teilen will.
-Gib mir dann den passenden Startbefehl aus der Anleitung (Look & Feel: Image dms-komplett mit Tag :main oder :stabil; Lasttest: DMS_LASTTEST=gross in einem eigenen Container).
+Gib mir dann den passenden Startbefehl aus der Anleitung (Look & Feel: Image dms-komplett mit Tag :main oder :stabil; Lasttest: ABLAGO_LASTTEST=gross in einem eigenen Container).
 
 SCHRITT 2 – MITHÖREN
 Ich diktiere frei, auch durcheinander. Antworte knapp: „Notiert: …“. Stell höchstens eine kurze Rückfrage, wenn etwas unklar ist (wo genau, was hast du erwartet, was ist passiert). Bewerte nicht, verteidige nichts, schlag noch keine Lösungen vor. Sammle nur.
@@ -146,7 +146,7 @@ Frag mich: „Hast du einen GitHub-Account? Soll ich die Punkte als Issues im Ab
 SCHRITT 5 – LASTTEST (falls noch nicht gemacht)
 Biete ihn an und erkläre ihn Schritt für Schritt:
 1. Eigener, neuer Container, nie eine Installation mit eigenen Daten. Den Test-Container zum Ausprobieren vorher anhalten, damit er nicht mitgemessen wird.
-   docker run -d --rm --name ablago-lasttest -p 8099:3000 -e DMS_LASTTEST=gross ghcr.io/motom001/dms-komplett:stabil
+   docker run -d --rm --name ablago-lasttest -p 8099:3000 -e ABLAGO_LASTTEST=gross ghcr.io/motom001/dms-komplett:stabil
    Platz: 3–5 GB, Arbeitsspeicher: 4 GB oder mehr. Dauer: etwa 40–80 Minuten.
 2. http://localhost:8099 (oder die Adresse des Geräts) öffnen. Unter „Beschreibe dein Gerät“ Modell und Ausstattung eintragen, ohne Namen oder Rechnernamen, und die Speicherart wählen.
 3. Warten. Die Seite zeigt Ablauf, Restdauer und Auslastung. Die Seite darf zu und später wieder auf.

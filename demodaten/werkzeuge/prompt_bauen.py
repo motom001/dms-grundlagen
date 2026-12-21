@@ -4,14 +4,14 @@
   python3 werkzeuge/prompt_bauen.py                       > prompt.md   (alle Mappentypen, 20 Dokumente)
   python3 werkzeuge/prompt_bauen.py --anzahl 12 --typen finanzen:kontoauszug,vertraege:vertrag --persona becker
 
-Die Mappentypen und Felder kommen aus dms-registry (daneben oder DMS_REGISTRY=<pfad>), die Personas aus
+Die Mappentypen und Felder kommen aus dms-registry (daneben oder ABLAGO_REGISTRY=<pfad>), die Personas aus
 gemeinsam/personen.yaml. So passt der Prompt immer zum aktuellen Stand der Pakete. Die Antwort der KI liest
 werkzeuge/einlesen.py ein.
 """
 import argparse, os, pathlib, yaml
 
 WURZEL = pathlib.Path(__file__).resolve().parent.parent
-REG = pathlib.Path(os.environ.get('DMS_REGISTRY') or next(
+REG = pathlib.Path(os.environ.get('ABLAGO_REGISTRY') or next(
     (p for p in (WURZEL.parent / 'dms-registry', WURZEL.parent.parent / 'dms-registry') if p.is_dir()), WURZEL.parent / 'dms-registry'))
 
 a = argparse.ArgumentParser()
