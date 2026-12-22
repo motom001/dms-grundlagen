@@ -9,16 +9,16 @@ dokumentart: Urkunde
 titel: Erbschein Walter Lange
 layout: blatt
 erwartung:
-  mappe: erbschein_vater
+  mappe: nachlass_vater
   felder:
-    erbschein_vater:
-      registernummer: VI 512/19
-      ausgestellt_am: '2020-02-18'
-  weitere_mappen: [person_walter]
+    nachlass_vater:
+      sterbedatum: '2019-11-03'
+      aktenzeichen: VI 512/19
+      erbnachweis: Erbschein
   kurzfassung: Erbschein des Amtsgerichts Bergstedt (VI 512/19), Walter Lange ist aufgrund des gemeinschaftlichen Testaments vom 01.03.2011 allein von seiner Ehefrau Gertrud Lange beerbt worden.
 verwechselbar_mit: [aemter:bescheid]
 hinweise:
-- Künftig im Paket Nachlass als Erbnachweis „Erbschein“ (registry #284). Vorerst als Urkunde „Sonstige“.
+- Im Paket Nachlass der Erbnachweis „Erbschein“ (registry #284).
 - „Ausfertigung“ – die beglaubigte Fassung, die die Bank im Original sehen will; mehrere Ausfertigungen möglich.
 ---
 

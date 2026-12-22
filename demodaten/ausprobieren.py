@@ -114,6 +114,7 @@ TYPEN = {
     'haushalt:arbeitsverhaeltnis': ('Arbeitsverhältnis', 'Arbeitsverhältnisse', 'job', 'jobs'),
     'haushalt:bildung': ('Bildung', 'Bildung', 'education record', 'education records'),
     'haushalt:vorsorge': ('Altersvorsorge', 'Altersvorsorge', 'pension', 'pensions'),
+    'nachlass:nachlass': ('Nachlass', 'Nachlässe', 'estate', 'estates'),
     'rechnung_bestellung:bestellung': ('Bestellung', 'Bestellungen', 'order', 'orders'),
     'rechnung_bestellung:lieferschein': ('Lieferschein', 'Lieferscheine', 'delivery note', 'delivery notes'),
     'rechnung_bestellung:rechnung': ('Rechnung', 'Rechnungen', 'invoice', 'invoices'),
