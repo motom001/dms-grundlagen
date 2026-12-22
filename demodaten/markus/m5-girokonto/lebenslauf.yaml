@@ -25,6 +25,7 @@ mappen:
     art: Girokonto
     inhaber_verweis:
       beispiel: person_markus
+    standard_ueberweisung: true
     iban: DE30 2345 6789 0098 7654 32
     kontonummer: '9876543'
     eroeffnet_am: '2003-10-01'
