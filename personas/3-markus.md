@@ -15,7 +15,7 @@ Markus richtet Ablago **für Lena und Jonas** ein. Was er baut, müssen die beid
 Im Demo-Satz: **Markus Winkler** mit Anja, Ahornweg 7 in Ahornfeld (alles erfunden). Die Dokumente liegen unter [`demodaten/ausgabe/markus/`](../demodaten/ausgabe/markus/), die richtige Antwort zu jedem Dokument steht in [`demodaten/markus/`](../demodaten/markus/).
 
 <!-- demodaten:anfang -->
-Im Demo-Satz hat diese Persona **185 Dokumente** in 8 Lebensläufen. Erzeugt von `personas/aktualisieren.py`, nicht von Hand ändern.
+Im Demo-Satz hat diese Persona **192 Dokumente** in 9 Lebensläufen. Erzeugt von `personas/aktualisieren.py`, nicht von Hand ändern.
 
 - **[M1 · Heizung – das Leitbeispiel des Satzes](../demodaten/markus/m1-heizung/)** · 23 Dokumente · 1 bewusste Lücke  
   2014 lässt Markus die alte Heizung durch eine Gas-Brennwerttherme ersetzen. Der Hersteller gibt 5 Jahre Garantie, wenn jährlich gewartet wird und der Kaufbeleg vorliegt. Ab 2016 wartet derselbe Fachbetrieb die Therme über einen Vertrag, jedes Jahr im Oktober. 2021 fällt eine laute Pumpe auf, im Februar 2022 wird sie getauscht. 2024 steigt die Pauschale. Der Schornsteinfeger prüft alle zwei Jahre. 2026 lässt sich Markus beraten und holt ein Angebot für eine Wärmepumpe ein – entschieden ist noch nichts.
@@ -33,6 +33,8 @@ Im Demo-Satz hat diese Persona **185 Dokumente** in 8 Lebensläufen. Erzeugt von
   Zehn Schreiben verschiedener Absender, bei denen „Aus Dokument ausfüllen“ leicht das falsche Datum, den falschen Betrag oder die falsche Nummer nimmt. In `hinweise` steht jeweils, welche Werte richtig sind und welche nicht.
 - **[M8 · Motorrad – Kauf und zwei Hauptuntersuchungen, die zweite mit QR-Code zum digitalen Bericht (DUB)](../demodaten/markus/m8-motorrad/)** · 5 Dokumente  
   Markus kauft im März 2023 ein gebrauchtes Motorrad bei Zweirad Tannert. Die HU im April 2024 ist ohne Mängel, ebenso die im April 2026 – deren Bericht trägt erstmals einen QR-Code zum digitalen Untersuchungsbericht beim Kraftfahrt-Bundesamt. Beide Berichte sind zweiseitige Scans im typischen Aufbau der Prüforganisationen.
+- **[M9 · Briefe, die jeder einmal bekommt](../demodaten/markus/m9-seltene-briefe/)** · 7 Dokumente  
+  Briefe, für die Ablago lange keine passende Art kannte oder die es falsch einsortiert hat (dms-registry #391): das Zwischenzeugnis vom Arbeitgeber, die Verwarnung nach dem Falschparken, der Nachtrag zur Versicherung mit beigelegter Beitragsrechnung, der Kostenplan vom Zahnarzt. Dazu Post ohne passenden Mappentyp: die Auskunft über gespeicherte Daten und die Zugangsdaten für ein Kundenportal.
 <!-- demodaten:ende -->
 
 ## Wie gut Ablago heute zurechtkommt

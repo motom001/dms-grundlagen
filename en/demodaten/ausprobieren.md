@@ -2,7 +2,7 @@
 
 # Demo data to try out
 
-Try Ablago with ready-made documents before you file your own. Seven personas bring their folders, letters, invoices, photos and emails, 552 documents in total, about 34 MB.
+Try Ablago with ready-made documents before you file your own. Seven personas bring their folders, letters, invoices, photos and emails, 559 documents in total, about 35 MB.
 
 !!! info "Everything is invented"
     The people, families, companies, addresses, numbers and bank details do not exist. The documents are in German.
@@ -53,7 +53,7 @@ Jonas (16), Lena's son, or Tom, who “just wants to have a quick look”. Uses 
 
 Markus (45), good with IT, runs a NAS with Docker. Own house, family, a few vehicles.
 
-**185 documents** · **209 folders** · about **10 MB**
+**192 documents** · **220 folders** · about **10 MB**
 
 <div class="g-vorschau" markdown>
 
@@ -65,9 +65,9 @@ Markus (45), good with IT, runs a NAS with Docker. Own house, family, a few vehi
 
 </div>
 
-**Folders:** 60 bank statements, 37 invoices, 33 organisations, 10 contracts, 8 vehicle inspections, 5 official notices, 4 expert reports and 52 more
+**Folders:** 60 bank statements, 38 organisations, 37 invoices, 12 contracts, 8 vehicle inspections, 6 official notices, 4 expert reports and 55 more
 
-**Life stories:** Heating · Gas contract · Car · Papers, work and health · Current account · Insurance and utilities · Tricky fields · Motorcycle
+**Life stories:** Heating · Gas contract · Car · Papers, work and health · Current account · Insurance and utilities · Tricky fields · Motorcycle · Rare letters
 
 ## Petra { #petra }
 

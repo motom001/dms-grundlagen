@@ -137,7 +137,7 @@ LEBENSLAEUFE_EN = {
     'L8': 'Advertising and mailshots', 'L9': 'Work at the nursery and health',
     'J1': 'School', 'J2': 'Holiday job', 'J3': 'Health, braces and driving licence at 17',
     'M1': 'Heating', 'M2': 'Gas contract', 'M3': 'Car', 'M4': 'Papers, work and health', 'M5': 'Current account',
-    'M6': 'Insurance and utilities', 'M7': 'Tricky fields', 'M8': 'Motorcycle',
+    'M6': 'Insurance and utilities', 'M7': 'Tricky fields', 'M8': 'Motorcycle', 'M9': 'Rare letters',
     'P1': 'Care level', 'P2': 'Power of attorney', 'P3': "Doctors' letters", 'P4': 'Pension and everyday life', 'P5': 'Health',
     'P6': "The mother's rehab, disability card, Petra's thyroid", 'P7': "The father's estate",
     'Ö1': 'Change of tenant', 'Ö2': 'Service charges, building A', 'Ö3': 'Meters', 'Ö4': 'Building B', 'Ö5': 'Property tax',
