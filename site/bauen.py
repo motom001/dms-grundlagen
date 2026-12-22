@@ -29,7 +29,7 @@ BEREICHE = ('warum', 'grundsaetze', 'personas', 'anwendungsfaelle', 'elemente', 
 BILDER = ('.svg', '.png', '.jpg', '.jpeg', '.webp')
 KLICKENTWURF = ('.html', '.css', '.js')
 # Vom Demo-Satz nur Erklärungen und Berichte (die Dokumente selbst sind über 100 MB).
-DEMODATEN = ('README.md', 'FORMAT.md', 'blindversuch/README.md', 'blindversuch/auswertung.md', 'berichte/*.md')
+DEMODATEN = ('ausprobieren.md', 'vorschau/*.webp', 'README.md', 'FORMAT.md', 'blindversuch/README.md', 'blindversuch/auswertung.md', 'berichte/*.md')
 SEITEN = WURZEL / 'site' / 'seiten.yml'
 VERWEIS = re.compile(r'(!?\[[^\]]*\]\()([^)\s]+)(\))')
 

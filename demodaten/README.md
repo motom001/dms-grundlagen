@@ -7,7 +7,7 @@ Wozu:
 2. **Prüfsatz mit richtiger Antwort** für Suche, Texterkennung, „Aus Dokument ausfüllen“ und KI-Pakete (alt gegen neu vergleichen).
 3. **Lebenslauf zeigen**, einschließlich bewusster Lücken („Zur Heizung fehlt der Kaufbeleg“).
 
-Format der Dateien: [FORMAT.md](FORMAT.md).
+Format der Dateien: [FORMAT.md](FORMAT.md). Zum Ansehen je Persona, wie Ablago sie anbietet: [Demo-Daten zum Ausprobieren](ausprobieren.md), erzeugt von `python3 demodaten/ausprobieren.py` (nach jeder Änderung am Satz ausführen, mit `--bilder` samt Vorschaubildern).
 
 PDFs erzeugen: `python3 erzeuge.py` (alle) oder `python3 erzeuge.py markus/m1-heizung`. Ergebnis unter `ausgabe/`, ebenfalls eingecheckt. Scans und Fotos sind Bilder ohne Textebene, alle anderen PDFs tragen Titel, Absender und das Datum des Dokuments in den Metadaten.
 
