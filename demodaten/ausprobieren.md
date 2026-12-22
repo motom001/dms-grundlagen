@@ -2,7 +2,7 @@
 
 # Demo-Daten zum Ausprobieren
 
-Probiere Ablago mit fertigen Unterlagen aus, bevor du eigene ablegst. Sieben Personas bringen ihre Mappen, Briefe, Rechnungen, Fotos und E-Mails mit, zusammen 552 Dokumente, rund 34 MB.
+Probiere Ablago mit fertigen Unterlagen aus, bevor du eigene ablegst. Sieben Personas bringen ihre Mappen, Briefe, Rechnungen, Fotos und E-Mails mit, zusammen 559 Dokumente, rund 35 MB.
 
 !!! info "Alles ist erfunden"
     Personen, Familien, Firmen, Anschriften, Nummern und Kontoverbindungen gibt es nicht.
@@ -57,7 +57,7 @@ Jonas (16), Lenas Sohn, oder Tom, der „nur mal nachschaut“. Nutzt fast nur d
 
 Markus (45), IT-affin, betreibt ein NAS mit Docker. Eigenheim, Familie, ein paar Fahrzeuge.
 
-**185 Dokumente** · **209 Mappen** · etwa **10 MB**
+**192 Dokumente** · **220 Mappen** · etwa **10 MB**
 
 <div class="g-vorschau" markdown>
 
@@ -69,9 +69,9 @@ Markus (45), IT-affin, betreibt ein NAS mit Docker. Eigenheim, Familie, ein paar
 
 </div>
 
-**Mappen:** 60 Kontoauszüge, 37 Rechnungen, 33 Organisationen, 10 Verträge, 8 Hauptuntersuchungen, 5 Bescheide, 4 Gutachten und 52 weitere
+**Mappen:** 60 Kontoauszüge, 38 Organisationen, 37 Rechnungen, 12 Verträge, 8 Hauptuntersuchungen, 6 Bescheide, 4 Gutachten und 55 weitere
 
-**Lebensläufe:** Heizung · Gasvertrag · Auto · Papiere, Arbeit und Gesundheit · Girokonto · Versicherungen und Versorger · Fallen für Felder · Motorrad
+**Lebensläufe:** Heizung · Gasvertrag · Auto · Papiere, Arbeit und Gesundheit · Girokonto · Versicherungen und Versorger · Fallen für Felder · Motorrad · Briefe, die jeder einmal bekommt
 
 [Mehr über Markus](../personas/3-markus.md)
 
