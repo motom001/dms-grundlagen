@@ -85,7 +85,7 @@ Petra (52) and her two brothers look after their mother (81), who lives alone. T
 
 </div>
 
-**Folders:** 18 organisations, 10 medication plans, 7 medical findings, 4 people, 4 vaccinations, 3 official notices, 3 official records and 29 more
+**Folders:** 18 organisations, 10 medication plans, 7 medical findings, 4 people, 4 vaccinations, 3 official notices, 3 sick notes and 29 more
 
 **Life stories:** Care level · Power of attorney · Doctors' letters · Pension and everyday life · Health · The mother's rehab, disability card, Petra's thyroid · The father's estate
 

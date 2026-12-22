@@ -118,6 +118,7 @@ TYPEN = {
     'haushalt:vorsorge': ('Altersvorsorge', 'Altersvorsorge', 'pension', 'pensions'),
     'kontierung:kostenstelle': ('Kostenstelle', 'Kostenstellen', 'cost centre', 'cost centres'),
     'kontierung:organisationseinheit': ('Organisationseinheit', 'Organisationseinheiten', 'organisational unit', 'organisational units'),
+    'nachlass:nachlass': ('Nachlass', 'Nachlässe', 'estate', 'estates'),
     'rechnung_bestellung:bestellung': ('Bestellung', 'Bestellungen', 'order', 'orders'),
     'rechnung_bestellung:lieferschein': ('Lieferschein', 'Lieferscheine', 'delivery note', 'delivery notes'),
     'rechnung_bestellung:rechnung': ('Rechnung', 'Rechnungen', 'invoice', 'invoices'),

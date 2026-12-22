@@ -91,7 +91,7 @@ Petra (52) und ihre zwei Brüder kümmern sich um die Mutter (81), die allein le
 
 </div>
 
-**Mappen:** 18 Organisationen, 10 Medikamentenpläne, 7 Befunde, 4 Personen, 4 Impfungen, 3 Bescheide, 3 Urkunden und 29 weitere
+**Mappen:** 18 Organisationen, 10 Medikamentenpläne, 7 Befunde, 4 Personen, 4 Impfungen, 3 Bescheide, 3 Krankmeldungen und 29 weitere
 
 **Lebensläufe:** Pflegegrad · Vollmacht · Arztbriefe · Rente und Alltag · Gesundheit · Reha der Mutter, Schwerbehindertenausweis, Petras Schilddrüse · Nachlass des Vaters
 

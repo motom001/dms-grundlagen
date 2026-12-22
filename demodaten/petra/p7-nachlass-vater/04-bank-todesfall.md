@@ -8,7 +8,7 @@ empfaenger: lange
 dokumentart: Brief
 titel: Ahornbank – Ihr Schreiben zum Todesfall Walter Lange
 erwartung:
-  mappe: person_walter
+  mappe: nachlass_vater
   kurzfassung: Die Ahornbank bestätigt den Todesfall von Walter Lange, die Kontovollmacht über den Tod hinaus bleibt gültig; für die Umschreibung des Kontos fordert sie einen Erbnachweis (Erbschein oder eröffnetes notarielles Testament).
 hinweise:
 - Verweist auf die Kontovollmacht p7-02 („bleibt über den Tod hinaus gültig“) – verknüpft Vollmacht und Nachlass.

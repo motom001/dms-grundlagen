@@ -8,12 +8,16 @@ empfaenger: petra
 dokumentart: Benachrichtigung
 titel: Benachrichtigung über die Testamentseröffnung mit Eröffnungsniederschrift
 erwartung:
-  mappe: person_walter
+  mappe: nachlass_vater
   weitere_mappen: [testament_eltern]
+  felder:
+    nachlass_vater:
+      sterbedatum: '2019-11-03'
+      aktenzeichen: VI 512/19
   kurzfassung: 'Nachlasssache Walter Lange (VI 512/19): Das gemeinschaftliche Testament wurde am 05.12.2019 eröffnet; Alleinerbin ist die Ehefrau Gertrud Lange, die Kinder sind Schlusserben. Mit Hinweis zur Ausschlagung.'
 verwechselbar_mit: [aemter:bescheid]
 hinweise:
-- Künftig Mappe nachlass:nachlass mit Aktenzeichen „VI 512/19“ und Kenntnis vom Erbfall (registry #284). Kein Bescheid im Sinne des Pakets Ämter.
+- Mappe nachlass:nachlass mit Aktenzeichen „VI 512/19“ (registry #284). Kein Bescheid im Sinne des Pakets Ämter.
 - Seite 2 ist die Eröffnungsniederschrift; der Testamentstext erscheint als Abschrift – Erkennung soll den Absatz „Belehrung über die Ausschlagung“ nicht als Frist der Empfängerin missverstehen (Petra ist nicht Erbin des ersten Erbfalls).
 - Absender ist Gericht, Empfängerin Petra – betroffen ist aber der Vater.
 ---

@@ -1,5 +1,5 @@
 # P7 · Nachlass des Vaters – Testament in amtlicher Verwahrung, Eröffnung, Erbschein, Kontovollmacht über den Tod hinaus
-# Anlass: registry #282 (Vollmachten), #283 (Verfügungen), #284 (Idee Nachlass). Sterbeurkunde liegt in P4.
+# Anlass: registry #282 (Vollmachten), #283 (Verfügungen), #284 (Nachlass). Sterbeurkunde liegt in P4.
 persona: lange
 ding: Nachlass von Walter Lange († 03.11.2019)
 zeitraum: 2011-03-15 bis 2020-02-18
@@ -46,13 +46,16 @@ mappen:
     form: handschriftlich
     hinterlegt: beim Amtsgericht
     im_register: true
-- typ: aemter:urkunde
-  schluessel: erbschein_vater
+- typ: nachlass:nachlass
+  schluessel: nachlass_vater
   werte:
-    art: Sonstige
-    personen:
+    person_verweis:
       beispiel: person_walter
-    stelle:
+    sterbedatum: '2019-11-03'
+    nachlassgericht:
       beispiel: org_ag_bergstedt
-    registernummer: VI 512/19
-    ausgestellt_am: '2020-02-18'
+    aktenzeichen: VI 512/19
+    verfuegung:
+      beispiel: testament_eltern
+    erbnachweis: Erbschein
+    status: abgewickelt
