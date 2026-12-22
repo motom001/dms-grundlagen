@@ -1790,3 +1790,23 @@ vela_kunden:
   email: kundenbetreuung@vela-fahrzeugwerke.example
   internet: www.vela-fahrzeugwerke.example
   stil: { farbe: "#1F3A5F", schrift: serif, logo: "V" }
+hauptzollamt_mitte:
+  name: "Hauptzollamt Ahornfeld-Mitte"
+  art: Behörde
+  beschreibung: "Kraftfahrzeugsteuer"
+  strasse: Zollhof
+  hausnummer: "2"
+  plz: "34560"
+  ort: Ahornfeld-Süd
+  telefon: 01234 9900-0
+  stil: { farbe: "#1F4E5F", schrift: sans, logo: "Z" }
+beitragsservice:
+  name: "Beitragsservice Rundfunk Musterland"
+  art: Behörde
+  beschreibung: "Rundfunkbeitrag"
+  strasse: Senderweg
+  hausnummer: "1"
+  plz: "12399"
+  ort: Hafenstadt
+  telefon: 01234 9950-0
+  stil: { farbe: "#0B4EA2", schrift: sans, logo: "B" }
