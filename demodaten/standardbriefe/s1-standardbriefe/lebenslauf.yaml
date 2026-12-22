@@ -1,0 +1,324 @@
+# S1 · Standardbriefe
+persona: winkler
+ding: 'Standardbriefe, die bei allen gleich aussehen: Rente, Steuer, Kindergeld, Pflege, Rundfunkbeitrag'
+zeitraum: 2026-01-15 bis 2027-01-20
+erzaehlung: 'Verbreitete Standardbriefe für die Steckbriefe der Pakete (dms #2331): je Brief drei Fassungen mit verschiedenem
+  Wortlaut, zwei zum Entwickeln und eine zurückgehaltene. Dazu fünf Briefe, die nur über einen Standardbrief schreiben. Die
+  Empfänger kommen aus mehreren Haushalten der Demo.'
+mappen:
+- typ: basis:organisation
+  schluessel: s1_org_rentenkasse
+  werte:
+    name: Rentenkasse Nord
+    art: Behörde
+- typ: basis:organisation
+  schluessel: s1_org_rentenkasse_bund
+  werte:
+    name: Rentenversicherung Mitte
+    art: Behörde
+- typ: basis:organisation
+  schluessel: s1_org_finanzamt_hafen
+  werte:
+    name: Finanzamt Hafenstadt
+    art: Behörde
+- typ: basis:organisation
+  schluessel: s1_org_stadt_ahornfeld
+  werte:
+    name: Stadt Ahornfeld – Steueramt
+    art: Behörde
+- typ: basis:organisation
+  schluessel: s1_org_hauptzollamt_mitte
+  werte:
+    name: Hauptzollamt Ahornfeld-Mitte
+    art: Behörde
+- typ: basis:organisation
+  schluessel: s1_org_familienkasse
+  werte:
+    name: Familienkasse Mitte
+    art: Behörde
+- typ: basis:organisation
+  schluessel: s1_org_gesundkasse
+  werte:
+    name: Pflegekasse bei der Gesundkasse Nord
+    art: Versicherung
+- typ: basis:organisation
+  schluessel: s1_org_beitragsservice
+  werte:
+    name: Beitragsservice Rundfunk Musterland
+    art: Behörde
+- typ: finanzen:steuerjahr
+  schluessel: s1_steuer_2026
+  werte:
+    jahr: 2026
+- typ: aemter:bescheid
+  schluessel: s1_rentenbescheid_1
+  werte:
+    art: Rente
+    bescheid_vom: '2026-02-03'
+    gilt_ab: '2026-04-01'
+    betrag:
+      betrag: 1262.48
+      waehrung: EUR
+    von:
+      beispiel: s1_org_rentenkasse
+- typ: aemter:bescheid
+  schluessel: s1_rentenbescheid_2
+  werte:
+    art: Rente
+    bescheid_vom: '2026-02-10'
+    gilt_ab: '2026-01-01'
+    betrag:
+      betrag: 604.12
+      waehrung: EUR
+    von:
+      beispiel: s1_org_rentenkasse
+- typ: aemter:bescheid
+  schluessel: s1_rentenbescheid_3
+  werte:
+    art: Rente
+    bescheid_vom: '2026-03-17'
+    gilt_ab: '2026-05-01'
+    betrag:
+      betrag: 512.3
+      waehrung: EUR
+    von:
+      beispiel: s1_org_rentenkasse_bund
+- typ: aemter:bescheid
+  schluessel: s1_rentenanpassung_1
+  werte:
+    art: Rente
+    gilt_ab: '2026-07-01'
+    betrag:
+      betrag: 1316.01
+      waehrung: EUR
+    von:
+      beispiel: s1_org_rentenkasse
+- typ: aemter:bescheid
+  schluessel: s1_rentenanpassung_2
+  werte:
+    art: Rente
+    gilt_ab: '2026-07-01'
+    betrag:
+      betrag: 629.73
+      waehrung: EUR
+    von:
+      beispiel: s1_org_rentenkasse
+- typ: aemter:bescheid
+  schluessel: s1_rentenanpassung_3
+  werte:
+    art: Rente
+    gilt_ab: '2026-07-01'
+    betrag:
+      betrag: 534.02
+      waehrung: EUR
+    von:
+      beispiel: s1_org_rentenkasse_bund
+- typ: haushalt:vorsorge
+  schluessel: s1_renteninformation_1
+  werte:
+    art: gesetzliche Rente
+    vertragsnummer: 99 220481 W 512
+- typ: haushalt:vorsorge
+  schluessel: s1_renteninformation_2
+  werte:
+    art: gesetzliche Rente
+    vertragsnummer: 99 111183 W 509
+- typ: haushalt:vorsorge
+  schluessel: s1_renteninformation_3
+  werte:
+    art: gesetzliche Rente
+    vertragsnummer: 99 170366 K 510
+- typ: aemter:bescheid
+  schluessel: s1_einkommensteuerbescheid_1
+  werte:
+    art: Steuer
+    bescheid_vom: '2026-06-09'
+    aktenzeichen: 99/123/45678
+    von:
+      beispiel: s1_org_finanzamt_hafen
+- typ: aemter:bescheid
+  schluessel: s1_einkommensteuerbescheid_2
+  werte:
+    art: Steuer
+    bescheid_vom: '2026-07-14'
+    aktenzeichen: 99/123/45678
+    von:
+      beispiel: s1_org_finanzamt_hafen
+- typ: aemter:bescheid
+  schluessel: s1_einkommensteuerbescheid_3
+  werte:
+    art: Steuer
+    bescheid_vom: '2026-05-20'
+    aktenzeichen: 99/456/01234
+    von:
+      beispiel: s1_org_finanzamt_hafen
+- typ: aemter:bescheid
+  schluessel: s1_grundsteuerbescheid_1
+  werte:
+    art: Grundsteuer
+    bescheid_vom: '2026-01-15'
+    kassenzeichen: 01.23456.7
+    betrag:
+      betrag: 412.8
+      waehrung: EUR
+    von:
+      beispiel: s1_org_stadt_ahornfeld
+- typ: aemter:bescheid
+  schluessel: s1_grundsteuerbescheid_2
+  werte:
+    art: Grundsteuer
+    bescheid_vom: '2026-01-22'
+    kassenzeichen: 02.77881.4
+    von:
+      beispiel: s1_org_stadt_ahornfeld
+- typ: aemter:bescheid
+  schluessel: s1_grundsteuerbescheid_3
+  werte:
+    art: Grundsteuer
+    bescheid_vom: '2026-02-02'
+    kassenzeichen: 5.0100.012345.8
+    von:
+      beispiel: s1_org_stadt_ahornfeld
+- typ: aemter:bescheid
+  schluessel: s1_kfz_steuerbescheid_1
+  werte:
+    art: Kfz-Steuer
+    bescheid_vom: '2026-03-24'
+    betrag:
+      betrag: 132.0
+      waehrung: EUR
+    von:
+      beispiel: s1_org_hauptzollamt_mitte
+- typ: aemter:bescheid
+  schluessel: s1_kfz_steuerbescheid_2
+  werte:
+    art: Kfz-Steuer
+    bescheid_vom: '2026-05-06'
+    betrag:
+      betrag: 73.0
+      waehrung: EUR
+    von:
+      beispiel: s1_org_hauptzollamt_mitte
+- typ: aemter:bescheid
+  schluessel: s1_kfz_steuerbescheid_3
+  werte:
+    art: Kfz-Steuer
+    bescheid_vom: '2026-08-11'
+    betrag:
+      betrag: 194.0
+      waehrung: EUR
+    von:
+      beispiel: s1_org_hauptzollamt_mitte
+- typ: finanzen:steuernachweis
+  schluessel: s1_lohnsteuerbescheinigung_1
+  werte:
+    art: Lohnsteuerbescheinigung
+    bruttolohn:
+      betrag: 61440.0
+      waehrung: EUR
+    steuerjahr:
+      beispiel: s1_steuer_2026
+- typ: finanzen:steuernachweis
+  schluessel: s1_lohnsteuerbescheinigung_2
+  werte:
+    art: Lohnsteuerbescheinigung
+    bruttolohn:
+      betrag: 14205.5
+      waehrung: EUR
+    steuerjahr:
+      beispiel: s1_steuer_2026
+- typ: finanzen:steuernachweis
+  schluessel: s1_lohnsteuerbescheinigung_3
+  werte:
+    art: Lohnsteuerbescheinigung
+    bruttolohn:
+      betrag: 1890.0
+      waehrung: EUR
+    steuerjahr:
+      beispiel: s1_steuer_2026
+- typ: aemter:bescheinigung
+  schluessel: s1_meldebescheinigung_sozialversicherung_1
+  werte:
+    art: Sonstige
+    nummer: 99 220481 W 512
+- typ: aemter:bescheinigung
+  schluessel: s1_meldebescheinigung_sozialversicherung_2
+  werte:
+    art: Sonstige
+    nummer: 99 140310 B 513
+- typ: aemter:bescheinigung
+  schluessel: s1_meldebescheinigung_sozialversicherung_3
+  werte:
+    art: Sonstige
+    nummer: 99 111183 W 509
+- typ: aemter:bescheid
+  schluessel: s1_kindergeldbescheid_1
+  werte:
+    art: Familienleistung
+    bescheid_vom: '2026-04-08'
+    aktenzeichen: 123FK456789
+    von:
+      beispiel: s1_org_familienkasse
+- typ: aemter:bescheid
+  schluessel: s1_kindergeldbescheid_2
+  werte:
+    art: Familienleistung
+    bescheid_vom: '2026-08-19'
+    aktenzeichen: 123FK456789
+    von:
+      beispiel: s1_org_familienkasse
+- typ: aemter:bescheid
+  schluessel: s1_kindergeldbescheid_3
+  werte:
+    art: Familienleistung
+    bescheid_vom: '2026-10-05'
+    aktenzeichen: 777FK001122
+    von:
+      beispiel: s1_org_familienkasse
+- typ: aemter:bescheid
+  schluessel: s1_pflegegradbescheid_1
+  werte:
+    art: Pflege
+    bescheid_vom: '2026-05-12'
+    von:
+      beispiel: s1_org_gesundkasse
+- typ: aemter:bescheid
+  schluessel: s1_pflegegradbescheid_2
+  werte:
+    art: Pflege
+    bescheid_vom: '2026-06-18'
+    von:
+      beispiel: s1_org_gesundkasse
+- typ: aemter:bescheid
+  schluessel: s1_pflegegradbescheid_3
+  werte:
+    art: Pflege
+    bescheid_vom: '2026-09-02'
+    von:
+      beispiel: s1_org_gesundkasse
+- typ: aemter:bescheid
+  schluessel: s1_rundfunkbeitrag_1
+  werte:
+    art: Gebühren
+    aktenzeichen: 999 123 456
+    von:
+      beispiel: s1_org_beitragsservice
+- typ: aemter:bescheid
+  schluessel: s1_rundfunkbeitrag_2
+  werte:
+    art: Gebühren
+    bescheid_vom: '2026-11-03'
+    aktenzeichen: 999 654 321
+    von:
+      beispiel: s1_org_beitragsservice
+- typ: aemter:bescheid
+  schluessel: s1_rundfunkbeitrag_3
+  werte:
+    art: Gebühren
+    aktenzeichen: 999 777 001
+    von:
+      beispiel: s1_org_beitragsservice
+luecken: []
+testfragen: []
+aehnlich: []
+fallen: []
