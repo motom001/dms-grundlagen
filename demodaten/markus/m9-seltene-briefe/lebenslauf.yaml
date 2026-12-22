@@ -1,0 +1,94 @@
+# M9 · Briefe, die jeder einmal bekommt
+persona: winkler
+ding: Zwischenzeugnis, Verwarnung, Nachtrag mit Rechnung, Heil- und Kostenplan, Datenauskunft, Zugangsdaten
+zeitraum: 2026-01-20 bis 2026-09-22
+erzaehlung: 'Briefe, für die Ablago lange keine passende Art kannte oder die es falsch einsortiert hat (dms-registry #391): das
+  Zwischenzeugnis vom Arbeitgeber, die Verwarnung nach dem Falschparken, der Nachtrag zur Versicherung mit beigelegter
+  Beitragsrechnung, der Kostenplan vom Zahnarzt. Dazu Post ohne passenden Mappentyp: die Auskunft über gespeicherte Daten und
+  die Zugangsdaten für ein Kundenportal.'
+mappen:
+- typ: basis:person
+  schluessel: m9_markus
+  werte:
+    vorname: Markus
+    nachname: Winkler
+    beziehung: Familie
+- typ: basis:organisation
+  schluessel: m9_technova
+  werte:
+    name: Technova Systemhaus GmbH
+    art: Arbeitgeber
+- typ: basis:organisation
+  schluessel: m9_bussgeldstelle
+  werte:
+    name: Landkreis Ahornfeld – Bußgeldstelle
+    art: Behörde
+- typ: basis:organisation
+  schluessel: m9_nordlicht
+  werte:
+    name: Nordlicht Versicherung VVaG
+    art: Versicherung
+- typ: basis:organisation
+  schluessel: m9_zahnarzt
+  werte:
+    name: Zahnarztpraxis Kerner
+    art: Arzt/Praxis
+- typ: basis:organisation
+  schluessel: m9_stadtwerke
+  werte:
+    name: Stadtwerke Ahornfeld GmbH
+    art: Versorger
+- typ: haushalt:arbeitsverhaeltnis
+  schluessel: m9_job
+  werte:
+    arbeitgeber:
+      beispiel: m9_technova
+    person_verweis:
+      beispiel: m9_markus
+    taetigkeit: Systembetreuer
+    beginn: '2018-04-01'
+- typ: aemter:bescheid
+  schluessel: m9_verwarnung
+  werte:
+    art: Bußgeld
+    von:
+      beispiel: m9_bussgeldstelle
+    an:
+      beispiel: m9_markus
+    aktenzeichen: 505.88.104233.7
+    bescheid_vom: '2026-03-11'
+    betrag:
+      betrag: 25.0
+      waehrung: EUR
+- typ: vertraege:vertrag
+  schluessel: m9_haftpflicht
+  werte:
+    bezeichnung: Privathaftpflicht Familie Winkler
+    von:
+      beispiel: m9_nordlicht
+    art:
+      vorgabe: versicherung
+    vertragsnummer: PH-20-55810
+    beginn: '2020-02-01'
+- typ: gesundheit:behandlungsfall
+  schluessel: m9_krone
+  werte:
+    bezeichnung: Krone Zahn 36
+    person_verweis:
+      beispiel: m9_markus
+- typ: vertraege:vertrag
+  schluessel: m9_strom
+  werte:
+    bezeichnung: Strom Ahornweg 7
+    von:
+      beispiel: m9_stadtwerke
+    art:
+      vorgabe: strom
+    vertragsnummer: ST-770412
+    beginn: '2022-01-01'
+luecken: []
+testfragen: []
+aehnlich: []
+fallen:
+- - m9-05
+  - m9-07

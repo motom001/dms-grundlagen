@@ -23,6 +23,7 @@ PDFs erzeugen: `python3 erzeuge.py` (alle) oder `python3 erzeuge.py markus/m1-he
 | Markus | M6 · Versicherungen und Versorger | 10 | neu 26.11.2026 · Verwechsler, vier Absender |
 | Markus | M7 · Fallen für Felder | 10 | neu 26.11.2026 · viele Daten und Beträge, Nummern ohne Kennwort, Mietwagen auf Englisch |
 | Markus | M8 · Motorrad | 5 | neu 27.11.2026 · zwei HU-Berichte als zweiseitige Scans (Überschrift in der Seitenmitte, „km-St.“, „fällig April 2028“, „geringe Mängel“ nur im Kleingedruckten), der zweite mit QR-Code zum digitalen Untersuchungsbericht (dms #1713, #1714, registry #277, #278) · ABE für ein Windschild · Fahrzeugschein als Scan |
+| Markus | M9 · Seltene Briefe | 7 | neu 22.12.2026 · Zwischenzeugnis, Verwarnung, Nachtrag, Heil- und Kostenplan, Preisanpassung; zwei Briefe mit `mappe: keine` (registry #391) |
 | Lena | L1 · Waschmaschine | 5 | Entwurf zum Durchsehen |
 | Lena | L2 · Handyvertrag | 18 | Entwurf zum Durchsehen |
 | Lena | L3 · Mietwohnung | 10 | Entwurf zum Durchsehen |
