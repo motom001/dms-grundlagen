@@ -106,6 +106,8 @@ TYPEN = {
     'gesundheit:impfung': ('Impfung', 'Impfungen', 'vaccination', 'vaccinations'),
     'gesundheit:medikamentenplan': ('Medikamentenplan', 'Medikamentenpläne', 'medication plan', 'medication plans'),
     'gesundheit:therapie': ('Therapie', 'Therapien', 'therapy', 'therapies'),
+    'auskunft:auskunftsersuchen': ('Auskunftsersuchen', 'Auskunftsersuchen', 'data access request', 'data access requests'),
+    'compliance:verfahren': ('Verfahren', 'Verfahren', 'procedure', 'procedures'),
     'haus:immobilie': ('Immobilie', 'Immobilien', 'property', 'properties'),
     'haus:wartung': ('Wartung', 'Wartungen', 'service record', 'service records'),
     'haus:zaehlerstand': ('Zählerstand', 'Zählerstände', 'meter reading', 'meter readings'),
@@ -114,6 +116,8 @@ TYPEN = {
     'haushalt:arbeitsverhaeltnis': ('Arbeitsverhältnis', 'Arbeitsverhältnisse', 'job', 'jobs'),
     'haushalt:bildung': ('Bildung', 'Bildung', 'education record', 'education records'),
     'haushalt:vorsorge': ('Altersvorsorge', 'Altersvorsorge', 'pension', 'pensions'),
+    'kontierung:kostenstelle': ('Kostenstelle', 'Kostenstellen', 'cost centre', 'cost centres'),
+    'kontierung:organisationseinheit': ('Organisationseinheit', 'Organisationseinheiten', 'organisational unit', 'organisational units'),
     'nachlass:nachlass': ('Nachlass', 'Nachlässe', 'estate', 'estates'),
     'rechnung_bestellung:bestellung': ('Bestellung', 'Bestellungen', 'order', 'orders'),
     'rechnung_bestellung:lieferschein': ('Lieferschein', 'Lieferscheine', 'delivery note', 'delivery notes'),
@@ -141,7 +145,7 @@ LEBENSLAEUFE_EN = {
     'K1': 'Agency customer', 'K2': 'Incoming invoices', 'K3': 'Tax', 'K4': 'Professional liability insurance',
     'K5': 'Papers, accounts and pension of a self-employed person', 'K6': 'Abroad, English letters and e-invoices', 'K7': 'Car',
     'T1': 'Fitted kitchen for a customer', 'T2': 'Timber merchant', 'T3': 'Panel saw', 'T4': 'Tool order',
-    'T5': 'Occupational safety', 'T6': 'Panel supplier', 'T7': 'Company papers', 'T8': 'Vehicle fleet',
+    'T5': 'Occupational safety', 'T6': 'Panel supplier', 'T7': 'Company papers', 'T8': 'Vehicle fleet', 'T9': 'Office',
 }
 
 TEXT = {

@@ -133,7 +133,7 @@ Graphic designer, sole trader, one part-time employee.
 
 12 employees, office manager Ms Brandt, an external IT service provider looks after Microsoft 365 and a small server.
 
-**67 documents** · **78 folders** · about **7 MB**
+**67 documents** · **87 folders** · about **7 MB**
 
 <div class="g-vorschau" markdown>
 
@@ -145,9 +145,9 @@ Graphic designer, sole trader, one part-time employee.
 
 </div>
 
-**Folders:** 17 invoices, 12 organisations, 12 delivery notes, 7 people, 6 vehicle inspections, 5 occupational health checks, 4 vehicles and 15 more
+**Folders:** 17 invoices, 12 organisations, 12 delivery notes, 8 people, 6 vehicle inspections, 5 occupational health checks, 4 vehicles and 23 more
 
-**Life stories:** Fitted kitchen for a customer · Timber merchant · Panel saw · Tool order · Occupational safety · Panel supplier · Company papers · Vehicle fleet
+**Life stories:** Fitted kitchen for a customer · Timber merchant · Panel saw · Tool order · Occupational safety · Panel supplier · Company papers · Vehicle fleet · Office
 
 ## Origin
 
