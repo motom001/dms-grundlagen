@@ -145,7 +145,7 @@ Grafikdesignerin, Einzelunternehmerin, eine Teilzeitkraft.
 
 12 Mitarbeitende, Büroleiterin Frau Brandt, ein externer IT-Dienstleister betreut Microsoft 365 und einen kleinen Server.
 
-**67 Dokumente** · **78 Mappen** · etwa **7 MB**
+**67 Dokumente** · **87 Mappen** · etwa **7 MB**
 
 <div class="g-vorschau" markdown>
 
@@ -157,9 +157,9 @@ Grafikdesignerin, Einzelunternehmerin, eine Teilzeitkraft.
 
 </div>
 
-**Mappen:** 17 Rechnungen, 12 Organisationen, 12 Lieferscheine, 7 Personen, 6 Hauptuntersuchungen, 5 Arbeitsmedizin, 4 Fahrzeuge und 15 weitere
+**Mappen:** 17 Rechnungen, 12 Organisationen, 12 Lieferscheine, 8 Personen, 6 Hauptuntersuchungen, 5 Arbeitsmedizin, 4 Fahrzeuge und 23 weitere
 
-**Lebensläufe:** Einbauküche für eine Kundin · Holzhändler · Formatkreissäge · Werkzeugbestellung · Arbeitsschutz · Plattenhandel · Betriebspapiere: Meisterbrief, Vorsorgen, Firmentransporter · Fuhrpark
+**Lebensläufe:** Einbauküche für eine Kundin · Holzhändler · Formatkreissäge · Werkzeugbestellung · Arbeitsschutz · Plattenhandel · Betriebspapiere: Meisterbrief, Vorsorgen, Firmentransporter · Fuhrpark · Büro: Kostenstellen, Verfahren und eine Auskunft
 
 [Mehr über Tischlerei Brandt](../personas/7-brandt.md)
 

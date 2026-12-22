@@ -1,0 +1,108 @@
+# T9 · Büro: Kostenstellen, Verfahren und eine Auskunft – nur Mappen, keine Dokumente
+persona: brandt
+ding: Kostenstellen und Sachkonten, Verfahrensdokumentation, ein Auskunftsersuchen
+zeitraum: 2026-01-05 bis 2026-11-27
+erzaehlung: Frau Brandt ordnet ihr Büro. Rechnungen sollen Kostenstelle und Sachkonto tragen, für die Betriebsprüfung schreibt
+  sie auf, wie Belege hereinkommen und wer sichert. Eine Kundin fragt, welche Daten die Tischlerei über sie hat.
+mappen:
+- typ: basis:person
+  schluessel: person_brandt
+  werte:
+    vorname: Sabine
+    nachname: Brandt
+    beziehung: Sonstige
+- typ: basis:person
+  schluessel: person_lackierer
+  werte:
+    vorname: Marco
+    nachname: Weiß
+    beziehung: Sonstige
+- typ: kontierung:organisationseinheit
+  schluessel: oe_tischlerei
+  werte:
+    name: Tischlerei Brandt
+    kuerzel: TB
+    leitung:
+      beispiel: person_brandt
+- typ: kontierung:organisationseinheit
+  schluessel: oe_werkstatt
+  werte:
+    name: Werkstatt
+    kuerzel: WS
+    uebergeordnet:
+      beispiel: oe_tischlerei
+    leitung:
+      beispiel: person_lackierer
+- typ: kontierung:kostenstelle
+  schluessel: ks_werkstatt
+  werte:
+    nummer: '4000'
+    name: Werkstatt
+    verantwortlich:
+      beispiel: person_lackierer
+    organisationseinheit:
+      beispiel: oe_werkstatt
+- typ: kontierung:kostenstelle
+  schluessel: ks_maschinen
+  werte:
+    nummer: '4010'
+    name: Maschinen und Werkzeug
+    verantwortlich:
+      beispiel: person_lackierer
+    uebergeordnet:
+      beispiel: ks_werkstatt
+    organisationseinheit:
+      beispiel: oe_werkstatt
+    notiz: Wartung und Prüfung der Formatkreissäge, Sägeblätter, Ersatzteile.
+- typ: kontierung:kostenstelle
+  schluessel: ks_fuhrpark
+  werte:
+    nummer: '4100'
+    name: Fuhrpark
+    verantwortlich:
+      beispiel: person_brandt
+    organisationseinheit:
+      beispiel: oe_tischlerei
+- typ: kontierung:kostenstelle
+  schluessel: ks_buero
+  werte:
+    nummer: '4200'
+    name: Büro
+    verantwortlich:
+      beispiel: person_brandt
+    organisationseinheit:
+      beispiel: oe_tischlerei
+- typ: compliance:verfahren
+  schluessel: verfahren_belegeingang
+  werte:
+    bereich: Belegeingang und Scannen
+    beginn: '2026-11-01'
+    beschreibung: Post kommt per Scanner im Büro und über das Postfach rechnungen@tischlerei-brandt.example herein. Das Büro
+      scannt jeden Morgen die Post vom Vortag, Lieferscheine kommen am selben Tag aus der Werkstatt.
+    eingangswege: Scanner im Büro (Eingangsordner), E-Mail-Postfach, Handy-App auf der Baustelle
+    kontrolle: 'Nach dem Scannen ein kurzer Blick auf jede Seite: vollständig, lesbar, richtig gedreht.'
+    papier: Papier weg nach einer Frist
+    papier_frist:
+      anzahl: 3
+      einheit: monate
+    ausnahmen: Meisterbrief, Handwerkskarte, Verträge mit Unterschrift, alles mit Siegel
+- typ: basis:person
+  schluessel: person_auskunft
+  werte:
+    vorname: Henrike
+    nachname: Lohmann
+    beziehung: Sonstige
+- typ: auskunft:auskunftsersuchen
+  schluessel: auskunft_lohmann
+  werte:
+    person:
+      beispiel: person_auskunft
+    eingang: '2026-11-20'
+    kanal: Telefon
+    identitaet: Rückruf unter der Nummer aus dem Auftrag
+    zustellung: Abruf-Link
+    notiz: Möchte wissen, welche Daten wir zu ihrem Einbauschrank gespeichert haben.
+luecken: []
+testfragen: []
+aehnlich: []
+fallen: []
