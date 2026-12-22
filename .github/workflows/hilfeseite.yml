@@ -72,6 +72,7 @@ jobs:
           mkdocs build -f site/mkdocs.yml --strict
           mkdocs build -f site/mkdocs.en.yml --strict
           python3 personas/aktualisieren.py --pruefen
+          python3 demodaten/ausprobieren.py --pruefen
 
       - name: Handbücher holen
         if: steps.release.outputs.veroeffentlichen == 'true' && steps.release.outputs.tag != ''

@@ -43,6 +43,7 @@ nav:
   - Principles:
       - Usability principles: grundsaetze/grundsaetze.md
       - Pattern catalogue: grundsaetze/musterkatalog.md
+  - Demo data: demodaten/ausprobieren.md
   - Get involved:
       - How we work: mitmachen/so-arbeiten-wir.md
       - First impression: mitmachen/erster-eindruck.md

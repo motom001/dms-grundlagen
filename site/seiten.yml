@@ -34,6 +34,11 @@ elemente/index.md:
   vorspann: Grundlagen · Bedienelemente
   bildtext: Bedienelemente
   karten: true
+demodaten/ausprobieren.md:
+  titel: Demo-Daten zum Ausprobieren
+  hero: Sieben erfundene Personas mit ihren Briefen, Rechnungen und Fotos. Schau hinein, bevor du sie in Ablago lädst.
+  vorspann: Grundlagen · Demo-Daten
+  bildtext: Ausprobieren
 demodaten/index.md:
   hero: Rund 580 erfundene Dokumente aus dem Leben der Personas, mit der richtigen Antwort zu jedem einzelnen.
   vorspann: Grundlagen · Demo-Daten
@@ -52,3 +57,8 @@ mitmachen/erster-eindruck.md:
 
 en/ueberblick.md:
   karten: true
+en/demodaten/ausprobieren.md:
+  titel: Demo data to try out
+  hero: Seven invented personas with their letters, invoices and photos. Have a look before you load them into Ablago.
+  vorspann: Basics · Demo data
+  bildtext: Try it out

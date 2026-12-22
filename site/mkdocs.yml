@@ -106,7 +106,8 @@ nav:
       - Browser: anwendungsfaelle/web.md
   - Bedienelemente: elemente/index.md
   - Demo-Daten:
-      - demodaten/index.md
+      - Zum Ausprobieren: demodaten/ausprobieren.md
+      - Der Demo-Satz: demodaten/index.md
       - Format: demodaten/FORMAT.md
       - Blindversuch: demodaten/blindversuch/auswertung.md
   - Mitmachen:
