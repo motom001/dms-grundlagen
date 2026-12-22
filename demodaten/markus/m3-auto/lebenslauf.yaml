@@ -7,6 +7,29 @@ erzaehlung: Markus kauft im März 2022 einen gebrauchten Kombi beim Autohaus Fel
   geringen Mangel, der eine Woche später behoben wird. Der Versicherungsbeitrag sinkt erst und steigt 2025 wegen der Typklasse.
 mappen:
 - typ: basis:organisation
+  schluessel: org_ksk
+  werte:
+    name: Kreissparkasse Ahornfeld
+    art: Bank
+- typ: basis:person
+  schluessel: person_markus
+  werte:
+    vorname: Markus
+    nachname: Winkler
+    beziehung: Familie
+- typ: finanzen:konto
+  schluessel: konto_ksk
+  werte:
+    bank:
+      beispiel: org_ksk
+    art: Girokonto
+    inhaber_verweis:
+      beispiel: person_markus
+    standard_ueberweisung: true
+    iban: DE30 2345 6789 0098 7654 32
+    kontonummer: '9876543'
+    eroeffnet_am: '2003-10-01'
+- typ: basis:organisation
   schluessel: org_zulassung_af
   werte:
     name: Landkreis Ahornfeld – Zulassungsstelle
@@ -172,32 +195,62 @@ mappen:
   schluessel: re_m3_07
   werte:
     von: {beispiel: org_feldmann}
+    rechnungsnummer: WR-2022-0846
     datum: '2022-09-12'
+    betrag: {betrag: 294.7, waehrung: EUR}
+    faellig_am: '2022-09-26'
+    zahlweise: Überweisung
+    konto: {beispiel: konto_ksk}
     betrifft: {beispiel: fahrzeug_kombi}
+    kilometerstand: 61200
 - typ: rechnung_bestellung:rechnung
   schluessel: re_m3_09
   werte:
     von: {beispiel: org_feldmann}
+    rechnungsnummer: WR-2023-0971
     datum: '2023-10-17'
+    betrag: {betrag: 503.3, waehrung: EUR}
+    faellig_am: '2023-10-31'
+    zahlweise: Überweisung
+    konto: {beispiel: konto_ksk}
     betrifft: {beispiel: fahrzeug_kombi}
+    kilometerstand: 74900
 - typ: rechnung_bestellung:rechnung
   schluessel: re_m3_10
   werte:
     von: {beispiel: org_feldmann}
+    rechnungsnummer: WR-2024-0803
     datum: '2024-09-03'
+    betrag: {betrag: 403.0, waehrung: EUR}
+    faellig_am: '2024-09-17'
+    zahlweise: Überweisung
+    konto: {beispiel: konto_ksk}
     betrifft: {beispiel: fahrzeug_kombi}
+    kilometerstand: 82300
 - typ: rechnung_bestellung:rechnung
   schluessel: re_m3_11
   werte:
     von: {beispiel: org_feldmann}
+    rechnungsnummer: WR-2024-1052
     datum: '2024-11-05'
+    betrag: {betrag: 49.0, waehrung: EUR}
+    faellig_am: '2024-11-19'
+    zahlweise: Überweisung
+    konto: {beispiel: konto_ksk}
     betrifft: {beispiel: fahrzeug_kombi}
+    kilometerstand: 84010
 - typ: rechnung_bestellung:rechnung
   schluessel: re_m3_13
   werte:
     von: {beispiel: org_feldmann}
+    rechnungsnummer: WR-2025-0519
     datum: '2025-05-28'
+    betrag: {betrag: 25.7, waehrung: EUR}
+    faellig_am: '2025-06-11'
+    zahlweise: Überweisung
+    konto: {beispiel: konto_ksk}
     betrifft: {beispiel: fahrzeug_kombi}
+    kilometerstand: 92010
 # Eigene Mappe ihres Typs mit Verweis statt Dokument der übergeordneten Mappe (1.12.2026)
 - typ: fahrzeuge:zulassungsbescheinigung
   schluessel: zb_m3_02
