@@ -13,7 +13,7 @@
 Im Demo-Satz: die **Tischlerei Brandt** mit Aufträgen, Lieferanten, Maschinen und Fuhrpark (alles erfunden). Die Dokumente liegen unter [`demodaten/ausgabe/brandt/`](../demodaten/ausgabe/brandt/), die richtige Antwort zu jedem Dokument steht in [`demodaten/brandt/`](../demodaten/brandt/).
 
 <!-- demodaten:anfang -->
-Im Demo-Satz hat diese Persona **67 Dokumente** in 8 Lebensläufen. Erzeugt von `personas/aktualisieren.py`, nicht von Hand ändern.
+Im Demo-Satz hat diese Persona **67 Dokumente** in 9 Lebensläufen. Erzeugt von `personas/aktualisieren.py`, nicht von Hand ändern.
 
 - **[T1 · Einbauküche für eine Kundin – von der Anfrage bis zur Reklamation](../demodaten/brandt/t1-einbaukueche/)** · 10 Dokumente  
   Frau Seidel fragt eine Küche nach Maß an. Die Tischlerei misst auf, schickt ein Angebot, bekommt den Auftrag und stellt den Abschlag. Das Material kommt vom Holzhändler auf Kommission. Nach Montage und Abnahme folgt die Schlussrechnung. Im Sommer verziehen sich zwei Fronten – Reklamation und Austausch unter Gewährleistung.
@@ -31,6 +31,8 @@ Im Demo-Satz hat diese Persona **67 Dokumente** in 8 Lebensläufen. Erzeugt von 
   Für die Betriebsprüfung der Berufsgenossenschaft sucht Frau Brandt Meisterbrief und Handwerkskarte zusammen. Dazu Vorsorgen für Lackierer, Azubi und Feuchtarbeit sowie die HU-Berichte des Firmentransporters.
 - **[T8 · Fuhrpark – Erdgas-Kombi und Kompakttraktor der Tischlerei: Fahrzeugpapiere, HU mit Gasanlagenprüfung, Zweitschrift](../demodaten/brandt/t8-fuhrpark/)** · 11 Dokumente  
   Die Tischlerei fährt seit 2015 einen Kombi mit Erdgasantrieb (Fahrzeugbrief, CoC, Fahrzeugschein). Die HU im Mai 2026 kommt mehr als zwei Monate zu spät; der Prüfer stellt zwei erhebliche Mängel an der Bremse fest, die noch während der Prüfung behoben werden – Ergebnis ohne erkennbare Mängel. Am selben Tag gibt es die Gasanlagenprüfung als eigenes Blatt. Für den Kompakttraktor auf dem Holzplatz fordert Frau Brandt eine Zweitschrift des HU-Berichts an; unter „km-Stand“ stehen dort Betriebsstunden. Der 12-t-Lkw mit Pritsche und Ladekran wurde 2020 als Fahrgestell (CoC unvollständig) gekauft und mit Aufbau einzeln genehmigt; er muss halbjährlich zur Sicherheitsprüfung.
+- **[T9 · Büro: Kostenstellen, Verfahren und eine Auskunft – nur Mappen, keine Dokumente](../demodaten/brandt/t9-buero/)** · 0 Dokumente  
+  Frau Brandt ordnet ihr Büro. Rechnungen sollen Kostenstelle und Sachkonto tragen, für die Betriebsprüfung schreibt sie auf, wie Belege hereinkommen und wer sichert. Eine Kundin fragt, welche Daten die Tischlerei über sie hat.
 <!-- demodaten:ende -->
 
 ## Wie gut Ablago heute zurechtkommt
