@@ -69,7 +69,7 @@ VORSCHAU = {
 
 # Persona auf Englisch: Name und der Satz „Wer:“ (deutsch kommt er von der Persona-Seite).
 PERSONA_EN = {
-    'lena': ('Lena', 'Lena (38) and Tom (40), two children, rented flat. Lena takes care of the paperwork. No IT background.'),
+    'lena': ('Lena', 'Lena Becker (38) and Tom (40) with their son Jonas (16), rented flat. Lena takes care of the paperwork. No IT background.'),
     'jonas': ('Jonas', 'Jonas (16), Lena\'s son, or Tom, who “just wants to have a quick look”. Uses almost only the phone.'),
     'markus': ('Markus', 'Markus (45), good with IT, runs a NAS with Docker. Own house, family, a few vehicles.'),
     'petra': ('Petra', 'Petra (52) and her two brothers look after their mother (81), who lives alone. Three households in different towns.'),

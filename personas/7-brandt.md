@@ -6,7 +6,8 @@
 - **Ziele:** Aufträge, Rechnungen, Lieferanten, Personalakten (streng getrennt), Urlaubsvertretung, Post per E-Mail und Scanner.
 - **Administration:** Der IT-Dienstleister installiert und aktualisiert, die Büroleiterin pflegt Benutzer und Mappentypen.
 - **Braucht:** Anmeldung über Microsoft 365, Zwei-Faktor, Archivmodus, Rechte je Rolle, Postfächer, Vertretung.
-- **Lücke heute:** abgestufte Administratorrechte ([#282](https://github.com/motom001/dms/issues/282)) – seit Kleinbetriebe zum Fokus gehören, ein offener Punkt.
+- **Rechte beim Verwalten:** Der Dienstleister und die Büroleiterin bekommen jeweils nur die Bereiche der Werkbank, die sie brauchen ([Wer darf Ablago verwalten?](https://help.ablago.app/admin/aktuell/verwalten/)).
+- **Lücke heute:** Aufträge mit Angeboten als eigene Klammer und Personalakten als fertiges Paket fehlen noch.
 
 ## Ihr Alltag in Papier
 
@@ -37,7 +38,11 @@ Im Demo-Satz hat diese Persona **67 Dokumente** in 9 Lebensläufen. Erzeugt von 
 
 ## Wie gut Ablago heute zurechtkommt
 
-Im [Blindversuch vom 01.12.2026](../demodaten/blindversuch/auswertung.md) hat Claude den Mappentyp bei dieser Persona zu 70 % richtig bestimmt. Wie Ablago selbst abschneidet, misst der [Prüfstand](../demodaten/README.md) jede Woche; die Berichte liegen unter [`demodaten/berichte/`](../demodaten/berichte/).
+<!-- pruefstand:anfang -->
+Bei **72 %** der Dokumente dieser Persona (48 von 67) steht der richtige Mappentyp als erster Vorschlag da: Ablago 0.355.1 ohne KI-Pakete, gemessen am 21.12.2026 ([Bericht](../demodaten/berichte/2026-12-21T1212.md)). Werbung und Infopost zählen nicht mit.
+<!-- pruefstand:ende -->
+
+Den Wert misst der [Prüfstand](../demodaten/README.md) jede Woche neu. Zum Vergleich: Claude, ein großes KI-Modell, traf im [Blindversuch vom 01.12.2026](../demodaten/blindversuch/auswertung.md) 70 %.
 
 ---
 

@@ -8,7 +8,7 @@
 - **Braucht:** eine Ablage, die am Handy gut geht, einfache Sprache, nur die eigenen Mappen, „Das darfst du nicht sehen – frag Lena“ statt Fehlercode.
 - **Erfolg:** findet allein, was er braucht.
 
-## Ihr Alltag in Papier
+## Sein Alltag in Papier
 
 Im Demo-Satz: **Jonas Becker**, 16, wohnt bei Lena in der Lindenstraße 23 in Ahornfeld (alles erfunden). Die Dokumente liegen unter [`demodaten/ausgabe/jonas/`](../demodaten/ausgabe/jonas/), die richtige Antwort zu jedem Dokument steht in [`demodaten/jonas/`](../demodaten/jonas/).
 
@@ -25,7 +25,11 @@ Im Demo-Satz hat diese Persona **22 Dokumente** in 3 Lebensläufen. Erzeugt von 
 
 ## Wie gut Ablago heute zurechtkommt
 
-Im [Blindversuch vom 01.12.2026](../demodaten/blindversuch/auswertung.md) hat Claude den Mappentyp bei dieser Persona zu 91 % richtig bestimmt. Wie Ablago selbst abschneidet, misst der [Prüfstand](../demodaten/README.md) jede Woche; die Berichte liegen unter [`demodaten/berichte/`](../demodaten/berichte/).
+<!-- pruefstand:anfang -->
+Bei **64 %** der Dokumente dieser Persona (14 von 22) steht der richtige Mappentyp als erster Vorschlag da: Ablago 0.355.1 ohne KI-Pakete, gemessen am 21.12.2026 ([Bericht](../demodaten/berichte/2026-12-21T1212.md)). Werbung und Infopost zählen nicht mit.
+<!-- pruefstand:ende -->
+
+Den Wert misst der [Prüfstand](../demodaten/README.md) jede Woche neu. Zum Vergleich: Claude, ein großes KI-Modell, traf im [Blindversuch vom 01.12.2026](../demodaten/blindversuch/auswertung.md) 91 %.
 
 ---
 

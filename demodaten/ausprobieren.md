@@ -11,7 +11,7 @@ Probiere Ablago mit fertigen Unterlagen aus, bevor du eigene ablegst. Sieben Per
 
 ## Lena { #lena }
 
-Lena (38) und Tom (40), zwei Kinder, Mietwohnung. Lena kümmert sich um den Papierkram. Kein IT-Hintergrund.
+Lena Becker (38) und Tom (40) mit ihrem Sohn Jonas (16), Mietwohnung. Lena kümmert sich um den Papierkram. Kein IT-Hintergrund.
 
 **86 Dokumente** · **87 Mappen** · etwa **4 MB**
 
