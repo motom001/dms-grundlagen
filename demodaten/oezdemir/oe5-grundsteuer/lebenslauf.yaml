@@ -87,7 +87,8 @@ mappen:
   schluessel: imm_haus_a
   werte:
     bezeichnung: Mehrfamilienhaus Ulmenstraße 10
-    art: Eigentum
+    art: Mehrfamilienhaus
+    besitz: Eigentum
     strasse: Ulmenstraße
     hausnummer: '10'
     plz: '34567'

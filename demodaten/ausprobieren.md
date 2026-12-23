@@ -101,7 +101,7 @@ Petra (52) und ihre zwei Brüder kümmern sich um die Mutter (81), die allein le
 
 Angestellt, besitzt zwei kleine Mehrfamilienhäuser mit sechs Wohnungen und einer Photovoltaik-Anlage. Ein Steuerberater macht die Anlage V.
 
-**61 Dokumente** · **62 Mappen** · etwa **4 MB**
+**61 Dokumente** · **61 Mappen** · etwa **4 MB**
 
 <div class="g-vorschau" markdown>
 
@@ -113,7 +113,7 @@ Angestellt, besitzt zwei kleine Mehrfamilienhäuser mit sechs Wohnungen und eine
 
 </div>
 
-**Mappen:** 10 Organisationen, 10 Zählerstände, 9 Rechnungen, 7 Bescheide, 3 Personen, 2 Anträge, 2 Widersprüche und 19 weitere
+**Mappen:** 10 Organisationen, 10 Zählerstände, 9 Rechnungen, 7 Bescheide, 3 Personen, 2 Anträge, 2 Widersprüche und 18 weitere
 
 **Lebensläufe:** Mieterwechsel Wohnung 2 im Haus Ulmenstraße 10 · Nebenkosten Haus A · Zähler · Haus B · Grundsteuer · Haus B: Unterlagen, Zähler und der Transporter · Oldtimer
 
@@ -135,7 +135,7 @@ Grafikdesignerin, Einzelunternehmerin, eine Teilzeitkraft.
 
 </div>
 
-**Mappen:** 29 Rechnungen, 23 Organisationen, 4 Bescheide, 4 Steuerjahre, 4 Verträge, 3 Fahrzeugscheine, 3 Steuernachweise und 23 weitere
+**Mappen:** 29 Rechnungen, 23 Organisationen, 5 Fahrzeugpapiere, 4 Bescheide, 4 Steuerjahre, 4 Verträge, 3 Steuernachweise und 21 weitere
 
 **Lebensläufe:** Kunde Agentur · Eingangsrechnungen · Steuer · Berufshaftpflicht · Papiere, Konten und Vorsorge einer Selbständigen · Ausland, englische Schreiben und E-Rechnungen · Auto
 
@@ -157,7 +157,7 @@ Grafikdesignerin, Einzelunternehmerin, eine Teilzeitkraft.
 
 </div>
 
-**Mappen:** 17 Rechnungen, 12 Organisationen, 12 Lieferscheine, 8 Personen, 6 Hauptuntersuchungen, 5 Arbeitsmedizin, 4 Fahrzeuge und 23 weitere
+**Mappen:** 17 Rechnungen, 12 Organisationen, 12 Lieferscheine, 8 Personen, 6 Hauptuntersuchungen, 5 Fahrzeugpapiere, 5 Arbeitsmedizin und 22 weitere
 
 **Lebensläufe:** Einbauküche für eine Kundin · Holzhändler · Formatkreissäge · Werkzeugbestellung · Arbeitsschutz · Plattenhandel · Betriebspapiere: Meisterbrief, Vorsorgen, Firmentransporter · Fuhrpark · Büro: Kostenstellen, Verfahren und eine Auskunft
 

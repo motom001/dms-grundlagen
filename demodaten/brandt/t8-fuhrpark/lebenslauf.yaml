@@ -72,26 +72,26 @@ mappen:
     erstzulassung: '2020-09-15'
     hu_faellig: '2027-09-30'
 # Eigene Mappe ihres Typs mit Verweis statt Dokument der übergeordneten Mappe (1.12.2026)
-- typ: fahrzeuge:zulassungsbescheinigung
+- typ: fahrzeuge:fahrzeugpapiere
   schluessel: zb_t8_01
   werte:
     fahrzeug: {beispiel: fahrzeug_erdgas}
-    teil: Teil II
+    art: Teil II
 - typ: fahrzeuge:fahrzeugpapiere
   schluessel: fp_t8_02
   werte:
     fahrzeug: {beispiel: fahrzeug_erdgas}
     art: CoC
-- typ: fahrzeuge:zulassungsbescheinigung
+- typ: fahrzeuge:fahrzeugpapiere
   schluessel: zb_t8_03
   werte:
     fahrzeug: {beispiel: fahrzeug_erdgas}
-    teil: Teil I
-- typ: fahrzeuge:zulassungsbescheinigung
+    art: Teil I
+- typ: fahrzeuge:fahrzeugpapiere
   schluessel: zb_t8_04
   werte:
     fahrzeug: {beispiel: fahrzeug_erdgas}
-    teil: Teil I
+    art: Teil I
 - typ: fahrzeuge:hauptuntersuchung
   schluessel: pr_t8_06
   werte:

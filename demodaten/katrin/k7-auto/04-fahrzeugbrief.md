@@ -18,7 +18,7 @@ erwartung:
 hinweise:
 - Teil II, Nummer WV 5512048 (= Feld 16 im Fahrzeugschein). Blieb beim Umzug gleich – die Anschrift darin ist noch Sandmoor.
 - 'Zwei Spalten für Halter: links Katrin Vogt, rechts leer. Beim Verkauf trägt die Zulassungsbehörde den neuen Halter rechts ein.'
-- 'Künftig fahrzeuge:zulassungsbescheinigung, Teil II (registry #279, Abschnitt 2).'
+- 'fahrzeuge:fahrzeugpapiere, Teil II (registry #279, Abschnitt 2).'
 ---
 **Europäische Gemeinschaft · Bundesrepublik Deutschland**
 **Zulassungsbescheinigung Teil II (Fahrzeugbrief)**

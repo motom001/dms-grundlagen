@@ -302,7 +302,8 @@ mappen:
   schluessel: buero_katrin
   werte:
     bezeichnung: Wohnung mit Arbeitszimmer Am Kanal 8
-    art: Miete
+    art: Wohnung
+    besitz: Miete
     strasse: Am Kanal
     hausnummer: '8'
     plz: '12345'

@@ -32,8 +32,8 @@ mappen:
   werte:
     fahrzeug: {beispiel: fahrzeug_oldtimer}
     art: § 23 StVZO (Oldtimer)
-- typ: fahrzeuge:zulassungsbescheinigung
+- typ: fahrzeuge:fahrzeugpapiere
   schluessel: zb_oe7_03
   werte:
     fahrzeug: {beispiel: fahrzeug_oldtimer}
-    teil: Teil I
+    art: Teil I

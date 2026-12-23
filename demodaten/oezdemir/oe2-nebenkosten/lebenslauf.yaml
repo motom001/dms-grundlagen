@@ -21,11 +21,12 @@ mappen:
   werte:
     name: Abfallwirtschaft Ahornfeld
     art: Behörde
-- typ: vermietung:mietobjekt
-  schluessel: haus_a
+- typ: haus:immobilie
+  schluessel: imm_haus_a
   werte:
     bezeichnung: Haus A Ulmenstraße 10
     art: Mehrfamilienhaus
+    besitz: Eigentum
     strasse: Ulmenstraße
     hausnummer: '10'
     plz: '34567'
@@ -36,7 +37,7 @@ mappen:
   schluessel: nk_2024
   werte:
     mietobjekt:
-      beispiel: haus_a
+      beispiel: imm_haus_a
     jahr: '2024'
     von: '2024-01-01'
     bis: '2024-12-31'
@@ -47,7 +48,7 @@ mappen:
   schluessel: nk_2025
   werte:
     mietobjekt:
-      beispiel: haus_a
+      beispiel: imm_haus_a
     jahr: '2025'
     von: '2025-01-01'
     bis: '2025-12-31'
@@ -58,63 +59,63 @@ mappen:
   schluessel: re_oe2_02
   werte:
     datum: '2024-12-02'
-    betrifft: {beispiel: haus_a}
+    betrifft: {beispiel: imm_haus_a}
 - typ: rechnung_bestellung:rechnung
   schluessel: re_oe2_03
   werte:
     datum: '2025-12-01'
-    betrifft: {beispiel: haus_a}
+    betrifft: {beispiel: imm_haus_a}
 - typ: rechnung_bestellung:rechnung
   schluessel: re_oe2_06
   werte:
     von: {beispiel: org_stadtwerke}
     datum: '2025-02-10'
-    betrifft: {beispiel: haus_a}
+    betrifft: {beispiel: imm_haus_a}
 - typ: rechnung_bestellung:rechnung
   schluessel: re_oe2_07
   werte:
     von: {beispiel: org_stadtwerke}
     datum: '2026-02-09'
-    betrifft: {beispiel: haus_a}
+    betrifft: {beispiel: imm_haus_a}
 - typ: rechnung_bestellung:rechnung
   schluessel: re_oe2_08
   werte:
     datum: '2025-04-03'
-    betrifft: {beispiel: haus_a}
+    betrifft: {beispiel: imm_haus_a}
 - typ: rechnung_bestellung:rechnung
   schluessel: re_oe2_09
   werte:
     datum: '2025-07-02'
-    betrifft: {beispiel: haus_a}
+    betrifft: {beispiel: imm_haus_a}
 - typ: rechnung_bestellung:rechnung
   schluessel: re_oe2_10
   werte:
     datum: '2025-10-02'
-    betrifft: {beispiel: haus_a}
+    betrifft: {beispiel: imm_haus_a}
 - typ: rechnung_bestellung:rechnung
   schluessel: re_oe2_11
   werte:
     datum: '2026-01-05'
-    betrifft: {beispiel: haus_a}
+    betrifft: {beispiel: imm_haus_a}
 # Eigene Mappe ihres Typs mit Verweis statt Dokument der übergeordneten Mappe (1.12.2026)
 - typ: aemter:bescheid
   schluessel: bs_oe2_01
   werte:
     art: Grundsteuer
     von: {beispiel: org_stadt}
-    betrifft: {beispiel: haus_a}
+    betrifft: {beispiel: imm_haus_a}
 - typ: aemter:bescheid
   schluessel: bs_oe2_04
   werte:
     art: Gebühren
     von: {beispiel: org_awa}
-    betrifft: {beispiel: haus_a}
+    betrifft: {beispiel: imm_haus_a}
 - typ: aemter:bescheid
   schluessel: bs_oe2_05
   werte:
     art: Gebühren
     von: {beispiel: org_awa}
-    betrifft: {beispiel: haus_a}
+    betrifft: {beispiel: imm_haus_a}
 luecken: []
 testfragen:
 - frage: Wie hoch ist die neue Grundsteuer für die Ulmenstraße?

@@ -41,7 +41,8 @@ mappen:
   schluessel: imm_haus_b
   werte:
     bezeichnung: Mehrfamilienhaus Eschenweg 3
-    art: Eigentum
+    art: Mehrfamilienhaus
+    besitz: Eigentum
     strasse: Eschenweg
     hausnummer: '3'
     plz: '34571'

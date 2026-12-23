@@ -65,8 +65,8 @@ mappen:
   werte:
     fahrzeug: {beispiel: fahrzeug_motorrad}
     art: ABE
-- typ: fahrzeuge:zulassungsbescheinigung
+- typ: fahrzeuge:fahrzeugpapiere
   schluessel: zb_m8_05
   werte:
     fahrzeug: {beispiel: fahrzeug_motorrad}
-    teil: Teil I
+    art: Teil I

@@ -9,7 +9,8 @@ mappen:
   schluessel: imm_haus_a
   werte:
     bezeichnung: Haus A Ulmenstraße 10
-    art: Eigentum
+    art: Mehrfamilienhaus
+    besitz: Eigentum
     strasse: Ulmenstraße
     hausnummer: '10'
     plz: '34567'
@@ -56,24 +57,17 @@ mappen:
     abgelesen_am: '2025-12-31'
     stand: 22489
     einheit: kWh
-- typ: vermietung:mietobjekt
-  schluessel: haus_a
-  werte:
-    bezeichnung: Haus A Ulmenstraße 10
-    art: Mehrfamilienhaus
-    immobilie:
-      beispiel: imm_haus_a
 - typ: vermietung:nebenkostenabrechnung
   schluessel: nk_2024
   werte:
     mietobjekt:
-      beispiel: haus_a
+      beispiel: imm_haus_a
     jahr: '2024'
 - typ: vermietung:nebenkostenabrechnung
   schluessel: nk_2025
   werte:
     mietobjekt:
-      beispiel: haus_a
+      beispiel: imm_haus_a
     jahr: '2025'
 - typ: haus:zaehlerstand
   schluessel: z_gas_2026
