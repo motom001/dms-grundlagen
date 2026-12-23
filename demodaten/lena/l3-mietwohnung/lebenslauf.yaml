@@ -15,7 +15,8 @@ mappen:
   schluessel: wohnung_becker
   werte:
     bezeichnung: Wohnung Lindenstraße 23
-    art: Miete
+    art: Wohnung
+    besitz: Miete
     strasse: Lindenstraße
     hausnummer: '23'
     plz: '34569'

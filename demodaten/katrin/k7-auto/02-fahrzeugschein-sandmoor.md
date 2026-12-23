@@ -84,7 +84,7 @@ erwartung:
       erstzulassung: '2020-03-12'
   kurzfassung: Erster Fahrzeugschein des Vela City 1.0, Kennzeichen SM-KV 207, ausgestellt in Sandmoor am 12.03.2020 (Erstzulassung).
 hinweise:
-- 'Teil I, Anlass Erstzulassung; künftig fahrzeuge:zulassungsbescheinigung (registry #279, Abschnitt 2) mit Nummer SM-K-0-052/20-00631, Kennzeichen SM-KV 207, ausgestellt am 12.03.2020.'
+- 'Teil I, Anlass Erstzulassung; fahrzeuge:fahrzeugpapiere (registry #279, Abschnitt 2) mit Nummer SM-K-0-052/20-00631, Kennzeichen SM-KV 207, ausgestellt am 12.03.2020.'
 - 'ÄLTERE Bescheinigung: wurde durch k7-03 ersetzt. Ihr Kennzeichen und „Nächste HU 03.23“ dürfen das Fahrzeug NICHT aktualisieren, wenn k7-03 schon da ist.'
 ---
 **Zulassungsbescheinigung Teil I** – Raster siehe zb1.

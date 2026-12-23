@@ -15,7 +15,7 @@ erzaehlung: >-
 mappen:
   - typ: haus:immobilie
     schluessel: haus_winkler
-    werte: { bezeichnung: Einfamilienhaus Ahornweg 7, art: Eigentum, strasse: Ahornweg, hausnummer: "7", plz: "34567", ort: Ahornfeld, baujahr: "1998", wohnflaeche: 142 }
+    werte: { bezeichnung: Einfamilienhaus Ahornweg 7, art: Einfamilienhaus, besitz: Eigentum, strasse: Ahornweg, hausnummer: "7", plz: "34567", ort: Ahornfeld, baujahr: "1998", wohnflaeche: 142 }
   - typ: basis:organisation
     schluessel: org_kessler
     werte: { name: Kessler Wärme & Bad GmbH, art: Handwerker, kundennummer: K-20871, telefon: 01234 5671-0, email: kundendienst@kessler-waerme.example, strasse: Industriestraße, hausnummer: "12", plz: "34560", ort: Ahornfeld-Süd }

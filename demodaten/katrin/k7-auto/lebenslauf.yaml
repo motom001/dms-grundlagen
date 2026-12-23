@@ -34,23 +34,23 @@ mappen:
   werte:
     fahrzeug: {beispiel: fahrzeug_city}
     art: CoC
-- typ: fahrzeuge:zulassungsbescheinigung
+- typ: fahrzeuge:fahrzeugpapiere
   schluessel: zb_k7_02
   werte:
     fahrzeug: {beispiel: fahrzeug_city}
-    teil: Teil I
+    art: Teil I
     anlass: Erstzulassung
-- typ: fahrzeuge:zulassungsbescheinigung
+- typ: fahrzeuge:fahrzeugpapiere
   schluessel: zb_k7_03
   werte:
     fahrzeug: {beispiel: fahrzeug_city}
-    teil: Teil I
+    art: Teil I
     anlass: Umzug
-- typ: fahrzeuge:zulassungsbescheinigung
+- typ: fahrzeuge:fahrzeugpapiere
   schluessel: zb_k7_04
   werte:
     fahrzeug: {beispiel: fahrzeug_city}
-    teil: Teil II
+    art: Teil II
 - typ: fahrzeuge:fahrzeugpapiere
   schluessel: fp_k7_05
   werte:

@@ -6,22 +6,25 @@ erzaehlung: Frank Neumann wohnt seit 2016 in Wohnung 2 und kündigt Ende 2024 zu
   in den Badfliesen auf. Im April wird renoviert, ab Mai wohnt Julia Hartmann dort, zu einer höheren Miete. Die Kaution von
   Herrn Neumann wird im Juni abgerechnet, ein Teil bleibt bis zur Betriebskostenabrechnung einbehalten.
 mappen:
-- typ: vermietung:mietobjekt
-  schluessel: haus_a
+- typ: haus:immobilie
+  schluessel: imm_haus_a
   werte:
     bezeichnung: Haus A Ulmenstraße 10
     art: Mehrfamilienhaus
+    besitz: Eigentum
     strasse: Ulmenstraße
     hausnummer: '10'
     plz: '34567'
     ort: Ahornfeld
     baujahr: '1972'
+    wohnflaeche: 210
     einheiten: 3
+    grundsteuer_az: 999.010.0112.0
 - typ: vermietung:wohnung
   schluessel: a_w2
   werte:
     mietobjekt:
-      beispiel: haus_a
+      beispiel: imm_haus_a
     bezeichnung: Wohnung 2
     art: Wohnung
     lage: 1. OG

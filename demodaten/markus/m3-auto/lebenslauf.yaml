@@ -252,11 +252,11 @@ mappen:
     betrifft: {beispiel: fahrzeug_kombi}
     kilometerstand: 92010
 # Eigene Mappe ihres Typs mit Verweis statt Dokument der übergeordneten Mappe (1.12.2026)
-- typ: fahrzeuge:zulassungsbescheinigung
+- typ: fahrzeuge:fahrzeugpapiere
   schluessel: zb_m3_02
   werte:
     fahrzeug: {beispiel: fahrzeug_kombi}
-    teil: Teil I
+    art: Teil I
 - typ: fahrzeuge:gutachten
   schluessel: ga_m3_18
   werte:
@@ -273,11 +273,11 @@ mappen:
     von: {beispiel: org_zulassung_af}
     datum: '2022-03-18'
     betrifft: {beispiel: fahrzeug_kombi}
-- typ: fahrzeuge:zulassungsbescheinigung
+- typ: fahrzeuge:fahrzeugpapiere
   schluessel: zb_m3_21
   werte:
     fahrzeug: {beispiel: anhaenger}
-    teil: Teil I
+    art: Teil I
 - typ: fahrzeuge:gutachten
   schluessel: ga_m3_22
   werte:

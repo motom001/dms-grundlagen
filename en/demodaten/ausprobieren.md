@@ -93,7 +93,7 @@ Petra (52) and her two brothers look after their mother (81), who lives alone. T
 
 Employed, owns two small apartment buildings with six flats and a photovoltaic system. A tax adviser handles the rental income.
 
-**61 documents** · **62 folders** · about **4 MB**
+**61 documents** · **61 folders** · about **4 MB**
 
 <div class="g-vorschau" markdown>
 
@@ -105,7 +105,7 @@ Employed, owns two small apartment buildings with six flats and a photovoltaic s
 
 </div>
 
-**Folders:** 10 organisations, 10 meter readings, 9 invoices, 7 official notices, 3 people, 2 applications, 2 objections and 19 more
+**Folders:** 10 organisations, 10 meter readings, 9 invoices, 7 official notices, 3 people, 2 applications, 2 objections and 18 more
 
 **Life stories:** Change of tenant · Service charges, building A · Meters · Building B · Property tax · Building B: documents, meters and the van · Classic car
 
@@ -125,7 +125,7 @@ Graphic designer, sole trader, one part-time employee.
 
 </div>
 
-**Folders:** 29 invoices, 23 organisations, 4 official notices, 4 tax years, 4 contracts, 3 registration certificates, 3 tax documents and 23 more
+**Folders:** 29 invoices, 23 organisations, 5 vehicle documents, 4 official notices, 4 tax years, 4 contracts, 3 tax documents and 21 more
 
 **Life stories:** Agency customer · Incoming invoices · Tax · Professional liability insurance · Papers, accounts and pension of a self-employed person · Abroad, English letters and e-invoices · Car
 
@@ -145,7 +145,7 @@ Graphic designer, sole trader, one part-time employee.
 
 </div>
 
-**Folders:** 17 invoices, 12 organisations, 12 delivery notes, 8 people, 6 vehicle inspections, 5 occupational health checks, 4 vehicles and 23 more
+**Folders:** 17 invoices, 12 organisations, 12 delivery notes, 8 people, 6 vehicle inspections, 5 vehicle documents, 5 occupational health checks and 22 more
 
 **Life stories:** Fitted kitchen for a customer · Timber merchant · Panel saw · Tool order · Occupational safety · Panel supplier · Company papers · Vehicle fleet · Office
 

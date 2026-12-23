@@ -175,11 +175,12 @@ mappen:
     plz: '34576'
     ort: Eichenau
     land: Deutschland
-- typ: vermietung:mietobjekt
+- typ: haus:immobilie
   schluessel: xcp_mietobjekt_oezdemir_haus_a
   werte:
     bezeichnung: Haus A Ulmenstraße 10
     art: Mehrfamilienhaus
+    besitz: Eigentum
     strasse: Ulmenstraße
     hausnummer: '10'
     plz: '34567'
