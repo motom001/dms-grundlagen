@@ -10,6 +10,7 @@ Bau der Hilfeseite help.ablago.app: die Grundlagen aus diesem Repo, darunter die
 | `zusammenstellen.py` | Grundlagen, Handbücher, Startseite, Suche und Kurzadressen zu einer Seite |
 | `start/` | Startseite, Seite „nicht gefunden“ und Suche über alles |
 | `rahmen/` | gemeinsamer Kopf und Fuß aller Ablago-Seiten; `zusammenstellen.py` setzt ihn in jede Seite, auch in die Handbücher. Geschrieben von [motom001/dms-website](https://github.com/motom001/dms-website) (`werkzeuge/rahmen.py --bereich hilfe`), bitte nur dort ändern |
+| `schriften/` | Source Sans 3 (SIL Open Font License 1.1) und die Überschriften aller Seiten der Hilfe, auch der Handbücher; `zusammenstellen.py` bindet sie ein |
 | `docs-zusatz/` | Aussehen und Logo wie die Handbücher |
 
 Lokal bauen:

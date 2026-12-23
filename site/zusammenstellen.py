@@ -19,6 +19,7 @@ Aufbau wie bisher aus dms (veroeffentlichen.py dort), nur dass Startseite, Suche
 
 Jede Seite, auch die der Handbücher, bekommt den gemeinsamen Kopf und Fuß aller Ablago-Seiten aus site/rahmen/. Diesen
 Ordner schreibt motom001/dms-website (werkzeuge/rahmen.py --bereich hilfe); bitte nur dort ändern.
+Dazu kommen Schrift und Überschriften aus site/schriften/.
 """
 import json
 import re
@@ -36,6 +37,8 @@ KURZADRESSEN = {
 }
 START = Path(__file__).resolve().parent / 'start'
 RAHMEN = Path(__file__).resolve().parent / 'rahmen'
+# Source Sans 3 und die Überschriften, wie auf ablago.app; liegt online unter /schriften/
+SCHRIFTEN = Path(__file__).resolve().parent / 'schriften'
 # Zeile unter dem gemeinsamen Fuß
 ZUSATZ = {
     'de': '<p><a href="https://github.com/motom001/dms/releases">Was ist neu?</a> · '
@@ -87,6 +90,7 @@ def einmal(text: str, stelle: str, neu: str, datei: Path) -> str:
 def rahmen_einsetzen(ausgabe: Path) -> int:
     """Gemeinsamer Kopf und Fuß in jede Seite außer den Umleitungen."""
     shutil.copy(RAHMEN / 'rahmen.css', ausgabe / 'rahmen.css')
+    shutil.copytree(SCHRIFTEN, ausgabe / 'schriften')
     seiten = 0
     for datei in sorted(ausgabe.rglob('*.html')):
         text = datei.read_text(encoding='utf-8')
@@ -106,7 +110,7 @@ def rahmen_einsetzen(ausgabe: Path) -> int:
             andere = 'en' if sprache == 'de' else 'de'
             ziel = sprachziel(datei, ausgabe, text, andere)
             kopf, fuss = (teil(n, sprache, ziel, ziel) for n in ('kopf', 'fuss'))
-        text = einmal(text, '</head>', f'<link rel="stylesheet" href="{hoch}rahmen.css">{MATERIAL_STIL if material else ""}\n</head>', datei)
+        text = einmal(text, '</head>', f'<link rel="stylesheet" href="{hoch}rahmen.css"><link rel="stylesheet" href="{hoch}schriften/schrift.css">{MATERIAL_STIL if material else ""}\n</head>', datei)
         if material:
             text = einmal(text, '<header class="md-header', kopf + '<header class="md-header', datei)
             text = re.sub(r'(<footer class="md-footer">.*?</footer>)', lambda m: m[1] + '\n' + fuss, text, count=1, flags=re.S)
