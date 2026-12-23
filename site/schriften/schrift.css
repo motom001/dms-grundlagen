@@ -1,0 +1,6 @@
+/* Schrift und Überschriften für alle Seiten der Hilfe, auch die der Handbücher: wie auf ablago.app.
+   site/zusammenstellen.py bindet die Datei ein. Die Schrift liegt auf unserem Server, nichts kommt von anderen Anbietern.
+   Die in Ablago eingebaute Hilfe entsteht in motom001/dms und behält die Schrift des Geräts. */
+@font-face{font-family:'Source Sans 3';src:url(source-sans-3.woff2) format('woff2');font-weight:200 900;font-display:swap}
+.md-typeset :is(h1,h2,h3){font-weight:700;letter-spacing:-.01em;color:#163A5B}
+[data-md-color-scheme=slate] .md-typeset :is(h1,h2,h3){color:#B9D3EC}
