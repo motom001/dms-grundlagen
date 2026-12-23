@@ -1,8 +1,8 @@
 # 1 · Einsteiger-Familie – Lena (Kernfokus)
 
-![Lena mit Kind auf dem Arm vor ihrem Haus](grafiken/persona-1-lena.svg)
+![Lena mit ihrem Sohn Jonas vor dem Mietshaus, in dem sie wohnen](grafiken/persona-1-lena.svg)
 
-- **Wer:** Lena (38) und Tom (40), zwei Kinder, Mietwohnung. Lena kümmert sich um den Papierkram. Kein IT-Hintergrund.
+- **Wer:** Lena Becker (38) und Tom (40) mit ihrem Sohn Jonas (16), Mietwohnung. Lena kümmert sich um den Papierkram. Kein IT-Hintergrund.
 - **Ziele:** Belege schnell wiederfinden, keine Fristen verpassen, Tom soll selbst nachschauen können.
 - **Typische Aufgaben:** Post fotografieren und zuordnen, eine Mappe für einen Vertrag anlegen, nach „Waschmaschine“ suchen, an eine Kündigungsfrist erinnern lassen, die Sicherung einschalten.
 - **Stolpersteine:** Fachwörter, zu viele Einstellungen, die Frage „Was muss ich überhaupt einrichten?“, Angst, Daten zu verlieren.
@@ -40,7 +40,11 @@ Im Demo-Satz hat diese Persona **86 Dokumente** in 9 Lebensläufen. Erzeugt von 
 
 ## Wie gut Ablago heute zurechtkommt
 
-Im [Blindversuch vom 01.12.2026](../demodaten/blindversuch/auswertung.md) hat Claude den Mappentyp bei dieser Persona zu 63 % (92 %, wenn Rechnungen in der Vertragsmappe nicht als Fehler zählen) richtig bestimmt. Wie Ablago selbst abschneidet, misst der [Prüfstand](../demodaten/README.md) jede Woche; die Berichte liegen unter [`demodaten/berichte/`](../demodaten/berichte/).
+<!-- pruefstand:anfang -->
+Bei **75 %** der Dokumente dieser Persona (57 von 76) steht der richtige Mappentyp als erster Vorschlag da: Ablago 0.355.1 ohne KI-Pakete, gemessen am 21.12.2026 ([Bericht](../demodaten/berichte/2026-12-21T1212.md)). Werbung und Infopost zählen nicht mit.
+<!-- pruefstand:ende -->
+
+Den Wert misst der [Prüfstand](../demodaten/README.md) jede Woche neu. Zum Vergleich: Claude, ein großes KI-Modell, traf im [Blindversuch vom 01.12.2026](../demodaten/blindversuch/auswertung.md) 63 % (92 %, wenn Rechnungen in der Vertragsmappe nicht als Fehler zählen).
 
 ---
 

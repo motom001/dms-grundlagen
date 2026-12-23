@@ -32,7 +32,11 @@ Im Demo-Satz hat diese Persona **61 Dokumente** in 7 Lebensläufen. Erzeugt von 
 
 ## Wie gut Ablago heute zurechtkommt
 
-Im [Blindversuch vom 01.12.2026](../demodaten/blindversuch/auswertung.md) hat Claude den Mappentyp bei dieser Persona zu 67 % richtig bestimmt. Wie Ablago selbst abschneidet, misst der [Prüfstand](../demodaten/README.md) jede Woche; die Berichte liegen unter [`demodaten/berichte/`](../demodaten/berichte/).
+<!-- pruefstand:anfang -->
+Bei **70 %** der Dokumente dieser Persona (43 von 61) steht der richtige Mappentyp als erster Vorschlag da: Ablago 0.355.1 ohne KI-Pakete, gemessen am 21.12.2026 ([Bericht](../demodaten/berichte/2026-12-21T1212.md)). Werbung und Infopost zählen nicht mit.
+<!-- pruefstand:ende -->
+
+Den Wert misst der [Prüfstand](../demodaten/README.md) jede Woche neu. Zum Vergleich: Claude, ein großes KI-Modell, traf im [Blindversuch vom 01.12.2026](../demodaten/blindversuch/auswertung.md) 67 %.
 
 ---
 

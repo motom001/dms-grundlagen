@@ -6,8 +6,13 @@ Zahl der Dokumente und bewusste Lücken – gelesen aus demodaten/<persona>/*/le
     python3 personas/aktualisieren.py          # schreibt die Seiten
     python3 personas/aktualisieren.py --pruefen  # meldet nur, ob eine Seite veraltet ist (Exit 1)
 
-Nur der Teil zwischen den Markierungen <!-- demodaten:anfang --> und <!-- demodaten:ende --> wird ersetzt.
+Dazu den Abschnitt „Wie gut Ablago heute zurechtkommt“: wie oft Ablago ohne KI-Pakete den richtigen Mappentyp zuerst
+vorschlägt, aus dem neuesten Bericht des Prüfstands (demodaten/berichte/*.json). Der Prüfstand ruft dieses Skript nach
+jedem Lauf selbst auf.
+
+Nur die Teile zwischen den Markierungen <!-- demodaten:… --> und <!-- pruefstand:… --> werden ersetzt.
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -18,6 +23,7 @@ WURZEL = Path(__file__).resolve().parents[1]
 DEMO = WURZEL / 'demodaten'
 SEITEN = WURZEL / 'personas'
 ANFANG, ENDE = '<!-- demodaten:anfang -->', '<!-- demodaten:ende -->'
+PS_ANFANG, PS_ENDE = '<!-- pruefstand:anfang -->', '<!-- pruefstand:ende -->'
 
 # Seite der Persona → Ordner im Demo-Satz
 ORDNER = {
@@ -47,13 +53,37 @@ def zeilen(ordner: str) -> str:
             + '\n'.join(teile) + f'\n{ENDE}')
 
 
+def bericht() -> tuple[Path, dict]:
+    pfad = sorted((DEMO / 'berichte').glob('*.json'))[-1]
+    return pfad, json.loads(pfad.read_text(encoding='utf-8'))
+
+
+def ergebnis(ordner: str, pfad: Path, daten: dict) -> str:
+    richtig = gesamt = 0
+    for e in daten['laeufe']['messen']['ergebnisse']:
+        # Werbung und Infopost haben keinen richtigen Mappentyp und zählen hier nicht mit.
+        if not e['lebenslauf'].startswith(ordner + '/') or not e['erwartet'].get('typId'):
+            continue
+        gesamt += 1
+        richtig += bool(e.get('typen')) and e['typen'][0]['typ'] == e['erwartet']['typ']
+    jahr, monat, tag = daten['erstellt'][:10].split('-')
+    anteil = round(100 * richtig / gesamt)
+    return (f'{PS_ANFANG}\n'
+            f'Bei **{anteil} %** der Dokumente dieser Persona ({richtig} von {gesamt}) steht der richtige Mappentyp als erster '
+            f'Vorschlag da: Ablago {daten["ablago"]["version"]} ohne KI-Pakete, gemessen am {tag}.{monat}.{jahr} '
+            f'([Bericht](../demodaten/berichte/{pfad.stem}.md)). Werbung und Infopost zählen nicht mit.\n{PS_ENDE}')
+
+
 def main() -> int:
     nur_pruefen = '--pruefen' in sys.argv
+    pfad_bericht, daten_bericht = bericht()
     veraltet = []
     for seite, ordner in ORDNER.items():
         pfad = SEITEN / seite
         alt = pfad.read_text(encoding='utf-8')
         neu = re.sub(re.escape(ANFANG) + '.*?' + re.escape(ENDE), lambda _: zeilen(ordner), alt, flags=re.S)
+        neu = re.sub(re.escape(PS_ANFANG) + '.*?' + re.escape(PS_ENDE),
+                     lambda _: ergebnis(ordner, pfad_bericht, daten_bericht), neu, flags=re.S)
         if neu != alt:
             veraltet.append(seite)
             if not nur_pruefen:
