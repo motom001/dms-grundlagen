@@ -11,7 +11,7 @@ Try Ablago with ready-made documents before you file your own. Seven personas br
 
 ## Lena { #lena }
 
-Lena (38) and Tom (40), two children, rented flat. Lena takes care of the paperwork. No IT background.
+Lena Becker (38) and Tom (40) with their son Jonas (16), rented flat. Lena takes care of the paperwork. No IT background.
 
 **86 documents** · **87 folders** · about **4 MB**
 
