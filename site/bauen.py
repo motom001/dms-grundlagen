@@ -32,6 +32,8 @@ KLICKENTWURF = ('.html', '.css', '.js')
 DEMODATEN = ('ausprobieren.md', 'vorschau/*.webp', 'README.md', 'FORMAT.md', 'blindversuch/README.md', 'blindversuch/auswertung.md', 'berichte/*.md')
 SEITEN = WURZEL / 'site' / 'seiten.yml'
 VERWEIS = re.compile(r'(!?\[[^\]]*\]\()([^)\s]+)(\))')
+# Bilder und Verweise als HTML (z. B. Bildreihen mit Breite in anwendungsfaelle/apps.md) – MkDocs lässt sie, wie sie sind.
+VERWEIS_HTML = re.compile(r'(<(?:img|a)\b[^>]*?\b(?:src|href)=")([^"]+)(")')
 
 
 def quellen() -> list[Path]:
@@ -79,7 +81,19 @@ def umschreiben(text: str, quelle: Path, vorhanden: set[Path]) -> str:
         art = 'tree' if pfad.is_dir() else 'blob'
         return f'{vor}{GITHUB}/{art}/main/{rel.as_posix()}{anker}{nach}'
 
-    return VERWEIS.sub(ersetze, text)
+    # Die Seite apps.md liegt später unter /apps/: Relative Adressen im HTML brauchen eine Ebene mehr. Fehlt die Datei,
+    # bricht der Bau ab – MkDocs selbst prüft HTML nicht.
+    hoch = '' if ziel_von(quelle).name == 'index.md' else '../'
+
+    def ersetze_html(m: re.Match) -> str:
+        vor, ziel, nach = m.groups()
+        if re.match(r'^([a-z]+:|#|/)', ziel):
+            return m.group(0)
+        if (ordner / ziel).resolve() not in vorhanden:
+            raise SystemExit(f'{quelle.relative_to(WURZEL)}: „{ziel}“ gibt es nicht auf der Hilfeseite')
+        return f'{vor}{hoch}{ziel}{nach}'
+
+    return VERWEIS_HTML.sub(ersetze_html, VERWEIS.sub(ersetze, text))
 
 
 def karten(text: str) -> str:

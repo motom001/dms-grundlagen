@@ -20,9 +20,9 @@ Unsicher? Dann in [motom001/dms](https://github.com/motom001/dms/issues/new/choo
 
 - **Als User Story:** „Als *Rolle* möchte ich *was*, damit *wozu*.“ Die Vorlagen in motom001/dms geben das vor.
 - **Für wen:** eine oder mehrere [Personas](../personas/README.md), etwa „Einsteiger-Familie“ oder „Vermieter“. Das hilft beim Abwägen, ob etwas Lena einfacher macht oder schwerer.
-- **Bei einem Fehler:** Schritte zum Nachstellen, was du erwartet hast, was stattdessen passiert ist, die Ablago-Version (unter „Über Ablago“ im Menü unter deinem Namen) und die Installationsart. Am einfachsten: *Werkbank → Technik → „Übersicht für GitHub kopieren“*.
+- **Bei einem Fehler:** Schritte zum Nachstellen, was du erwartet hast, was stattdessen passiert ist, die Ablago-Version (unter „Über Ablago“ im Menü unter deinem Namen) und die Installationsart. Am einfachsten: *Werkbank → Systemzustand → Version und Updates → „Übersicht für GitHub kopieren“*.
 - **Bezug zu den Grundlagen,** wenn es passt: die Nummer eines Anwendungsfalls (z. B. W12 oder Fall 7), eines Musters im [Musterkatalog](../grundsaetze/musterkatalog.md) (z. B. C5) oder ein Dokument aus den [Demo-Daten](../demodaten/README.md) (z. B. `l5-06`).
-- **Bildschirmfotos nur mit erfundenen Daten,** etwa aus der Beispiel-Ablage oder den Demo-Daten.
+- **Bildschirmfotos nur mit erfundenen Daten,** etwa aus den Demo-Daten.
 
 ## Was danach passiert
 

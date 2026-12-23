@@ -36,7 +36,7 @@ Ein Befehl startet Ablago samt Datenbank. Danach richtest du es im Browser ein u
     ```
 
 3. **Einrichten:** `http://localhost:8080` öffnen (oder die Adresse deines Geräts), den Code eingeben und dem Assistenten folgen.
-4. **Beispiel-Ablage wählen:** im Assistenten unter *Optionales → Beispiele* **Mit einer Beispiel-Ablage starten**. Dann hast du eine Familie mit Verträgen, Rechnungen, Versicherungen, Fristen und Post.
+4. **Demo-Daten wählen:** im Assistenten im Schritt *Nutzung* **Ja, mit Demo-Daten**. Dann hast du eine Familie mit Verträgen, Rechnungen, Versicherungen, Fristen und Post.
 
 !!! tip "Nur erfundene Daten"
     Willst du Bildschirmfotos teilen, nimm keine echten Dokumente.
@@ -59,8 +59,8 @@ Ein Befehl startet Ablago samt Datenbank. Danach richtest du es im Browser ein u
 
     Was Ablago bei jedem Dokument erkennen sollte, steht neben der Vorlage in `demodaten/lena/`.
 
-??? info "Beispiel-Ablage später dazunehmen"
-    Unter *Werkbank → Ablage aufbauen → Beispiel-Ablage* ([so geht es](https://help.ablago.app/admin/aktuell/beispielablage/)).
+??? info "Demo-Daten später dazunehmen"
+    Unter *Werkbank → Ablage aufbauen → Demo-Daten* ([so geht es](https://help.ablago.app/admin/aktuell/demodaten/)).
 
 ??? info "Aufräumen"
     ```sh
@@ -108,7 +108,7 @@ b) Wie willst du einsteigen?
    A) Look & Feel zuerst: Ablago starten, einrichten, ausprobieren.
    B) Lasttest zuerst: Er läuft 40–80 Minuten von allein und misst mein Gerät. Danach kommt Look & Feel.
    Sag dazu, dass der Lasttest dem Projekt sehr hilft, weil Messungen von weiteren Geräten fehlen.
-c) Hast du eigene Testdokumente? Wenn nicht: Im Einrichtungsassistenten unter „Optionales → Beispiele“ die Beispiel-Ablage wählen (später: Werkbank → Ablage aufbauen → Beispiel-Ablage). Keine echten persönlichen Dokumente, wenn ich Bildschirmfotos teilen will.
+c) Hast du eigene Testdokumente? Wenn nicht: Im Einrichtungsassistenten im Schritt „Nutzung“ die Demo-Daten wählen (später: Werkbank → Ablage aufbauen → Demo-Daten). Keine echten persönlichen Dokumente, wenn ich Bildschirmfotos teilen will.
 Gib mir dann den passenden Startbefehl aus der Anleitung (Look & Feel: Image dms-komplett mit Tag :main oder :stabil; Lasttest: ABLAGO_LASTTEST=gross in einem eigenen Container).
 
 SCHRITT 2 – MITHÖREN
