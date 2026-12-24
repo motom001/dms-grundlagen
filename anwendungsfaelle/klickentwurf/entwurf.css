@@ -411,18 +411,12 @@ body.tippstellen .app [data-act]:not(.dimmer) { outline: 2px dashed var(--akzent
 .vorschlag-kasten { background: #fff; border: 1.5px dashed #E0A84A; border-radius: 14px; padding: 12px 14px; margin: 12px 0; display: flex; flex-direction: column; gap: 6px; }
 .vorschlag-kasten b { font-size: 17px; }
 .vorschlag-kasten > span:not(.vorschlag-tag) { font-size: 13px; color: #4B5563; line-height: 1.35; }
-.vorschlag-kasten .zwei { margin-top: 4px; }
+.vorschlag-kasten .zwei, .frist-kasten .zwei { margin-top: 4px; }
+.frist-kasten { background: var(--akzent-hell); border-radius: 14px; padding: 12px 14px; margin: 12px 0; display: flex; flex-direction: column; gap: 6px; }
+.frist-kasten b { font-size: 17px; }
+.frist-kasten > span { font-size: 13px; color: #4B5563; }
 .typ-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip.an { background: var(--ton); color: #fff; border-color: var(--ton); }
-.jetzt-dran { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 12px; background: #fff; border: 1.5px dashed #E0A84A; border-radius: 14px; padding: 12px 14px; position: relative; }
-.jetzt-dran .vorschlag-tag { position: absolute; top: -9px; left: 12px; }
-.jetzt-text { flex: 1; display: flex; flex-direction: column; gap: 2px; }
-.jetzt-text b { font-size: 16px; }
-.jetzt-text span { font-size: 13px; color: var(--grau); }
-.jetzt-los { display: flex; align-items: center; color: var(--ton); font-weight: 600; }
-.reihe-zahl { color: var(--grau); font-size: 15px; padding-right: 6px; }
-.reihe-vorschau { width: 52%; margin: 0 auto 4px; }
-.reihe-vorschau .blatt-papier { font-size: 7px; }
 .ios-dialog { display: flex; flex-direction: column; text-align: center; }
 .ios-dialog > b { padding: 18px 16px 4px; font-size: 17px; }
 .ios-dialog > span { padding: 0 16px 16px; font-size: 13px; color: #333; line-height: 1.35; }

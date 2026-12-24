@@ -143,7 +143,6 @@
       ${suchfeld(false)}
       <p class="tipp">${esc(t('start.tipp'))}</p>
       <button class="knopf haupt gross" data-act="kamera">${sym('kamera')}${esc(t('start.fotografieren'))}</button>
-      ${vorschlag() && post.length && !Z.offline ? `<button class="jetzt-dran" data-act="reihe">${tag()}<span class="jetzt-text"><b>${esc(t('jetzt.titel'))}</b><span>${esc(t(post.length === 1 ? 'jetzt.text1' : 'jetzt.text', { n: post.length }))}</span></span><span class="jetzt-los">${esc(t('jetzt.los'))}${sym('rechts')}</span></button>` : ''}
       ${Z.d.wartet.length ? `<div class="abschnitt"><h2>${esc(t('start.wartet'))}</h2><span class="zahl">${Z.d.wartet.length}</span></div>
       <div class="gruppe">${Z.d.wartet.map((p) => zeile({ act: 'toast', arg: 'erfasst.wartetText', symbol: sym('uhr'), titel: esc(L(p.titel)), unter: esc(t('start.wartetText')), rechts: '' })).join('')}</div>` : ''}
       <div class="abschnitt"><h2>${esc(t('start.neuePost'))}</h2><span class="zahl">${post.length || ''}</span></div>
@@ -322,7 +321,7 @@
     } else if (k.phase === 'pruefung') {
       tafel = `<div class="kam-tafel"><b>${esc(t('kamera.unscharf', { n: k.seiten + 1 }))}</b><span>${esc(t('kamera.unscharfText'))}</span><div><button class="knopf hell" data-act="nochMal">${esc(t('kamera.nochMal'))}</button><button class="knopf hell-neben" data-act="trotzdem">${esc(t('kamera.trotzdem'))}</button></div></div>`;
     } else if (k.phase === 'falz') {
-      tafel = `<div class="kam-tafel">${tag()}<b>${esc(t('falz.titel'))}</b><span>${esc(t('falz.text'))}</span></div>`;
+      tafel = `<div class="kam-tafel"><b>${esc(t('falz.titel'))}</b><span>${esc(t('falz.text'))}</span></div>`;
     }
     const bereitet = k.info.some((x) => !x.fertig);
     return `<div class="kam ${k.blitz ? 'blitz' : ''}">
@@ -354,12 +353,13 @@
     const kopf = Z.offline
       ? `<div class="haken-gross ruhig-sym">${sym('uhr')}</div><h1 class="mitte">${esc(t('erfasst.wartet'))}</h1><p class="mitte grau">${esc(seitenText(p.seiten))}</p><p class="fuss mitte-block">${esc(t('erfasst.wartetText'))}</p>`
       : `<div class="haken-gross">${sym('haken')}</div><h1 class="mitte">${esc(t('erfasst.titel'))}</h1><p class="mitte grau">${esc(t('erfasst.unter', { seiten: seitenText(p.seiten) }))}</p>`;
-    // Vorschlag: gleich sagen, was es ist (Mappentyp), und erst bei einer Frist nach Mitteilungen fragen
+    // Vorschlag (noch nicht beschlossen): gleich sagen, was es ist (Mappentyp).
+    // Fest: erst wenn Ablago eine Frist findet, fragt die App, ob sie erinnern darf (Erlaubnis für Mitteilungen).
     const typen = [['leistung', { de: 'Bescheid vom Amt', en: 'Notice from an authority' }], ['rechnung', { de: 'Rechnung', en: 'Invoice' }], ['vertrag', { de: 'Vertrag', en: 'Contract' }]];
     const wasIst = vorschlag() && !Z.offline ? `<div class="vorschlag-kasten">${tag()}<b>${esc(t('typ.frage'))}</b>
       <div class="typ-chips">${typen.map(([k, n]) => `<button class="chip ${Z.typ === k ? 'an' : ''}" data-act="typWahl" data-arg="${k}">${esc(L(n))}</button>`).join('')}<button class="chip ${Z.typ === 'anders' ? 'an' : ''}" data-act="typWahl" data-arg="anders">${esc(t('typ.anders'))}</button></div>
       <span>${esc(Z.typ ? (Z.typ === 'anders' ? t('typ.andersText') : t('typ.gewaehlt')) : t('typ.text'))}</span></div>` : '';
-    const erinnern = vorschlag() && !Z.offline && p.frist && !Z.erinnernGefragt ? `<div class="vorschlag-kasten">${tag()}<b>${esc(t('erinnern.titel', { frist: L(p.frist) }))}</b><span>${esc(t('erinnern.text'))}</span>
+    const erinnern = !Z.offline && p.frist && !Z.erinnernGefragt ? `<div class="frist-kasten"><b>${esc(t('erinnern.titel', { frist: L(p.frist) }))}</b><span>${esc(t('erinnern.text'))}</span>
       <div class="zwei"><button class="knopf neben" data-act="erinnernNein">${esc(t('erinnern.nein'))}</button><button class="knopf haupt" data-act="erinnernJa">${esc(t('erinnern.ja'))}</button></div></div>` : '';
     return `<div class="seite-inhalt erfasst">${kopf}
       <div class="erfasst-seiten">${Array.from({ length: p.seiten }, () => `<span class="mini-gross"><i></i><i></i><i></i><i></i></span>`).join('')}</div>
@@ -367,23 +367,6 @@
       <div class="unten-knoepfe"><button class="knopf haupt gross" data-act="tab" data-arg="start">${esc(t('fertig'))}</button>
       ${Z.offline ? '' : `<button class="knopf neben gross" data-act="zuordnen" data-arg="scan">${esc(t('erfasst.zuordnen'))}</button>`}
       <button class="link mitte" data-act="kamera">${esc(t('erfasst.nochEine'))}</button></div></div>`;
-  };
-
-  // Der Reihe nach zuordnen (Vorschlag): ein Brief nach dem anderen, Ablagos Vorschlag mit einem Tipp
-  B.reihe = ({ i }) => {
-    const ids = Z.reihe || [];
-    const p = Z.d.post.find((x) => x.id === ids[i]);
-    if (!p) {
-      return `<div class="seite-inhalt erfasst"><div class="haken-gross">${sym('haken')}</div><h1 class="mitte">${esc(t('reihe.fertig'))}</h1><p class="mitte grau">${esc(t('reihe.fertigText'))}</p>
-        <div class="unten-knoepfe"><button class="knopf haupt gross" data-act="tab" data-arg="start">${esc(t('fertig'))}</button></div></div>`;
-    }
-    return `${kopfZurueck(t('tab.start'), `<span class="reihe-zahl">${esc(t('reihe.von', { i: i + 1, n: ids.length }))}</span>`)}
-      <div class="seite-inhalt">${tag()}<div class="mappe-kopf"><span class="mappe-typ">${esc(p.absender)}</span><h1>${esc(L(p.titel))}</h1></div>
-      <div class="reihe-vorschau">${seite({ ...p, datum: '' })}</div>
-      <div class="abschnitt klein"><h3>${esc(t('zuordnen.vorschlag'))}</h3></div>
-      <button class="knopf haupt gross" data-act="reiheOk" data-arg="${p.id}">${esc(t('zuordnen.knopf', { mappe: L(mappe(p.vorschlag).titel) }))}</button>
-      <p class="fuss">${esc(t('zuordnen.passt', { grund: p.grund }))}</p>
-      <div class="zwei"><button class="knopf neben" data-act="zuordnen" data-arg="${p.id}">${esc(t('reihe.andere'))}</button><button class="knopf neben" data-act="reiheWeiter">${esc(t('reihe.spaeter'))}</button></div></div>`;
   };
 
   // Erster Start: mit dem eigenen Ablago verbinden (wie die iPhone-App 0.1.0)
@@ -417,7 +400,6 @@
         <div class="gruppe"><div class="zeile">${miniSeite()}<span class="zeile-text"><span class="zeile-titel">${esc(qu.datei)}</span><span class="zeile-unter">${esc(t('anablago.dokument', { quelle: app }))}</span></span></div></div>
         <p class="fuss">${esc(t('anablago.unveraendert'))}</p>
         ${Z.offline ? `<p class="fuss">${sym('uhr')} ${esc(t('anablago.ohneNetz'))}</p>` : ''}
-        ${vorschlag() ? `<div class="vorschlag-kasten">${tag()}<b>${esc(t('anablago.typ'))}</b><span>${esc(t('anablago.typText', { mappe: L(mappe(p.vorschlag).titel) }))}</span></div>` : ''}
         <button class="knopf haupt gross" data-act="ablegen" data-arg="${q}">${esc(t('anablago.ablegen'))}</button></div>`;
     } else if (phase === 'abgelegt') {
       ueber = `<div class="dimmer"></div><div class="karte-mitte"><div class="haken-gross klein ${Z.offline ? 'ruhig-sym' : ''}">${sym(Z.offline ? 'uhr' : 'haken')}</div><b>${esc(Z.offline ? t('erfasst.wartet') : t('erfasst.titel'))}</b><span>${esc(Z.offline ? t('start.wartetText') : L(qu.post.betreff))}</span>
@@ -578,7 +560,7 @@
   const nachher = (ms, f) => setTimeout(f, ms); // läuft auch nach dem Verlassen der Kamera weiter (Aufbereiten)
   function kamStart() {
     kamStopp();
-    Z.kam = { seiten: 0, info: [], phase: 'suchen', licht: false, dunkel: false, nochmal: false, falzGezeigt: false };
+    Z.kam = { seiten: 0, info: [], phase: 'suchen', licht: false, dunkel: false, nochmal: false };
     Z.typ = null;
     Z.stapel.push({ s: 'kamera' });
     kamNaechste();
@@ -610,8 +592,8 @@
         k.phase = 'naeher';
         zeichnen();
         spaeter(1100, () => {
-          if (vorschlag() && !k.falzGezeigt) {
-            k.falzGezeigt = true;
+          if (!Z.falzGezeigt) {
+            Z.falzGezeigt = true; // nur beim ersten Brief
             k.phase = 'falz';
             zeichnen();
             spaeter(2400, halten);
@@ -809,22 +791,6 @@
       Z.blatt = null;
       toast(ja === '1' ? t('erinnern.ok') : t('erinnern.ohne'));
     },
-    reihe: () => {
-      Z.reihe = Z.d.post.map((p) => p.id);
-      geh({ s: 'reihe', i: 0 });
-    },
-    reiheOk: (id) => {
-      const p = Z.d.post.find((x) => x.id === id);
-      const name = L(mappe(p.vorschlag).titel);
-      zuordnen(id, p.vorschlag);
-      AKTIONEN.reiheWeiter();
-      toast(t('zuordnen.toast', { mappe: name }));
-    },
-    reiheWeiter: () => {
-      const e = oben();
-      Z.stapel[Z.stapel.length - 1] = { s: 'reihe', i: e.i + 1 };
-      zeichnen();
-    },
     verbinden: () => {
       const a = document.getElementById('adresse');
       if (a && !a.value.trim()) a.value = 'ablago.example';
@@ -885,7 +851,6 @@
       Z.blatt = null;
       const e = oben();
       if (e.s === 'post' || e.s === 'erfasst') Z.stapel[Z.stapel.length - 1] = { s: 'mappe', id: mid };
-      if (e.s === 'reihe') Z.stapel[Z.stapel.length - 1] = { s: 'reihe', i: e.i + 1 };
       toast(t(w === '_neu' ? 'zuordnen.neuToast' : 'zuordnen.toast', { mappe: name }));
     },
     nurErledigt: (id) => {
@@ -1106,7 +1071,7 @@
         ${knopf('ablauf', '2', t('rahmen.ablauf2'))}${knopf('ablauf', '3', t('rahmen.ablauf3'))}</div>
       <h3>${esc(t('rahmen.zustand'))}</h3><div class="r-reihe r-lage">${['ok', 'kein', 'ablago'].map((n) => knopf('netz', n, t('rahmen.netz.' + n), Z.netz === n)).join('')}</div><div class="r-spalte r-abstand">${schalter('mitTiteln', t('rahmen.titelInMitteilung'), Z.mitTiteln)}${schalter('tippstellen', t('rahmen.tippstellen'), document.body.classList.contains('tippstellen'))}</div>
       <h3>${esc(t('vorschlag.rahmen'))}</h3><div class="r-spalte r-vorschlaege">${schalter('vorschlaege', t('vorschlag.zeigen'), Z.vorschlaege)}<p>${esc(t('vorschlag.erklaerung'))}</p>
-        ${Z.vorschlaege ? `<ol>${[1, 2, 3, 4, 5].map((i) => `<li><button data-act="vorschlagZeigen" data-arg="${i}">${esc(t('vorschlag.v' + i))}</button></li>`).join('')}</ol>` : ''}</div>
+        ${Z.vorschlaege ? `<ol><li><button data-act="vorschlagZeigen" data-arg="1">${esc(t('vorschlag.v1'))}</button></li></ol>` : ''}</div>
       <div class="r-reihe">${knopf('neu', '', t('rahmen.neu'))}${knopf('testZeigen', '', t('rahmen.test'))}</div>
       <div class="r-test ${Z.testOffen ? 'offen' : ''}"><h3>${esc(t('test.titel'))}</h3><p>${esc(t('test.einleitung'))}</p><ol>${[0, 1, 2, 3, 4, 5].map((i) => `<li>${esc(t('test.a' + i))}</li>`).join('')}</ol><p>${esc(t('test.ende'))}</p></div>`;
     document.documentElement.lang = Z.sprache;
@@ -1166,17 +1131,11 @@
       zeichnen();
     },
     // Springt zu der Stelle, an der ein Vorschlag zu sehen ist
-    vorschlagZeigen: (i) => {
+    vorschlagZeigen: () => {
       Z.vorschlaege = true;
       if (Z.offline) RAHMEN.netz('ok');
-      if (['1', '2', '3'].includes(i)) {
-        RAHMEN.ablauf('1');
-        kamStart();
-      } else if (i === '4') {
-        RAHMEN.ablauf('1');
-      } else if (i === '5') {
-        RAHMEN.ablauf('1-mail');
-      }
+      RAHMEN.ablauf('1');
+      kamStart();
       document.body.classList.remove('menue-offen');
     },
     mitTiteln: () => {
