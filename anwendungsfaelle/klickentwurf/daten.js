@@ -186,6 +186,9 @@ window.DATEN = {
     },
   ],
 
+  // Post, die auf dem iPhone auf eine Verbindung wartet
+  wartet: [],
+
   // Der Brief, den Lena im Ablauf 1 fotografiert (zwei Seiten)
   scan: {
     id: 'scan', titel: { de: 'Familienkasse – Kindergeld 2027', en: 'Familienkasse – child benefit 2027' }, seiten: 2,
