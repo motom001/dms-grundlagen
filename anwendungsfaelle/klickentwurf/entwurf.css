@@ -264,9 +264,13 @@ body.tippstellen .app [data-act]:not(.dimmer) { outline: 2px dashed var(--akzent
 .kam-papier.erkannt .blatt-papier { outline: 3px solid var(--akzent); outline-offset: 2px; }
 .kam-zustand { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); background: rgba(0, 0, 0, .55); border-radius: 14px; padding: 7px 14px; font-size: 14px; white-space: nowrap; }
 .kam-offline { position: absolute; top: 12px; left: 16px; right: 16px; background: rgba(0, 0, 0, .6); border-radius: 12px; padding: 8px 12px; font-size: 13px; display: flex; gap: 8px; }
-.kam-licht { position: absolute; left: 18px; right: 18px; bottom: 18px; background: rgba(20, 20, 20, .78); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; text-align: center; }
-.kam-licht div { display: flex; gap: 8px; }
-.kam-licht .knopf { flex: 1; font-size: 15px; }
+.kam-tafel { position: absolute; left: 18px; right: 18px; bottom: 18px; background: rgba(20, 20, 20, .8); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; text-align: center; align-items: center; }
+.kam-tafel b { font-size: 17px; }
+.kam-tafel > span:not(.vorschlag-tag) { font-size: 14px; color: #ddd; line-height: 1.35; }
+.kam-tafel div { display: flex; gap: 8px; align-self: stretch; margin-top: 4px; }
+.kam-tafel .knopf { flex: 1; font-size: 15px; }
+.kam-papier.fern { transform: rotate(-6deg) scale(.72) translateY(-4%); }
+.kam-thumb { position: relative; display: grid; place-items: center; }
 .kam-modi { display: flex; justify-content: center; gap: 8px; padding: 12px; font-size: 14px; }
 .kam-modi span { padding: 4px 12px; border-radius: 12px; color: #ccc; }
 .kam-modi span.an { background: #fff; color: #000; font-weight: 600; }
@@ -371,3 +375,65 @@ body.tippstellen .app [data-act]:not(.dimmer) { outline: 2px dashed var(--akzent
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Stand App 0.1.0 und eigene Kamera ---------- */
+.dreht { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(31, 78, 121, .25); border-top-color: var(--ton); border-radius: 50%; animation: dreh .9s linear infinite; }
+.kam .dreht { border-color: rgba(0, 0, 0, .15); border-top-color: var(--akzent); }
+@keyframes dreh { to { transform: rotate(360deg); } }
+.seiten-kopf { padding: 8px 14px 4px; }
+.seiten-kopf .link { white-space: nowrap; display: flex; align-items: center; gap: 2px; font-weight: 500; }
+.seiten-kopf .link .sym { width: 20px; height: 20px; }
+.seiten-raster { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.seiten-kachel { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.seiten-bild { display: block; width: 100%; transition: transform .2s; }
+.seiten-bild .blatt-papier { font-size: 6px; }
+.seiten-nr { font-size: 13px; color: var(--grau); text-align: center; }
+.seiten-nr em { color: #9A5B05; font-style: normal; font-weight: 600; }
+.seite-gross { width: 62%; margin: 6px auto 16px; transition: transform .2s; }
+.seite-gross .blatt-papier { font-size: 7px; }
+.app:has(.seiten-kopf) .inhalt { display: flex; flex-direction: column; }
+.app:has(.seiten-kopf) .seite-inhalt { flex: 1; }
+.ruhig-sym { background: var(--akzent-hell); color: #8A5A0B; }
+.mitte-block { justify-content: center; text-align: center; }
+.willkommen { display: flex; flex-direction: column; gap: 6px; padding-top: 30px; }
+.willkommen h1 { font-size: 28px; margin: 6px 0 0; }
+.willkommen-logo svg { width: 76px; height: 76px; display: block; margin: 0 auto 6px; }
+.willkommen .gruppe { margin-top: 16px; }
+.eingabe input { border: 0; font: inherit; font-size: 17px; outline: none; background: none; padding: 2px 0; }
+.mit-abstand { margin-top: 4px; }
+.code-gross { font-size: 44px; font-weight: 700; letter-spacing: .08em; text-align: center; margin: 18px 0; color: var(--ton); font-variant-numeric: tabular-nums; }
+.schritte { background: #fff; border-radius: 14px; padding: 14px 14px 14px 34px; margin: 0 0 10px; line-height: 1.5; }
+.warten { display: flex; gap: 10px; align-items: center; justify-content: center; color: var(--grau); font-size: 14px; margin: 6px 0 14px; }
+
+/* ---------- Vorschläge (noch nicht beschlossen) ---------- */
+.vorschlag-tag { display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #7A4A00; background: #FFE2AE; border: 1px dashed #C98A1B; border-radius: 6px; padding: 1px 6px; }
+.kam-tafel .vorschlag-tag { align-self: center; }
+.vorschlag-kasten { background: #fff; border: 1.5px dashed #E0A84A; border-radius: 14px; padding: 12px 14px; margin: 12px 0; display: flex; flex-direction: column; gap: 6px; }
+.vorschlag-kasten b { font-size: 17px; }
+.vorschlag-kasten > span:not(.vorschlag-tag) { font-size: 13px; color: #4B5563; line-height: 1.35; }
+.vorschlag-kasten .zwei { margin-top: 4px; }
+.typ-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip.an { background: var(--ton); color: #fff; border-color: var(--ton); }
+.jetzt-dran { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 12px; background: #fff; border: 1.5px dashed #E0A84A; border-radius: 14px; padding: 12px 14px; position: relative; }
+.jetzt-dran .vorschlag-tag { position: absolute; top: -9px; left: 12px; }
+.jetzt-text { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.jetzt-text b { font-size: 16px; }
+.jetzt-text span { font-size: 13px; color: var(--grau); }
+.jetzt-los { display: flex; align-items: center; color: var(--ton); font-weight: 600; }
+.reihe-zahl { color: var(--grau); font-size: 15px; padding-right: 6px; }
+.reihe-vorschau { width: 52%; margin: 0 auto 4px; }
+.reihe-vorschau .blatt-papier { font-size: 7px; }
+.ios-dialog { display: flex; flex-direction: column; text-align: center; }
+.ios-dialog > b { padding: 18px 16px 4px; font-size: 17px; }
+.ios-dialog > span { padding: 0 16px 16px; font-size: 13px; color: #333; line-height: 1.35; }
+.ios-dialog-knoepfe { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #ccc; }
+.ios-dialog-knoepfe button { padding: 12px; text-align: center; color: #0A60D0; font-size: 17px; }
+.ios-dialog-knoepfe button + button { border-left: 1px solid #ccc; }
+.blatt-erlauben { top: 50%; bottom: auto; left: 50%; right: auto; transform: translate(-50%, -50%); width: 270px; border-radius: 14px; background: rgba(246, 246, 248, .98); animation: none; }
+.blatt-seite { top: 120px; }
+.r-lage button { font-size: 13px; padding: 7px 10px !important; }
+.r-abstand { margin-top: 10px; }
+.r-vorschlaege p { margin: 4px 0; color: var(--grau); font-size: 13px; line-height: 1.35; }
+.r-vorschlaege ol { margin: 4px 0 0; padding-left: 20px; }
+.r-vorschlaege li { margin-bottom: 4px; }
+.r-vorschlaege li button { color: var(--ton); text-decoration: underline; text-align: left; }

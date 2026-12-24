@@ -20,7 +20,9 @@
       tab: 'start',
       blatt: null, // Blatt über dem Bildschirm: zuordnen, weitergeben, spaeter, notiz
       toast: null,
-      offline: false,
+      offline: false, // ohne Verbindung (Z.netz sagt, warum)
+      netz: 'ok', // ok, kein (kein Netz), ablago (Netz da, Ablago antwortet nicht)
+      vorschlaege: false, // Vorschläge zur Führung zeigen, noch nicht beschlossen
       favsOffline: false,
       faceOk: false,
       mitTiteln: false,
@@ -87,7 +89,10 @@
   // ---------- Bausteine ----------
   const kopfZurueck = (titel, rechts = '') => `
     <div class="nav"><button class="nav-zurueck" data-act="zurueck">${sym('links')}<span>${esc(titel)}</span></button><span class="nav-rechts">${rechts}</span></div>`;
-  const plakette = () => (Z.offline ? `<div class="plakette">${sym('offline')}${esc(t('offline.plakette'))}</div>` : '');
+  const plakette = () => (Z.offline ? `<div class="plakette">${sym('offline')}${esc(t(Z.netz === 'ablago' ? 'offline.ablago' : 'offline.plakette'))}</div>` : '');
+  // Kennzeichen für Vorschläge zur Führung, die noch nicht beschlossen sind
+  const tag = () => `<span class="vorschlag-tag">${esc(t('vorschlag.tag'))}</span>`;
+  const vorschlag = () => Z.vorschlaege;
   function suchfeld(aktiv) {
     if (!aktiv) {
       return `<button class="suchfeld" data-act="tab" data-arg="suche">${sym('suche')}<span>${esc(t('suchfeld'))}</span><span class="suchfeld-rechts">${sym('code')}${sym('mikro')}</span></button>`;
@@ -138,6 +143,9 @@
       ${suchfeld(false)}
       <p class="tipp">${esc(t('start.tipp'))}</p>
       <button class="knopf haupt gross" data-act="kamera">${sym('kamera')}${esc(t('start.fotografieren'))}</button>
+      ${vorschlag() && post.length && !Z.offline ? `<button class="jetzt-dran" data-act="reihe">${tag()}<span class="jetzt-text"><b>${esc(t('jetzt.titel'))}</b><span>${esc(t(post.length === 1 ? 'jetzt.text1' : 'jetzt.text', { n: post.length }))}</span></span><span class="jetzt-los">${esc(t('jetzt.los'))}${sym('rechts')}</span></button>` : ''}
+      ${Z.d.wartet.length ? `<div class="abschnitt"><h2>${esc(t('start.wartet'))}</h2><span class="zahl">${Z.d.wartet.length}</span></div>
+      <div class="gruppe">${Z.d.wartet.map((p) => zeile({ act: 'toast', arg: 'erfasst.wartetText', symbol: sym('uhr'), titel: esc(L(p.titel)), unter: esc(t('start.wartetText')), rechts: '' })).join('')}</div>` : ''}
       <div class="abschnitt"><h2>${esc(t('start.neuePost'))}</h2><span class="zahl">${post.length || ''}</span></div>
       <div class="gruppe">${post.length ? post.map((p) => zeile({ act: 'post', arg: p.id, symbol: sym('post'), titel: esc(L(p.titel)), unter: `${esc(wann(p.wann))} · ${esc(seitenText(p.seiten))}${p.wartet && Z.offline ? ' · ' + esc(t('post.wartet')) : ''}` })).join('') : `<p class="leer">${esc(t('start.allesZugeordnet'))}</p>`}</div>
       <div class="abschnitt"><h2>${esc(t('start.baldFaellig'))}</h2></div>
@@ -187,13 +195,13 @@
     }
     const { mappen, doks } = suchen(Z.q);
     if (!mappen.length && !doks.length) {
-      return `<div class="leer-gross"><b>${esc(t('suche.nichts', { q: Z.q }))}</b><span>${esc(Z.offline ? t('offline.sucheHinweis') : t('suche.nichtsTipp'))}</span></div>`;
+      return `<div class="leer-gross"><b>${esc(t('suche.nichts', { q: Z.q }))}</b><span>${esc(Z.offline ? t(Z.netz === 'ablago' ? 'offline.sucheHinweisAblago' : 'offline.sucheHinweis') : t('suche.nichtsTipp'))}</span></div>`;
     }
     return `${mappen.length ? `<div class="abschnitt klein"><h3>${esc(t('suche.mappen'))}</h3></div><div class="gruppe">${mappen.map((m) => zeile({ act: 'mappe', arg: m.id, symbol: sym(m.org ? 'org' : 'mappe'), titel: esc(m.titel), unter: esc(m.unter) })).join('')}</div>` : ''}
       ${doks.length ? `<div class="abschnitt klein"><h3>${esc(t('suche.dokumente'))}</h3></div><div class="gruppe">${doks.map((d) => zeile({ act: 'dok', arg: d.id, symbol: miniSeite(), titel: esc(d.titel), unter: esc(d.unter) })).join('')}</div>` : ''}`;
   }
   B.suche = () => `<div class="seite-inhalt">${plakette()}<div class="grosskopf"><h1>${esc(t('suche.titel'))}</h1></div>
-    ${suchfeld(true)}${Z.offline ? `<p class="tipp">${esc(t('offline.sucheHinweis'))}</p>` : ''}<div id="ergebnisse">${suchErgebnisse()}</div></div>`;
+    ${suchfeld(true)}${Z.offline ? `<p class="tipp">${esc(t(Z.netz === 'ablago' ? 'offline.sucheHinweisAblago' : 'offline.sucheHinweis'))}</p>` : ''}<div id="ergebnisse">${suchErgebnisse()}</div></div>`;
 
   B.favs = () => {
     const favs = Object.entries(Z.d.mappen).filter(([, m]) => m.stern);
@@ -299,37 +307,97 @@
       <div class="gruppe felder"><div class="feld"><span>${esc(t('erfasst.absender'))}</span><b>${esc(p.absender)}</b></div><div class="feld"><span>${esc(t('erfasst.betreff'))}</span><b>${esc(L(p.betreff))}</b></div>${p.frist ? `<div class="feld"><span>${esc(t('erfasst.frist'))}</span><b>${esc(L(p.frist))}</b></div>` : ''}</div>
       <p class="fuss">${esc(t('erfasst.hinweis'))}</p>`;
 
-  // Kamera: erkennt Kanten und löst von selbst aus; Seite 2 zeigt den ruhigen Hinweis bei wenig Licht.
+  // Kamera wie in der iPhone-App ab der eigenen Kamera (dms-clients#89): findet die Seite, sagt, was fehlt (näher,
+  // mehr Licht, ruhig halten), löst selbst aus, nimmt von mehreren Bildern das schärfste und prüft jede Seite sofort.
   B.kamera = () => {
     const k = Z.kam;
     const zustand = {
-      suchen: t('kamera.suchen'), halten: t('kamera.halten'), weiter: t('kamera.weiter'), licht: '', manuell: t('kamera.ausloesen'),
+      suchen: t('kamera.suchen'), naeher: t('kamera.naeher'), halten: t('kamera.halten'), weiter: t('kamera.serie'), leer: t('kamera.weiter'), manuell: t('kamera.ausloesen'),
     }[k.phase];
-    const papier = k.phase === 'weiter' ? '' : `<div class="kam-papier ${k.phase === 'halten' ? 'erkannt' : ''} ${k.dunkel ? 'dunkel' : ''} seite${k.seiten + 1}">${seite({ ...Z.d.scan, datum: '15.12.2026' }, k.seiten + 1)}</div>`;
+    const nr = Math.min(k.seiten + 1, 2);
+    const papier = ['weiter', 'leer'].includes(k.phase) ? '' : `<div class="kam-papier ${k.phase === 'halten' ? 'erkannt' : ''} ${k.phase === 'naeher' ? 'fern' : ''} ${k.dunkel ? 'dunkel' : ''} seite${nr}">${seite({ ...Z.d.scan, datum: '15.12.2026' }, nr)}</div>`;
+    let tafel = '';
+    if (k.phase === 'licht') {
+      tafel = `<div class="kam-tafel"><b>${esc(t('kamera.licht'))}</b><div><button class="knopf hell" data-act="lichtAn">${sym('blitz')} ${esc(t('kamera.lichtAn'))}</button><button class="knopf hell-neben" data-act="selbst">${esc(t('kamera.selbst'))}</button></div></div>`;
+    } else if (k.phase === 'pruefung') {
+      tafel = `<div class="kam-tafel"><b>${esc(t('kamera.unscharf', { n: k.seiten + 1 }))}</b><span>${esc(t('kamera.unscharfText'))}</span><div><button class="knopf hell" data-act="nochMal">${esc(t('kamera.nochMal'))}</button><button class="knopf hell-neben" data-act="trotzdem">${esc(t('kamera.trotzdem'))}</button></div></div>`;
+    } else if (k.phase === 'falz') {
+      tafel = `<div class="kam-tafel">${tag()}<b>${esc(t('falz.titel'))}</b><span>${esc(t('falz.text'))}</span></div>`;
+    }
+    const bereitet = k.info.some((x) => !x.fertig);
     return `<div class="kam ${k.blitz ? 'blitz' : ''}">
       <div class="kam-kopf"><button data-act="kameraAbbrechen">${esc(t('abbrechen'))}</button><span class="kam-modus-chip">${esc(t('kamera.automatisch'))}</span><button data-act="lichtSchalten" class="${k.licht ? 'an' : ''}" aria-label="${esc(t('kamera.lichtAn'))}">${sym('blitz')}</button></div>
-      <div class="kam-bild">${papier}
-        ${k.phase === 'licht' ? `<div class="kam-licht"><b>${esc(t('kamera.licht'))}</b><div><button class="knopf hell" data-act="lichtAn">${sym('blitz')} ${esc(t('kamera.lichtAn'))}</button><button class="knopf hell-neben" data-act="selbst">${esc(t('kamera.selbst'))}</button></div></div>` : ''}
-        ${zustand ? `<span class="kam-zustand">${esc(zustand)}</span>` : ''}
+      <div class="kam-bild">${papier}${tafel}
+        ${zustand && !tafel ? `<span class="kam-zustand">${esc(zustand)}</span>` : ''}
         ${Z.offline ? `<span class="kam-offline">${sym('offline')} ${esc(t('kamera.ohneNetz'))}</span>` : ''}</div>
       <div class="kam-modi"><span class="an">${esc(t('kamera.dokument'))}</span><span>${esc(t('kamera.foto'))}</span><span>${esc(t('kamera.code'))}</span></div>
-      <div class="kam-unten"><span class="kam-stapel">${k.seiten ? `<span class="kam-thumb"></span><small>${esc(k.seiten === 1 ? t('seite') + ' 1' : t('seiten', { n: k.seiten }))}</small>` : ''}</span>
+      <div class="kam-unten"><span class="kam-stapel">${k.seiten ? `<span class="kam-thumb">${bereitet ? '<i class="dreht"></i>' : ''}</span><small>${esc(k.seiten === 1 ? t('seite') + ' 1' : t('seiten', { n: k.seiten }))}${bereitet ? ' · ' + esc(t('kamera.bereitet')) : ''}</small>` : ''}</span>
         <button class="ausloeser ${k.phase === 'manuell' ? 'bereit' : ''}" data-act="ausloesen" aria-label="${esc(t('kamera.ausloesen'))}"></button>
-        <span class="kam-fertig">${k.seiten ? `<button class="knopf haupt" data-act="kameraFertig">${esc(t('fertig'))}</button>` : ''}</span></div></div>`;
+        <span class="kam-fertig">${k.seiten && !['pruefung'].includes(k.phase) ? `<button class="knopf haupt" data-act="kameraFertig">${esc(t('fertig'))}</button>` : ''}</span></div></div>`;
+  };
+
+  // Seiten ansehen vor dem Senden: drehen, löschen, ohne Zuschnitt, ursprüngliches Licht
+  B.seiten = () => {
+    const k = Z.kam;
+    return `<div class="blatt-kopf seiten-kopf"><button class="link" data-act="zurKamera">${sym('links')}${esc(t('seiten.weiter'))}</button><b>${esc(seitenText(k.seiten))}</b><span></span></div>
+      <div class="seite-inhalt"><p class="tipp">${esc(t('seiten.tipp'))}</p><div class="seiten-raster">
+      ${k.info.map((x, i) => `<button class="seiten-kachel" data-act="seiteWahl" data-arg="${i}"><span class="seiten-bild" style="transform:rotate(${x.drehung}deg)">${seite(Z.d.scan, i + 1)}</span>
+        <span class="seiten-nr">${i + 1}${x.unscharf ? ` · <em>${esc(t('seiten.unscharf'))}</em>` : ''}${x.ohneZuschnitt ? ` · ${esc(t('seiten.ohneZuschnitt'))}` : ''}${x.original ? ` · ${esc(t('seiten.original'))}` : ''}</span></button>`).join('')}</div></div>
+      <div class="blatt-fuss"><button class="knopf haupt gross" data-act="seitenSenden">${esc(t('seiten.senden'))}</button></div>`;
   };
   B.verarbeiten = () => `<div class="verarbeiten"><div class="verarbeiten-seiten">${Array.from({ length: Z.kam.seiten }, (_, i) => `<div class="v-seite" style="--i:${i}">${seite(Z.d.scan, i + 1)}</div>`).join('')}</div>
       <b>${esc(t('kamera.verarbeiten'))}</b><span>${esc(Z.kam.seiten === 1 ? t('kamera.einPdf1') : t('kamera.einPdf', { n: Z.kam.seiten }))}</span></div>`;
 
   B.erfasst = () => {
-    const p = Z.d.post.find((x) => x.id === 'scan');
-    return `<div class="seite-inhalt erfasst"><div class="haken-gross">${sym('haken')}</div><h1 class="mitte">${esc(t('erfasst.titel'))}</h1>
-      <p class="mitte grau">${esc(t(Z.offline ? 'erfasst.unterOffline' : 'erfasst.unter', { seiten: seitenText(p.seiten) }))}</p>
+    const p = Z.offline ? Z.d.wartet.find((x) => x.id === 'scan') : Z.d.post.find((x) => x.id === 'scan');
+    if (!p) return B.start();
+    const kopf = Z.offline
+      ? `<div class="haken-gross ruhig-sym">${sym('uhr')}</div><h1 class="mitte">${esc(t('erfasst.wartet'))}</h1><p class="mitte grau">${esc(seitenText(p.seiten))}</p><p class="fuss mitte-block">${esc(t('erfasst.wartetText'))}</p>`
+      : `<div class="haken-gross">${sym('haken')}</div><h1 class="mitte">${esc(t('erfasst.titel'))}</h1><p class="mitte grau">${esc(t('erfasst.unter', { seiten: seitenText(p.seiten) }))}</p>`;
+    // Vorschlag: gleich sagen, was es ist (Mappentyp), und erst bei einer Frist nach Mitteilungen fragen
+    const typen = [['leistung', { de: 'Bescheid vom Amt', en: 'Notice from an authority' }], ['rechnung', { de: 'Rechnung', en: 'Invoice' }], ['vertrag', { de: 'Vertrag', en: 'Contract' }]];
+    const wasIst = vorschlag() && !Z.offline ? `<div class="vorschlag-kasten">${tag()}<b>${esc(t('typ.frage'))}</b>
+      <div class="typ-chips">${typen.map(([k, n]) => `<button class="chip ${Z.typ === k ? 'an' : ''}" data-act="typWahl" data-arg="${k}">${esc(L(n))}</button>`).join('')}<button class="chip ${Z.typ === 'anders' ? 'an' : ''}" data-act="typWahl" data-arg="anders">${esc(t('typ.anders'))}</button></div>
+      <span>${esc(Z.typ ? (Z.typ === 'anders' ? t('typ.andersText') : t('typ.gewaehlt')) : t('typ.text'))}</span></div>` : '';
+    const erinnern = vorschlag() && !Z.offline && p.frist && !Z.erinnernGefragt ? `<div class="vorschlag-kasten">${tag()}<b>${esc(t('erinnern.titel', { frist: L(p.frist) }))}</b><span>${esc(t('erinnern.text'))}</span>
+      <div class="zwei"><button class="knopf neben" data-act="erinnernNein">${esc(t('erinnern.nein'))}</button><button class="knopf haupt" data-act="erinnernJa">${esc(t('erinnern.ja'))}</button></div></div>` : '';
+    return `<div class="seite-inhalt erfasst">${kopf}
       <div class="erfasst-seiten">${Array.from({ length: p.seiten }, () => `<span class="mini-gross"><i></i><i></i><i></i><i></i></span>`).join('')}</div>
-      ${erkannt(p)}
+      ${wasIst}${erinnern}${Z.offline ? '' : erkannt(p)}
       <div class="unten-knoepfe"><button class="knopf haupt gross" data-act="tab" data-arg="start">${esc(t('fertig'))}</button>
-      <button class="knopf neben gross" data-act="zuordnen" data-arg="scan" ${Z.offline ? 'disabled' : ''}>${esc(t('erfasst.zuordnen'))}</button>
+      ${Z.offline ? '' : `<button class="knopf neben gross" data-act="zuordnen" data-arg="scan">${esc(t('erfasst.zuordnen'))}</button>`}
       <button class="link mitte" data-act="kamera">${esc(t('erfasst.nochEine'))}</button></div></div>`;
   };
+
+  // Der Reihe nach zuordnen (Vorschlag): ein Brief nach dem anderen, Ablagos Vorschlag mit einem Tipp
+  B.reihe = ({ i }) => {
+    const ids = Z.reihe || [];
+    const p = Z.d.post.find((x) => x.id === ids[i]);
+    if (!p) {
+      return `<div class="seite-inhalt erfasst"><div class="haken-gross">${sym('haken')}</div><h1 class="mitte">${esc(t('reihe.fertig'))}</h1><p class="mitte grau">${esc(t('reihe.fertigText'))}</p>
+        <div class="unten-knoepfe"><button class="knopf haupt gross" data-act="tab" data-arg="start">${esc(t('fertig'))}</button></div></div>`;
+    }
+    return `${kopfZurueck(t('tab.start'), `<span class="reihe-zahl">${esc(t('reihe.von', { i: i + 1, n: ids.length }))}</span>`)}
+      <div class="seite-inhalt">${tag()}<div class="mappe-kopf"><span class="mappe-typ">${esc(p.absender)}</span><h1>${esc(L(p.titel))}</h1></div>
+      <div class="reihe-vorschau">${seite({ ...p, datum: '' })}</div>
+      <div class="abschnitt klein"><h3>${esc(t('zuordnen.vorschlag'))}</h3></div>
+      <button class="knopf haupt gross" data-act="reiheOk" data-arg="${p.id}">${esc(t('zuordnen.knopf', { mappe: L(mappe(p.vorschlag).titel) }))}</button>
+      <p class="fuss">${esc(t('zuordnen.passt', { grund: p.grund }))}</p>
+      <div class="zwei"><button class="knopf neben" data-act="zuordnen" data-arg="${p.id}">${esc(t('reihe.andere'))}</button><button class="knopf neben" data-act="reiheWeiter">${esc(t('reihe.spaeter'))}</button></div></div>`;
+  };
+
+  // Erster Start: mit dem eigenen Ablago verbinden (wie die iPhone-App 0.1.0)
+  B.willkommen = () => `<div class="seite-inhalt willkommen"><div class="willkommen-logo">${appSymbol}</div><h1 class="mitte">${esc(t('willkommen.titel'))}</h1><p class="mitte grau">${esc(t('willkommen.text'))}</p>
+    <div class="gruppe"><label class="eingabe"><span>${esc(t('willkommen.adresse'))}</span><input id="adresse" type="url" inputmode="url" autocomplete="off" placeholder="ablago.example"></label></div>
+    <p class="fuss">${esc(t('willkommen.hinweis'))}</p>
+    <button class="knopf haupt gross" data-act="verbinden">${esc(t('willkommen.verbinden'))}</button>
+    <button class="knopf neben gross mit-abstand" data-act="qrScannen">${sym('code')} ${esc(t('willkommen.qr'))}</button>
+    <button class="link mitte" data-act="demoStarten">${esc(t('willkommen.demo'))}</button></div>`;
+  B.koppeln = () => `${kopfZurueck(t('zurueck'))}<div class="seite-inhalt willkommen"><h1 class="mitte">${esc(t('koppeln.titel'))}</h1>
+    <div class="code-gross">482 917</div>
+    <ol class="schritte"><li>${esc(t('koppeln.s1'))}</li><li>${esc(t('koppeln.s2'))}</li><li>${esc(t('koppeln.s3'))}</li></ol>
+    <p class="warten"><i class="dreht"></i>${esc(t('koppeln.warten'))}</p>
+    <button class="knopf neben gross" data-act="erlaubt">${esc(t('koppeln.entwurf'))}</button></div>`;
 
   // Andere App (Mail, Bank, Krankenkasse) mit PDF-Anhang und Teilen-Blatt des Systems
   B.fremd = ({ q, phase }) => {
@@ -345,19 +413,14 @@
         <button class="link mitte" data-act="fremdPhase" data-arg="">${esc(t('abbrechen'))}</button></div>`;
     } else if (phase === 'anablago') {
       const p = qu.post;
-      const vorschlag = mappe(p.vorschlag);
-      const wahl = Z.teilenZiel || 'mappe';
       ueber = `<div class="dimmer"></div><div class="system-blatt hoch"><div class="blatt-kopf"><button class="link" data-act="fremdPhase" data-arg="">${esc(t('abbrechen'))}</button><b>${esc(t('anablago.titel'))}</b><span></span></div>
-        <div class="gruppe"><div class="zeile">${miniSeite()}<span class="zeile-text"><span class="zeile-titel">${esc(L(p.betreff))}</span><span class="zeile-unter">${esc(t('anablago.dokument', { quelle: app }))}</span></span></div></div>
-        <div class="abschnitt klein"><h3>${esc(t('anablago.wird'))}</h3></div>
-        <div class="gruppe">
-          <button class="zeile wahl" data-act="teilenZiel" data-arg="mappe"><span class="zeile-sym">${sym('mappe')}</span><span class="zeile-text"><span class="zeile-titel">${esc(t('anablago.inMappe', { mappe: L(vorschlag.titel) }))}</span><span class="zeile-unter">${esc(t('zuordnen.passt', { grund: p.grund }))}</span></span>${wahl === 'mappe' ? sym('haken', 'haken') : ''}</button>
-          <button class="zeile wahl" data-act="teilenZiel" data-arg="post"><span class="zeile-sym">${sym('post')}</span><span class="zeile-text"><span class="zeile-titel">${esc(t('anablago.nurNeuePost'))}</span></span>${wahl === 'post' ? sym('haken', 'haken') : ''}</button></div>
-        <p class="fuss">${esc(t('anablago.original'))}</p>
+        <div class="gruppe"><div class="zeile">${miniSeite()}<span class="zeile-text"><span class="zeile-titel">${esc(qu.datei)}</span><span class="zeile-unter">${esc(t('anablago.dokument', { quelle: app }))}</span></span></div></div>
+        <p class="fuss">${esc(t('anablago.unveraendert'))}</p>
+        ${Z.offline ? `<p class="fuss">${sym('uhr')} ${esc(t('anablago.ohneNetz'))}</p>` : ''}
+        ${vorschlag() ? `<div class="vorschlag-kasten">${tag()}<b>${esc(t('anablago.typ'))}</b><span>${esc(t('anablago.typText', { mappe: L(mappe(p.vorschlag).titel) }))}</span></div>` : ''}
         <button class="knopf haupt gross" data-act="ablegen" data-arg="${q}">${esc(t('anablago.ablegen'))}</button></div>`;
     } else if (phase === 'abgelegt') {
-      const ziel = Z.teilenZiel === 'post' ? t('start.neuePost') : `„${L(mappe(qu.post.vorschlag).titel)}“`;
-      ueber = `<div class="dimmer"></div><div class="karte-mitte"><div class="haken-gross klein">${sym('haken')}</div><b>${esc(t('abgelegt.titel', { ziel }))}</b><span>${esc(L(qu.post.betreff))}</span>
+      ueber = `<div class="dimmer"></div><div class="karte-mitte"><div class="haken-gross klein ${Z.offline ? 'ruhig-sym' : ''}">${sym(Z.offline ? 'uhr' : 'haken')}</div><b>${esc(Z.offline ? t('erfasst.wartet') : t('erfasst.titel'))}</b><span>${esc(Z.offline ? t('start.wartetText') : L(qu.post.betreff))}</span>
         <div class="zwei"><button class="knopf neben" data-act="abgelegtOeffnen" data-arg="${q}">${esc(t('abgelegt.oeffnen'))}</button><button class="knopf haupt" data-act="fremdPhase" data-arg="">${esc(t('fertig'))}</button></div></div>`;
     }
     return `<div class="fremd fremd-${q}"><div class="nav"><span class="nav-zurueck">${sym('links')}<span>${esc(t(qu.zurueck))}</span></span><span class="fremd-app">${esc(app)}</span></div>
@@ -411,10 +474,20 @@
     ${['morgen', 'wochenende', 'woche'].map((w) => zeile({ act: 'spaeterOk', arg: `${aufgabe}:${w}`, symbol: sym('uhr'), titel: esc(t('spaeter.' + w)), rechts: '' })).join('')}</div></div>`;
   BL.notiz = ({ aufgabe }) => `<div class="blatt-kopf"><button class="link" data-act="blattZu">${esc(t('abbrechen'))}</button><b>${esc(t('mappe.notiz').replace('+ ', ''))}</b><button class="link fett" data-act="notizOk" data-arg="${aufgabe}">${esc(t('fertig'))}</button></div>
     <div class="blatt-inhalt"><div class="gruppe"><label class="eingabe"><textarea id="notiz" rows="3" placeholder="${esc(t('mappe.notizPlatzhalter'))}">${esc(Z.notizen[aufgabe] || '')}</textarea></label></div></div>`;
+  BL.seite = ({ i }) => {
+    const x = Z.kam.info[i];
+    const knopf = (was, text, an) => zeile({ act: 'seiteAktion', arg: `${i}:${was}`, titel: esc(text), rechts: an ? sym('haken', 'haken') : '' });
+    return `<div class="blatt-kopf"><span></span><b>${esc(t('seite'))} ${i + 1}</b><button class="link fett" data-act="blattZu">${esc(t('fertig'))}</button></div>
+      <div class="blatt-inhalt"><div class="seite-gross" style="transform:rotate(${x.drehung}deg)">${seite(Z.d.scan, i + 1)}</div>
+      <div class="gruppe">${knopf('drehen', t('seiten.drehen'))}${knopf('ohneZuschnitt', t('seiten.ohneZuschnittLang'), x.ohneZuschnitt)}${knopf('original', t('seiten.originalLang'), x.original)}${knopf('loeschen', t('seiten.loeschen'))}</div>
+      <p class="fuss">${esc(t('seiten.aufbereitet'))}</p></div>`;
+  };
+  BL.erlauben = () => `<div class="ios-dialog"><b>${esc(t('erlauben.titel'))}</b><span>${esc(t('erlauben.text'))}</span>
+    <div class="ios-dialog-knoepfe"><button data-act="erlauben" data-arg="0">${esc(t('erlauben.nein'))}</button><button data-act="erlauben" data-arg="1"><b>${esc(t('erlauben.ja'))}</b></button></div></div>`;
   BL.faceid = () => `<div class="faceid-blatt">${sym('gesicht', 'faceid')}<b>${esc(t('faceid.titel'))}</b><span>${esc(t('faceid.text'))}</span></div>`;
 
   // ---------- Zeichnen ----------
-  const OHNE_LEISTE = ['kamera', 'verarbeiten', 'fremd', 'sperr', 'vorzeigen', 'dok', 'erfasst'];
+  const OHNE_LEISTE = ['kamera', 'seiten', 'verarbeiten', 'fremd', 'sperr', 'vorzeigen', 'dok', 'erfasst', 'willkommen', 'koppeln'];
   const DUNKEL = ['kamera', 'verarbeiten', 'sperr'];
   function zeichnen() {
     const e = oben();
@@ -431,7 +504,7 @@
       <div class="statusleiste"><span>${esc(Z.uhr)}</span><button class="entwurf-chip" data-act="menue">${esc(t('rahmen.menue'))}</button><span class="status-rechts">${Z.offline ? sym('offline') : '<i class="balken"></i>'}<i class="akku"></i></span></div>
       <div class="inhalt ${leiste ? 'mit-leiste' : ''}">${html}</div>
       ${leiste ? `<nav class="leiste">${tabs.map((tb) => `<button class="${Z.tab === tb ? 'an' : ''}" data-act="tab" data-arg="${tb}">${sym(symTab[tb])}${tb === 'todo' && anzahl ? `<span class="badge">${anzahl}</span>` : ''}<span>${esc(t('tab.' + tb))}</span></button>`).join('')}</nav>` : ''}
-      ${Z.blatt ? `<div class="dimmer" data-act="${Z.blatt.s === 'faceid' ? '' : 'blattZu'}"></div><div class="blatt blatt-${Z.blatt.s}">${BL[Z.blatt.s](Z.blatt)}</div>` : ''}
+      ${Z.blatt ? `<div class="dimmer" data-act="${['faceid', 'erlauben'].includes(Z.blatt.s) ? '' : 'blattZu'}"></div><div class="blatt blatt-${Z.blatt.s}">${BL[Z.blatt.s](Z.blatt)}</div>` : ''}
       ${Z.toast ? `<div class="toast"><span>${esc(Z.toast.text)}</span>${Z.toast.undo ? `<button data-act="undo">${esc(t('rueckgaengig'))}</button>` : ''}</div>` : ''}`;
     if (gleicherOrt) app.querySelector('.inhalt').scrollTop = scrollAlt;
     Z._letzter = JSON.stringify(e);
@@ -494,22 +567,31 @@
   }
 
   // ---------- Kamera ----------
+  // Seite 1: „Näher ran“, dann ruhig halten, löst selbst aus. Seite 2 liegt im Schatten: „Mehr Licht“; das erste
+  // Bild ist unscharf, die App fragt sofort „Noch mal“. Danach liegt nichts mehr da: Lena tippt „Fertig“.
   let kamUhr = [];
   const kamStopp = () => {
     kamUhr.forEach(clearTimeout);
     kamUhr = [];
   };
   const spaeter = (ms, f) => kamUhr.push(setTimeout(f, ms));
+  const nachher = (ms, f) => setTimeout(f, ms); // läuft auch nach dem Verlassen der Kamera weiter (Aufbereiten)
   function kamStart() {
     kamStopp();
-    Z.kam = { seiten: 0, phase: 'suchen', licht: false, dunkel: false };
+    Z.kam = { seiten: 0, info: [], phase: 'suchen', licht: false, dunkel: false, nochmal: false, falzGezeigt: false };
+    Z.typ = null;
     Z.stapel.push({ s: 'kamera' });
     kamNaechste();
   }
   function kamNaechste() {
     const k = Z.kam;
+    if (k.seiten >= 2) {
+      k.phase = 'leer';
+      zeichnen();
+      return;
+    }
     k.phase = 'suchen';
-    k.dunkel = k.seiten === 1 && !k.licht; // Seite 2 liegt im Schatten
+    k.dunkel = k.seiten === 1 && !k.licht;
     zeichnen();
     if (k.dunkel) {
       spaeter(900, () => {
@@ -518,41 +600,85 @@
       });
       return;
     }
-    spaeter(800, () => {
+    const halten = () => {
       k.phase = 'halten';
       zeichnen();
-      spaeter(1100, kamAufnehmen);
-    });
+      spaeter(1100, () => kamAufnehmen());
+    };
+    if (k.seiten === 0) {
+      spaeter(600, () => {
+        k.phase = 'naeher';
+        zeichnen();
+        spaeter(1100, () => {
+          if (vorschlag() && !k.falzGezeigt) {
+            k.falzGezeigt = true;
+            k.phase = 'falz';
+            zeichnen();
+            spaeter(2400, halten);
+          } else halten();
+        });
+      });
+    } else spaeter(700, halten);
   }
   function kamAufnehmen() {
     kamStopp();
     const k = Z.kam;
-    k.seiten += 1;
+    const unscharf = k.seiten === 1 && !k.nochmal; // Seite 2: das erste Bild verwackelt
     k.blitz = true;
-    k.phase = 'weiter';
-    k.licht = false;
     zeichnen();
     spaeter(180, () => {
       k.blitz = false;
-      zeichnen();
+      if (unscharf) {
+        k.phase = 'pruefung';
+        zeichnen();
+        return;
+      }
+      kamSeiteNehmen(false);
     });
-    // Nach zwei Seiten liegt nichts mehr da: Lena tippt „Fertig“.
-    if (k.seiten < 2) spaeter(1600, kamNaechste);
+  }
+  function kamSeiteNehmen(unscharf) {
+    const k = Z.kam;
+    const x = { drehung: 0, unscharf, ohneZuschnitt: false, original: false, fertig: false };
+    k.info.push(x);
+    k.seiten = k.info.length;
+    k.licht = false;
+    k.phase = 'weiter';
+    zeichnen();
+    nachher(1800, () => {
+      x.fertig = true; // Licht ausgeglichen, im Hintergrund
+      if (['kamera', 'seiten'].includes(oben().s)) zeichnen();
+    });
+    spaeter(1600, kamNaechste);
   }
   function kamFertig() {
     kamStopp();
+    Z.stapel[Z.stapel.length - 1] = { s: 'seiten' };
+    zeichnen();
+  }
+  function kamSenden() {
     Z.stapel[Z.stapel.length - 1] = { s: 'verarbeiten' };
     zeichnen();
-    spaeter(1400, () => {
+    spaeter(1200, () => {
       const scan = JSON.parse(JSON.stringify(Z.d.scan));
       scan.seiten = Z.kam.seiten;
       scan.wann = 'heute';
-      scan.wartet = Z.offline;
       Z.d.post = Z.d.post.filter((p) => p.id !== 'scan');
-      Z.d.post.unshift(scan);
+      Z.d.wartet = Z.d.wartet.filter((p) => p.id !== 'scan');
+      (Z.offline ? Z.d.wartet : Z.d.post).unshift(scan);
       Z.stapel[Z.stapel.length - 1] = { s: 'erfasst' };
       zeichnen();
     });
+  }
+  // Wartende Post geht raus, sobald Ablago wieder erreichbar ist
+  function wartendeSenden() {
+    if (!Z.d.wartet.length) return;
+    const n = Z.d.wartet.length;
+    setTimeout(() => {
+      if (Z.offline) return;
+      Z.d.post = [...Z.d.wartet, ...Z.d.post.filter((p) => !Z.d.wartet.some((w) => w.id === p.id))];
+      Z.d.wartet = [];
+      toast(t(n === 1 ? 'start.gesendet1' : 'start.gesendet', { n }));
+    }, 1200);
   }
 
   // Post einer Mappe zuordnen: Dokument wandert in die Mappe, eine erkannte Frist wird zur Aufgabe.
@@ -630,7 +756,94 @@
       Z.stapel = [{ s: Z.tab }];
       zeichnen();
     },
-    ausloesen: () => kamAufnehmen(),
+    ausloesen: () => {
+      if (['pruefung', 'falz', 'leer', 'weiter'].includes(Z.kam.phase)) return;
+      kamAufnehmen();
+    },
+    nochMal: () => {
+      Z.kam.nochmal = true;
+      Z.kam.phase = 'halten';
+      zeichnen();
+      spaeter(1100, () => kamAufnehmen());
+    },
+    trotzdem: () => kamSeiteNehmen(true),
+    zurKamera: () => {
+      Z.stapel[Z.stapel.length - 1] = { s: 'kamera' };
+      Z.kam.phase = 'leer';
+      zeichnen();
+    },
+    seiteWahl: (i) => {
+      Z.blatt = { s: 'seite', i: Number(i) };
+      zeichnen();
+    },
+    seiteAktion: (arg) => {
+      const [i, was] = arg.split(':');
+      const k = Z.kam;
+      const x = k.info[Number(i)];
+      if (was === 'drehen') x.drehung = (x.drehung + 90) % 360;
+      if (was === 'ohneZuschnitt') x.ohneZuschnitt = !x.ohneZuschnitt;
+      if (was === 'original') x.original = !x.original;
+      if (was === 'loeschen') {
+        k.info.splice(Number(i), 1);
+        k.seiten = k.info.length;
+        Z.blatt = null;
+        if (!k.seiten) return AKTIONEN.zurKamera();
+      }
+      zeichnen();
+    },
+    seitenSenden: () => kamSenden(),
+    typWahl: (k) => {
+      Z.typ = k;
+      zeichnen();
+    },
+    erinnernJa: () => {
+      Z.blatt = { s: 'erlauben' };
+      zeichnen();
+    },
+    erinnernNein: () => {
+      Z.erinnernGefragt = true;
+      zeichnen();
+    },
+    erlauben: (ja) => {
+      Z.erinnernGefragt = true;
+      Z.blatt = null;
+      toast(ja === '1' ? t('erinnern.ok') : t('erinnern.ohne'));
+    },
+    reihe: () => {
+      Z.reihe = Z.d.post.map((p) => p.id);
+      geh({ s: 'reihe', i: 0 });
+    },
+    reiheOk: (id) => {
+      const p = Z.d.post.find((x) => x.id === id);
+      const name = L(mappe(p.vorschlag).titel);
+      zuordnen(id, p.vorschlag);
+      AKTIONEN.reiheWeiter();
+      toast(t('zuordnen.toast', { mappe: name }));
+    },
+    reiheWeiter: () => {
+      const e = oben();
+      Z.stapel[Z.stapel.length - 1] = { s: 'reihe', i: e.i + 1 };
+      zeichnen();
+    },
+    verbinden: () => {
+      const a = document.getElementById('adresse');
+      if (a && !a.value.trim()) a.value = 'ablago.example';
+      geh({ s: 'koppeln' });
+    },
+    qrScannen: () => {
+      toast(t('willkommen.qrToast'));
+      setTimeout(() => geh({ s: 'koppeln' }), 1400);
+    },
+    demoStarten: () => {
+      Z.tab = 'start';
+      Z.stapel = [{ s: 'start' }];
+      toast(t('willkommen.demoToast'));
+    },
+    erlaubt: () => {
+      Z.tab = 'start';
+      Z.stapel = [{ s: 'start' }];
+      toast(t('koppeln.ok'));
+    },
     lichtSchalten: () => {
       Z.kam.licht = !Z.kam.licht;
       if (Z.kam.licht && Z.kam.phase === 'licht') return AKTIONEN.lichtAn();
@@ -641,7 +854,7 @@
       Z.kam.dunkel = false;
       Z.kam.phase = 'halten';
       zeichnen();
-      spaeter(1100, kamAufnehmen);
+      spaeter(1100, () => kamAufnehmen());
     },
     selbst: () => {
       Z.kam.phase = 'manuell';
@@ -672,6 +885,7 @@
       Z.blatt = null;
       const e = oben();
       if (e.s === 'post' || e.s === 'erfasst') Z.stapel[Z.stapel.length - 1] = { s: 'mappe', id: mid };
+      if (e.s === 'reihe') Z.stapel[Z.stapel.length - 1] = { s: 'reihe', i: e.i + 1 };
       toast(t(w === '_neu' ? 'zuordnen.neuToast' : 'zuordnen.toast', { mappe: name }));
     },
     nurErledigt: (id) => {
@@ -739,29 +953,20 @@
       Z.stapel[Z.stapel.length - 1] = { ...e, phase };
       zeichnen();
     },
-    anAblago: () => {
-      Z.teilenZiel = 'mappe';
-      AKTIONEN.fremdPhase('anablago');
-    },
-    teilenZiel: (w) => {
-      Z.teilenZiel = w;
-      zeichnen();
-    },
+    anAblago: () => AKTIONEN.fremdPhase('anablago'),
     ablegen: (q) => {
       const p = JSON.parse(JSON.stringify(Z.d.quellen[q].post));
       p.wann = 'heute';
       Z.d.post = Z.d.post.filter((x) => x.id !== p.id);
-      Z.d.post.unshift(p);
-      if (Z.teilenZiel === 'mappe') Z.geteiltIn = zuordnen(p.id, p.vorschlag);
-      else Z.geteiltIn = null;
+      Z.d.wartet = Z.d.wartet.filter((x) => x.id !== p.id);
+      (Z.offline ? Z.d.wartet : Z.d.post).unshift(p);
       AKTIONEN.fremdPhase('abgelegt');
     },
     abgelegtOeffnen: (q) => {
       const p = Z.d.quellen[q].post;
       Z.tab = 'start';
       Z.stapel = [{ s: 'start' }];
-      if (Z.geteiltIn) Z.stapel.push({ s: 'mappe', id: Z.geteiltIn });
-      else Z.stapel.push({ s: 'post', id: p.id });
+      if (!Z.offline) Z.stapel.push({ s: 'post', id: p.id });
       zeichnen();
     },
 
@@ -895,12 +1100,15 @@
     r.innerHTML = `<div class="r-kopf">${appSymbol}<div><b>${esc(t('rahmen.titel'))}</b><p>${esc(t('rahmen.untertitel'))}</p></div><button class="r-zu" data-act="menue" aria-label="${esc(t('rahmen.schliessen'))}">${sym('x')}</button></div>
       <h3>${esc(t('rahmen.sprache'))}</h3><div class="r-reihe">${knopf('sprache', 'de', 'Deutsch', Z.sprache === 'de')}${knopf('sprache', 'en', 'English', Z.sprache === 'en')}</div>
       <h3>${esc(t('rahmen.ablaeufe'))}</h3><div class="r-spalte">
+        ${knopf('ablauf', '0', t('rahmen.ablauf0'))}
         ${knopf('ablauf', '1', t('rahmen.ablauf1'))}
         <div class="r-unter">${t('rahmen.ablauf1b')}: ${['mail', 'bank', 'versicherung'].map((q) => knopf('ablauf', '1-' + q, t('rahmen.quelle.' + q))).join('')}</div>
         ${knopf('ablauf', '2', t('rahmen.ablauf2'))}${knopf('ablauf', '3', t('rahmen.ablauf3'))}</div>
-      <h3>${esc(t('rahmen.zustand'))}</h3><div class="r-spalte">${schalter('offline', t('rahmen.offline'), Z.offline)}${schalter('mitTiteln', t('rahmen.titelInMitteilung'), Z.mitTiteln)}${schalter('tippstellen', t('rahmen.tippstellen'), document.body.classList.contains('tippstellen'))}</div>
+      <h3>${esc(t('rahmen.zustand'))}</h3><div class="r-reihe r-lage">${['ok', 'kein', 'ablago'].map((n) => knopf('netz', n, t('rahmen.netz.' + n), Z.netz === n)).join('')}</div><div class="r-spalte r-abstand">${schalter('mitTiteln', t('rahmen.titelInMitteilung'), Z.mitTiteln)}${schalter('tippstellen', t('rahmen.tippstellen'), document.body.classList.contains('tippstellen'))}</div>
+      <h3>${esc(t('vorschlag.rahmen'))}</h3><div class="r-spalte r-vorschlaege">${schalter('vorschlaege', t('vorschlag.zeigen'), Z.vorschlaege)}<p>${esc(t('vorschlag.erklaerung'))}</p>
+        ${Z.vorschlaege ? `<ol>${[1, 2, 3, 4, 5].map((i) => `<li><button data-act="vorschlagZeigen" data-arg="${i}">${esc(t('vorschlag.v' + i))}</button></li>`).join('')}</ol>` : ''}</div>
       <div class="r-reihe">${knopf('neu', '', t('rahmen.neu'))}${knopf('testZeigen', '', t('rahmen.test'))}</div>
-      <div class="r-test ${Z.testOffen ? 'offen' : ''}"><h3>${esc(t('test.titel'))}</h3><p>${esc(t('test.einleitung'))}</p><ol>${[1, 2, 3, 4, 5].map((i) => `<li>${esc(t('test.a' + i))}</li>`).join('')}</ol><p>${esc(t('test.ende'))}</p></div>`;
+      <div class="r-test ${Z.testOffen ? 'offen' : ''}"><h3>${esc(t('test.titel'))}</h3><p>${esc(t('test.einleitung'))}</p><ol>${[0, 1, 2, 3, 4, 5].map((i) => `<li>${esc(t('test.a' + i))}</li>`).join('')}</ol><p>${esc(t('test.ende'))}</p></div>`;
     document.documentElement.lang = Z.sprache;
     document.title = t('rahmen.titel');
   }
@@ -915,7 +1123,12 @@
       Z.blatt = null;
       Z.toast = null;
       document.body.classList.remove('menue-offen');
-      if (a === '1') {
+      if (a === '0') {
+        Z.uhr = '18:05';
+        Z.tab = 'start';
+        Z.stapel = [{ s: 'willkommen' }];
+        zeichnen();
+      } else if (a === '1') {
         Z.uhr = '08:12';
         Z.tab = 'start';
         Z.stapel = [{ s: 'start' }];
@@ -940,10 +1153,31 @@
       Z.ablauf = a;
       hashSetzen();
     },
-    offline: () => {
-      Z.offline = !Z.offline;
+    netz: (n) => {
+      Z.netz = n;
+      Z.offline = n !== 'ok';
       Z.faceOk = false;
       zeichnen();
+      if (!Z.offline) wartendeSenden();
+    },
+    offline: () => RAHMEN.netz(Z.offline ? 'ok' : 'kein'),
+    vorschlaege: () => {
+      Z.vorschlaege = !Z.vorschlaege;
+      zeichnen();
+    },
+    // Springt zu der Stelle, an der ein Vorschlag zu sehen ist
+    vorschlagZeigen: (i) => {
+      Z.vorschlaege = true;
+      if (Z.offline) RAHMEN.netz('ok');
+      if (['1', '2', '3'].includes(i)) {
+        RAHMEN.ablauf('1');
+        kamStart();
+      } else if (i === '4') {
+        RAHMEN.ablauf('1');
+      } else if (i === '5') {
+        RAHMEN.ablauf('1-mail');
+      }
+      document.body.classList.remove('menue-offen');
     },
     mitTiteln: () => {
       Z.mitTiteln = !Z.mitTiteln;
@@ -977,5 +1211,9 @@
   Z = neuerZustand(sprache === 'en' ? 'en' : 'de');
   zeichnen();
   if (h.get('ablauf')) RAHMEN.ablauf(h.get('ablauf'));
-  if (h.get('offline') === '1') RAHMEN.offline();
+  if (h.get('offline') === '1') RAHMEN.netz('kein');
+  if (h.get('vorschlaege') === '1') {
+    Z.vorschlaege = true;
+    zeichnen();
+  }
 })();

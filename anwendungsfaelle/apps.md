@@ -8,15 +8,20 @@ Die Fälle im Browser (W1–W41) stehen in [web.md](web.md).
 
 ## Klickbarer Entwurf
 
-Die drei Abläufe der ersten Version zum Durchklicken, iPhone zuerst, auf Deutsch und Englisch: **[Klickentwurf öffnen](klickentwurf/index.html)**. Am Rechner steht das Handy neben einer Leiste mit Sprache, Abläufen und Lage (ohne Netz, Mitteilungen mit Titeln); am Handy öffnet der Knopf „Entwurf“ oben dieselbe Leiste. Ein Entwurf, keine App: Er lädt nichts von Dritten und speichert nichts (dms-clients#72).
+Die Abläufe der ersten Version zum Durchklicken, iPhone zuerst, auf Deutsch und Englisch: **[Klickentwurf öffnen](klickentwurf/index.html)**. Am Rechner steht das Handy neben einer Leiste mit Sprache, Abläufen und Lage (verbunden, kein Netz, Ablago nicht erreichbar); am Handy öffnet der Knopf „Entwurf“ oben dieselbe Leiste. Ein Entwurf, keine App: Er lädt nichts von Dritten und speichert nichts (dms-clients#72).
+
+**Stand:** 24.12.2026. Verbinden, Teilen und Warten auf Verbindung folgen der iPhone-App 0.1.0, die Kamera der eigenen Kamera aus dms-clients#89 (Hinweise „Näher ran“ und „Mehr Licht“, das schärfste von mehreren Bildern, „Noch mal“ bei unscharfen Seiten, Seiten ansehen vor dem Senden). Erledigen mit „Rückgängig“, Weitergeben, Später und Favoriten ohne Netz zeigen das Ziel, die App kann das noch nicht.
 
 | Ablauf | Fälle | Was man ausprobiert |
 |---|---|---|
-| 1 · Post erfassen | [1](#fall-1), [2](#fall-2) | Brief fotografieren (löst von selbst aus, ruhiger Hinweis bei wenig Licht, mehrere Seiten werden ein PDF), aus Mail, Bank-App oder App der Krankenkasse teilen |
+| 0 · Erster Start | [23](#fall-23) | Adresse eingeben oder QR-Code scannen, kurzen Code im Browser erlauben, oder mit Beispieldaten umsehen |
+| 1 · Post erfassen | [1](#fall-1), [2](#fall-2) | Brief fotografieren (löst selbst aus, sagt, was fehlt, fragt bei unscharfen Seiten nach), Seiten drehen oder löschen, aus Mail, Bank-App oder App der Krankenkasse teilen; ohne Verbindung wartet die Post auf dem iPhone |
 | 2 · Nachschlagen und vorzeigen | [7](#fall-7), [8](#fall-8), [9](#fall-9) | kurze Suche nach Name oder Nummer, Mappe mit Feldern zuerst, Vorzeigen im Vollbild mit Zoom, Favoriten ohne Netz mit Face ID |
 | 3 · Zu erledigen | [11](#fall-11), [13](#fall-13) | Mitteilung auf dem Sperrbildschirm, „Deine Aufgabe“ mit Erledigt · Weitergeben · Später, wischen in der Liste, Post zuordnen |
 
-Direkt zu einem Ablauf: `#ablauf=1`, `#ablauf=1-mail`, `#ablauf=2`, `#ablauf=3`, auf Englisch mit `sprache=en` davor (`#sprache=en&ablauf=3`). Die Leiste enthält auch eine kurze Anleitung für einen Test mit Lena; Ergebnisse gehören ins Issue, ohne echte Namen.
+**Vorschläge:** Der Schalter „Vorschläge zeigen“ in der Leiste blendet Ideen für eine bessere Führung ein, die noch nicht beschlossen sind. Sie tragen im Entwurf das Etikett „Vorschlag“.
+
+Direkt zu einem Ablauf: `#ablauf=0` bis `#ablauf=3`, `#ablauf=1-mail`, auf Englisch mit `sprache=en` davor (`#sprache=en&ablauf=3`), mit Vorschlägen `&vorschlaege=1`, ohne Netz `&offline=1`. Die Leiste enthält auch eine kurze Anleitung für einen Test mit Lena; Ergebnisse gehören ins Issue, ohne echte Namen.
 
 ## Inhalt
 
