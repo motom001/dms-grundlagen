@@ -402,6 +402,9 @@ body.tippstellen .app [data-act]:not(.dimmer) { outline: 2px dashed var(--akzent
 .eingabe input { border: 0; font: inherit; font-size: 17px; outline: none; background: none; padding: 2px 0; }
 .mit-abstand { margin-top: 4px; }
 .code-gross { font-size: 44px; font-weight: 700; letter-spacing: .08em; text-align: center; margin: 18px 0; color: var(--ton); font-variant-numeric: tabular-nums; }
+.schritte.ohne-nr { padding-left: 14px; }
+.qr-rahmen { width: 58%; aspect-ratio: 1; border: 4px solid rgba(255, 255, 255, .9); border-radius: 22px; box-shadow: 0 0 0 999px rgba(0, 0, 0, .35); }
+.qr-unten { display: flex; justify-content: center; }
 .schritte { background: #fff; border-radius: 14px; padding: 14px 14px 14px 34px; margin: 0 0 10px; line-height: 1.5; }
 .warten { display: flex; gap: 10px; align-items: center; justify-content: center; color: var(--grau); font-size: 14px; margin: 6px 0 14px; }
 
@@ -431,3 +434,4 @@ body.tippstellen .app [data-act]:not(.dimmer) { outline: 2px dashed var(--akzent
 .r-vorschlaege ol { margin: 4px 0 0; padding-left: 20px; }
 .r-vorschlaege li { margin-bottom: 4px; }
 .r-vorschlaege li button { color: var(--ton); text-decoration: underline; text-align: left; }
+.willkommen-logo .sym.faceid { animation: none; display: block; margin: 0 auto 6px; }
