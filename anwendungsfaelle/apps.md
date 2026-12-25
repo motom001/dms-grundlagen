@@ -14,7 +14,7 @@ Die Abläufe der ersten Version zum Durchklicken, iPhone zuerst, auf Deutsch und
 
 | Ablauf | Fälle | Was man ausprobiert |
 |---|---|---|
-| 0 · Erster Start | [23](#fall-23) | Adresse eingeben oder QR-Code scannen, kurzen Code im Browser erlauben, oder mit Beispieldaten umsehen |
+| 0 · Erster Start | [23](#fall-23) | QR-Code aus Ablago im Browser in der App scannen (oder Adresse eintippen), kurzen Code im Browser eingeben, oder mit Beispieldaten umsehen |
 | 1 · Post erfassen | [1](#fall-1), [2](#fall-2) | Brief fotografieren (Tipp zu Falzen beim ersten Brief, löst selbst aus, sagt, was fehlt, fragt bei unscharfen Seiten nach, bei einer gefundenen Frist: erinnern?), Seiten drehen oder löschen, aus Mail, Bank-App oder App der Krankenkasse teilen; ohne Verbindung wartet die Post auf dem iPhone |
 | 2 · Nachschlagen und vorzeigen | [7](#fall-7), [8](#fall-8), [9](#fall-9) | kurze Suche nach Name oder Nummer, Mappe mit Feldern zuerst, Vorzeigen im Vollbild mit Zoom, Favoriten ohne Netz mit Face ID |
 | 3 · Zu erledigen | [11](#fall-11), [13](#fall-13) | Mitteilung auf dem Sperrbildschirm, „Deine Aufgabe“ mit Erledigt · Weitergeben · Später, wischen in der Liste, Post zuordnen |

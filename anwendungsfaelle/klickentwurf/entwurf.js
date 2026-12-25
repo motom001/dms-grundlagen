@@ -370,15 +370,31 @@
   };
 
   // Erster Start: mit dem eigenen Ablago verbinden (wie die iPhone-App 0.1.0)
-  B.willkommen = () => `<div class="seite-inhalt willkommen"><div class="willkommen-logo">${appSymbol}</div><h1 class="mitte">${esc(t('willkommen.titel'))}</h1><p class="mitte grau">${esc(t('willkommen.text'))}</p>
+  // Erster Start wie in der App (dms-clients#99): QR-Code scannen ist der Hauptweg, die Adresse der zweite
+  B.willkommen = () => {
+    const kopf = `<div class="willkommen-logo">${appSymbol}</div><h1 class="mitte">${esc(t('willkommen.titel'))}</h1><p class="mitte grau">${esc(t('willkommen.text'))}</p>`;
+    const demo = `<button class="link mitte" data-act="demoStarten">${esc(t('willkommen.demo'))}</button>`;
+    if (Z.mitAdresse) {
+      return `<div class="seite-inhalt willkommen">${kopf}
     <div class="gruppe"><label class="eingabe"><span>${esc(t('willkommen.adresse'))}</span><input id="adresse" type="url" inputmode="url" autocomplete="off" placeholder="ablago.example"></label></div>
     <p class="fuss">${esc(t('willkommen.hinweis'))}</p>
     <button class="knopf haupt gross" data-act="verbinden">${esc(t('willkommen.verbinden'))}</button>
-    <button class="knopf neben gross mit-abstand" data-act="qrScannen">${sym('code')} ${esc(t('willkommen.qr'))}</button>
-    <button class="link mitte" data-act="demoStarten">${esc(t('willkommen.demo'))}</button></div>`;
-  B.koppeln = () => `${kopfZurueck(t('zurueck'))}<div class="seite-inhalt willkommen"><h1 class="mitte">${esc(t('koppeln.titel'))}</h1>
+    <button class="link mitte" data-act="mitQr">${sym('code')} ${esc(t('willkommen.qr'))}</button>
+    ${demo}</div>`;
+    }
+    return `<div class="seite-inhalt willkommen">${kopf}
+    <ol class="schritte mit-abstand"><li>${esc(t('willkommen.s1'))}</li><li>${esc(t('willkommen.s2'))}</li><li>${esc(t('willkommen.s3'))}</li></ol>
+    <button class="knopf haupt gross" data-act="qrScannen">${sym('code')} ${esc(t('willkommen.qr'))}</button>
+    <button class="link mitte" data-act="mitAdresse">${esc(t('willkommen.mitAdresse'))}</button>
+    ${demo}</div>`;
+  };
+  // Die Kamera der App liest den QR-Code; der Simulator des Entwurfs hat keine, also ein Knopf
+  B.qr = () => `<div class="kam"><div class="kam-kopf"><button data-act="zurueck">${esc(t('abbrechen'))}</button><span></span><span></span></div>
+    <div class="kam-bild"><div class="qr-rahmen"></div><span class="kam-zustand">${esc(t('qr.hinweis'))}</span></div>
+    <div class="kam-unten qr-unten"><button class="knopf hell" data-act="qrGelesen">${esc(t('qr.entwurf'))}</button></div></div>`;
+  B.koppeln = (o) => `${kopfZurueck(t('zurueck'))}<div class="seite-inhalt willkommen"><h1 class="mitte">${esc(t('koppeln.titel'))}</h1>
     <div class="code-gross">482 917</div>
-    <ol class="schritte"><li>${esc(t('koppeln.s1'))}</li><li>${esc(t('koppeln.s2'))}</li><li>${esc(t('koppeln.s3'))}</li></ol>
+    ${o.qr ? `<p class="schritte ohne-nr">${esc(t('koppeln.nachQr'))}</p>` : `<ol class="schritte"><li>${esc(t('koppeln.s1'))}</li><li>${esc(t('koppeln.s2'))}</li><li>${esc(t('koppeln.s3'))}</li></ol>`}
     <p class="warten"><i class="dreht"></i>${esc(t('koppeln.warten'))}</p>
     <button class="knopf neben gross" data-act="erlaubt">${esc(t('koppeln.entwurf'))}</button></div>`;
 
@@ -469,8 +485,8 @@
   BL.faceid = () => `<div class="faceid-blatt">${sym('gesicht', 'faceid')}<b>${esc(t('faceid.titel'))}</b><span>${esc(t('faceid.text'))}</span></div>`;
 
   // ---------- Zeichnen ----------
-  const OHNE_LEISTE = ['kamera', 'seiten', 'verarbeiten', 'fremd', 'sperr', 'vorzeigen', 'dok', 'erfasst', 'willkommen', 'koppeln'];
-  const DUNKEL = ['kamera', 'verarbeiten', 'sperr'];
+  const OHNE_LEISTE = ['qr', 'kamera', 'seiten', 'verarbeiten', 'fremd', 'sperr', 'vorzeigen', 'dok', 'erfasst', 'willkommen', 'koppeln'];
+  const DUNKEL = ['qr', 'kamera', 'verarbeiten', 'sperr'];
   function zeichnen() {
     const e = oben();
     const html = (B[e.s] || B.start)(e);
@@ -796,9 +812,18 @@
       if (a && !a.value.trim()) a.value = 'ablago.example';
       geh({ s: 'koppeln' });
     },
-    qrScannen: () => {
-      toast(t('willkommen.qrToast'));
-      setTimeout(() => geh({ s: 'koppeln' }), 1400);
+    qrScannen: () => geh({ s: 'qr' }),
+    qrGelesen: () => {
+      Z.stapel[Z.stapel.length - 1] = { s: 'koppeln', qr: true };
+      zeichnen();
+    },
+    mitAdresse: () => {
+      Z.mitAdresse = true;
+      zeichnen();
+    },
+    mitQr: () => {
+      Z.mitAdresse = false;
+      zeichnen();
     },
     demoStarten: () => {
       Z.tab = 'start';
@@ -1091,6 +1116,7 @@
       if (a === '0') {
         Z.uhr = '18:05';
         Z.tab = 'start';
+        Z.mitAdresse = false;
         Z.stapel = [{ s: 'willkommen' }];
         zeichnen();
       } else if (a === '1') {
