@@ -392,11 +392,18 @@
   B.qr = () => `<div class="kam"><div class="kam-kopf"><button data-act="zurueck">${esc(t('abbrechen'))}</button><span></span><span></span></div>
     <div class="kam-bild"><div class="qr-rahmen"></div><span class="kam-zustand">${esc(t('qr.hinweis'))}</span></div>
     <div class="kam-unten qr-unten"><button class="knopf hell" data-act="qrGelesen">${esc(t('qr.entwurf'))}</button></div></div>`;
-  B.koppeln = (o) => `${kopfZurueck(t('zurueck'))}<div class="seite-inhalt willkommen"><h1 class="mitte">${esc(t('koppeln.titel'))}</h1>
-    <div class="code-gross">482 917</div>
-    ${o.qr ? `<p class="schritte ohne-nr">${esc(t('koppeln.nachQr'))}</p>` : `<ol class="schritte"><li>${esc(t('koppeln.s1'))}</li><li>${esc(t('koppeln.s2'))}</li><li>${esc(t('koppeln.s3'))}</li></ol>`}
+  // Der Computer zeigt dieselbe Zahl und fragt „Ist das dein iPhone?“; hier ist nichts abzutippen
+  B.koppeln = () => `<div class="seite-inhalt willkommen"><h1 class="mitte">${esc(t('koppeln.titel'))}</h1>
+    <p class="mitte grau">${esc(t('koppeln.text'))}</p>
+    <div class="code-gross">47</div>
     <p class="warten"><i class="dreht"></i>${esc(t('koppeln.warten'))}</p>
-    <button class="knopf neben gross" data-act="erlaubt">${esc(t('koppeln.entwurf'))}</button></div>`;
+    <button class="knopf neben gross" data-act="erlaubt">${esc(t('koppeln.entwurf'))}</button>
+    <button class="link mitte" data-act="zurueck">${esc(t('abbrechen'))}</button></div>`;
+  // Erst „Mit Face ID sperren“ löst die Frage von iOS aus
+  B.verbunden = () => `<div class="seite-inhalt willkommen"><div class="willkommen-logo">${sym('gesicht', 'faceid')}</div><h1 class="mitte">${esc(t('verbunden.titel'))}</h1>
+    <p class="mitte grau">${esc(t('verbunden.text'))}</p>
+    <button class="knopf haupt gross mit-abstand" data-act="sperreWahl" data-arg="1">${esc(t('verbunden.sperren'))}</button>
+    <button class="link mitte" data-act="sperreWahl" data-arg="0">${esc(t('verbunden.ohne'))}</button></div>`;
 
   // Andere App (Mail, Bank, Krankenkasse) mit PDF-Anhang und Teilen-Blatt des Systems
   B.fremd = ({ q, phase }) => {
@@ -485,7 +492,7 @@
   BL.faceid = () => `<div class="faceid-blatt">${sym('gesicht', 'faceid')}<b>${esc(t('faceid.titel'))}</b><span>${esc(t('faceid.text'))}</span></div>`;
 
   // ---------- Zeichnen ----------
-  const OHNE_LEISTE = ['qr', 'kamera', 'seiten', 'verarbeiten', 'fremd', 'sperr', 'vorzeigen', 'dok', 'erfasst', 'willkommen', 'koppeln'];
+  const OHNE_LEISTE = ['qr', 'kamera', 'seiten', 'verarbeiten', 'fremd', 'sperr', 'vorzeigen', 'dok', 'erfasst', 'willkommen', 'koppeln', 'verbunden'];
   const DUNKEL = ['qr', 'kamera', 'verarbeiten', 'sperr'];
   function zeichnen() {
     const e = oben();
@@ -814,7 +821,7 @@
     },
     qrScannen: () => geh({ s: 'qr' }),
     qrGelesen: () => {
-      Z.stapel[Z.stapel.length - 1] = { s: 'koppeln', qr: true };
+      Z.stapel[Z.stapel.length - 1] = { s: 'koppeln' };
       zeichnen();
     },
     mitAdresse: () => {
@@ -831,9 +838,13 @@
       toast(t('willkommen.demoToast'));
     },
     erlaubt: () => {
+      Z.stapel = [{ s: 'verbunden' }];
+      zeichnen();
+    },
+    sperreWahl: (ja) => {
       Z.tab = 'start';
       Z.stapel = [{ s: 'start' }];
-      toast(t('koppeln.ok'));
+      toast(ja === '1' ? t('verbunden.gesperrt') : t('koppeln.ok'));
     },
     lichtSchalten: () => {
       Z.kam.licht = !Z.kam.licht;
