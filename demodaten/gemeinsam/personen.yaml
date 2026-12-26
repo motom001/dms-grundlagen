@@ -18,7 +18,7 @@ becker:
 tom_becker:
   persona: Lena (Stufe 1, Einsteiger-Familie)
   name: Tom Becker
-  mitbewohner: [Tom Becker, Jonas Becker]
+  mitbewohner: [Lena Becker, Jonas Becker]
   strasse: Lindenstraße
   hausnummer: "23"
   plz: "34569"
