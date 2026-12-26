@@ -61,6 +61,11 @@ def wer(persona: str) -> str:
     return re.sub(r'[*_`]', '', m.group(1)).strip() if m else ''
 
 
+def nach_nummer(name: str) -> list:
+    """Reihenfolge der Lebensläufe nach Zahl: l9 vor l10."""
+    return [int(t) if t.isdigit() else t for t in re.split(r'(\d+)', name)]
+
+
 def lebenslauf(ordner: Path) -> dict:
     text = (ordner / 'lebenslauf.yaml').read_text(encoding='utf-8')
     daten = yaml.safe_load(text) or {}
@@ -144,7 +149,7 @@ def baue(ziel: Path, tag: str, commit: str) -> dict:
     baum = f'{REPO}/tree/{commit or "main"}/demodaten'
     eintraege = []
     for persona, (_, name) in PERSONAS.items():
-        ordner = sorted(p.name for p in (DEMO / persona).iterdir() if (p / 'lebenslauf.yaml').exists())
+        ordner = sorted((p.name for p in (DEMO / persona).iterdir() if (p / 'lebenslauf.yaml').exists()), key=nach_nummer)
         teile = {l: lebenslauf(DEMO / persona / l) for l in ordner}
         kinder = []
         for l, x in teile.items():

@@ -1810,3 +1810,61 @@ beitragsservice:
   ort: Hafenstadt
   telefon: 01234 9950-0
   stil: { farbe: "#0B4EA2", schrift: sans, logo: "B" }
+speichenwerk:
+  name: "Speichenwerk Ahornfeld e. K."
+  art: Lieferant
+  beschreibung: "Fahrräder und Werkstatt"
+  strasse: Bahnhofstraße
+  hausnummer: "41"
+  plz: "34567"
+  ort: Ahornfeld
+  telefon: 01234 7720-0
+  email: werkstatt@speichenwerk.example
+  internet: www.speichenwerk.example
+  ustid: DE999999954
+  stil: { farbe: "#0F766E", schrift: sans, logo: "S" }
+moorkamp:
+  name: "Spedition Moorkamp GmbH"
+  art: Arbeitgeber
+  beschreibung: "Lager und Transport"
+  strasse: Güterstraße
+  hausnummer: "20"
+  plz: "34560"
+  ort: Ahornfeld-Süd
+  telefon: 01234 6610-0
+  email: personal@spedition-moorkamp.example
+  internet: www.spedition-moorkamp.example
+  stil: { farbe: "#1E3A8A", schrift: sans, logo: "M" }
+registergericht:
+  name: "Amtsgericht Ahornfeld – Registergericht"
+  art: Behörde
+  beschreibung: "Handelsregister"
+  strasse: Gerichtsplatz
+  hausnummer: "3"
+  plz: "34567"
+  ort: Ahornfeld
+  telefon: 01234 3310-0
+  email: register@ag-ahornfeld.example
+  stil: { farbe: "#333333", schrift: serif, logo: "§" }
+bg_holz:
+  name: "Berufsgenossenschaft Holz und Ausbau Mitte"
+  art: Versicherung
+  beschreibung: "Gesetzliche Unfallversicherung"
+  strasse: Schutzhelmweg
+  hausnummer: "7"
+  plz: "56780"
+  ort: Feldhausen
+  telefon: 01234 8800-0
+  email: beitrag@bg-holz-ausbau.example
+  internet: www.bg-holz-ausbau.example
+  stil: { farbe: "#B45309", schrift: sans, logo: "BG" }
+betriebsnummernstelle:
+  name: "Betriebsnummernstelle Mitte"
+  art: Behörde
+  beschreibung: "Betriebsnummern für die Sozialversicherung"
+  strasse: Amtsring
+  hausnummer: "9"
+  plz: "34567"
+  ort: Ahornfeld
+  telefon: 01234 3370-0
+  stil: { farbe: "#374151", schrift: sans, logo: "BN" }

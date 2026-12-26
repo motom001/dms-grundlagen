@@ -2,7 +2,7 @@
 
 # Demo-Daten zum Ausprobieren
 
-Probiere Ablago mit fertigen Unterlagen aus, bevor du eigene ablegst. Sieben Personas bringen ihre Mappen, Briefe, Rechnungen, Fotos und E-Mails mit, zusammen 559 Dokumente, rund 35 MB.
+Probiere Ablago mit fertigen Unterlagen aus, bevor du eigene ablegst. Sieben Personas bringen ihre Mappen, Briefe, Rechnungen, Fotos und E-Mails mit, zusammen 572 Dokumente, rund 36 MB.
 
 !!! info "Alles ist erfunden"
     Personen, Familien, Firmen, Anschriften, Nummern und Kontoverbindungen gibt es nicht.
@@ -13,7 +13,7 @@ Probiere Ablago mit fertigen Unterlagen aus, bevor du eigene ablegst. Sieben Per
 
 Lena Becker (38) und Tom (40) mit ihrem Sohn Jonas (16), Mietwohnung. Lena kümmert sich um den Papierkram. Kein IT-Hintergrund.
 
-**86 Dokumente** · **87 Mappen** · etwa **4 MB**
+**93 Dokumente** · **95 Mappen** · etwa **5 MB**
 
 <div class="g-vorschau" markdown>
 
@@ -25,9 +25,9 @@ Lena Becker (38) und Tom (40) mit ihrem Sohn Jonas (16), Mietwohnung. Lena kümm
 
 </div>
 
-**Mappen:** 21 Organisationen, 18 Rechnungen, 8 Kontoauszüge, 5 Verträge, 3 Bescheinigungen, 3 Urkunden, 3 Personen und 26 weitere
+**Mappen:** 23 Organisationen, 21 Rechnungen, 8 Kontoauszüge, 5 Verträge, 3 Bescheinigungen, 3 Urkunden, 3 Personen und 29 weitere
 
-**Lebensläufe:** Waschmaschine · Handyvertrag · Mietwohnung · Hausratversicherung · Girokonto und Kreditkarte · Familie und Ämter · Online-Bestellungen und Nebenkosten-Nachweis · Werbung und Infopost · Arbeit in der Kita und Gesundheit
+**Lebensläufe:** Waschmaschine · Handyvertrag · Mietwohnung · Hausratversicherung · Girokonto und Kreditkarte · Familie und Ämter · Online-Bestellungen und Nebenkosten-Nachweis · Werbung und Infopost · Arbeit in der Kita und Gesundheit · Fahrrad · Toms Arbeit in der Spedition
 
 [Mehr über Lena](../personas/1-lena.md)
 
@@ -145,7 +145,7 @@ Grafikdesignerin, Einzelunternehmerin, eine Teilzeitkraft.
 
 12 Mitarbeitende, Büroleiterin Frau Brandt, ein externer IT-Dienstleister betreut Microsoft 365 und einen kleinen Server.
 
-**67 Dokumente** · **87 Mappen** · etwa **7 MB**
+**73 Dokumente** · **97 Mappen** · etwa **8 MB**
 
 <div class="g-vorschau" markdown>
 
@@ -157,9 +157,9 @@ Grafikdesignerin, Einzelunternehmerin, eine Teilzeitkraft.
 
 </div>
 
-**Mappen:** 17 Rechnungen, 12 Organisationen, 12 Lieferscheine, 8 Personen, 6 Hauptuntersuchungen, 5 Fahrzeugpapiere, 5 Arbeitsmedizin und 22 weitere
+**Mappen:** 18 Rechnungen, 16 Organisationen, 12 Lieferscheine, 8 Personen, 6 Hauptuntersuchungen, 5 Fahrzeugpapiere, 5 Arbeitsmedizin und 27 weitere
 
-**Lebensläufe:** Einbauküche für eine Kundin · Holzhändler · Formatkreissäge · Werkzeugbestellung · Arbeitsschutz · Plattenhandel · Betriebspapiere: Meisterbrief, Vorsorgen, Firmentransporter · Fuhrpark · Büro: Kostenstellen, Verfahren und eine Auskunft
+**Lebensläufe:** Einbauküche für eine Kundin · Holzhändler · Formatkreissäge · Werkzeugbestellung · Arbeitsschutz · Plattenhandel · Betriebspapiere: Meisterbrief, Vorsorgen, Firmentransporter · Fuhrpark · Büro: Kostenstellen, Verfahren und eine Auskunft · Die Firma selbst
 
 [Mehr über Tischlerei Brandt](../personas/7-brandt.md)
 

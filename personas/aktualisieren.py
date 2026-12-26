@@ -32,9 +32,14 @@ ORDNER = {
 }
 
 
+def nummer(pfad: Path) -> list:
+    """Reihenfolge der Lebensläufe nach Zahl: l9 vor l10."""
+    return [int(t) if t.isdigit() else t for t in re.split(r'(\d+)', pfad.parent.name)]
+
+
 def zeilen(ordner: str) -> str:
     teile = []
-    for datei in sorted((DEMO / ordner).glob('*/lebenslauf.yaml')):
+    for datei in sorted((DEMO / ordner).glob('*/lebenslauf.yaml'), key=nummer):
         text = datei.read_text(encoding='utf-8')
         titel = text.splitlines()[0].lstrip('# ').strip()
         daten = yaml.safe_load(text) or {}

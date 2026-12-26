@@ -1,0 +1,71 @@
+# L10 · Fahrrad – vom gestohlenen Rad zum neuen
+persona: becker
+ding: Trekkingrad Vento Trek 7 (gestohlen) und Vento Trek 9
+zeitraum: 2022-04-03 bis 2026-04-11
+erzaehlung: Lena kauft 2022 ein Trekkingrad. Im Juli 2025 wird es am Bahnhof gestohlen, die Hausratversicherung zahlt (L4).
+  Vom Geld kauft sie im August ein neues, lässt sich einen Fahrradpass mit der Rahmennummer geben und bringt es im Frühjahr
+  zur Inspektion.
+mappen:
+- typ: basis:organisation
+  schluessel: org_speichenwerk
+  werte:
+    name: Speichenwerk Ahornfeld e. K.
+    art: Lieferant
+    telefon: 01234 7720-0
+- typ: haushalt:anschaffung
+  schluessel: rad_alt
+  werte:
+    gegenstand: Fahrrad Vento Trek 7
+    haendler: {beispiel: org_speichenwerk}
+    kaufdatum: '2022-04-03'
+    preis: {betrag: 640.0, waehrung: EUR}
+    seriennummer: VT7-22-881043
+- typ: haushalt:anschaffung
+  schluessel: rad_neu
+  werte:
+    gegenstand: Fahrrad Vento Trek 9
+    haendler: {beispiel: org_speichenwerk}
+    kaufdatum: '2025-08-16'
+    preis: {betrag: 799.0, waehrung: EUR}
+    seriennummer: VT9-25-104417
+    garantie_bis: '2027-08-15'
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_l10_01
+  werte:
+    von: {beispiel: org_speichenwerk}
+    rechnungsnummer: 22-0418
+    datum: '2022-04-03'
+    betrag: {betrag: 640.0, waehrung: EUR}
+    betrifft: {beispiel: rad_alt}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_l10_02
+  werte:
+    von: {beispiel: org_speichenwerk}
+    rechnungsnummer: 25-1107
+    datum: '2025-08-16'
+    betrag: {betrag: 799.0, waehrung: EUR}
+    betrifft: {beispiel: rad_neu}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_l10_04
+  werte:
+    von: {beispiel: org_speichenwerk}
+    rechnungsnummer: 26-0362
+    datum: '2026-04-11'
+    betrag: {betrag: 94.8, waehrung: EUR}
+    betrifft: {beispiel: rad_neu}
+luecken: []
+testfragen:
+- frage: Welche Nummer steht auf dem Rahmen von meinem Rad?
+  treffer: [l10-03]
+  auch_gut: [l10-02]
+  warum: Gemeint ist das jetzige Rad, nicht das gestohlene.
+- frage: Was hat das geklaute Rad mal gekostet?
+  treffer: [l10-01]
+- frage: Wann war das Fahrrad zuletzt in der Werkstatt?
+  treffer: [l10-04]
+aehnlich:
+- - l10-01
+  - l10-02
+fallen:
+- - l10-01
+  - l10-02
