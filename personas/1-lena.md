@@ -16,7 +16,7 @@ Lena **administriert selbst**: Sie ist Einsteigerin und Administratorin zugleich
 Im Demo-Satz: **Lena Becker** mit Tom und Jonas, Lindenstraße 23 in Ahornfeld (alles erfunden). Die Dokumente liegen unter [`demodaten/ausgabe/lena/`](../demodaten/ausgabe/lena/), die richtige Antwort zu jedem Dokument steht in [`demodaten/lena/`](../demodaten/lena/).
 
 <!-- demodaten:anfang -->
-Im Demo-Satz hat diese Persona **86 Dokumente** in 9 Lebensläufen. Erzeugt von `personas/aktualisieren.py`, nicht von Hand ändern.
+Im Demo-Satz hat diese Persona **93 Dokumente** in 11 Lebensläufen. Erzeugt von `personas/aktualisieren.py`, nicht von Hand ändern.
 
 - **[L1 · Waschmaschine – der Auslöser aus Lenas Persona](../demodaten/lena/l1-waschmaschine/)** · 5 Dokumente  
   Lena kauft 2021 eine Waschmaschine und schließt an der Kasse eine Garantieverlängerung ab. Der Kassenbon ist ein Thermobon und verblasst. Im März 2026 pumpt die Maschine nicht mehr ab; der Kundendienst schätzt die Kosten, die Garantie übernimmt sie, die Rechnung geht direkt dorthin.
@@ -36,6 +36,10 @@ Im Demo-Satz hat diese Persona **86 Dokumente** in 9 Lebensläufen. Erzeugt von 
   Was neben den wichtigen Briefen sonst noch kommt: Werbung, Newsletter, Kundenzeitschrift, Gewinnspiel, Spendenaufruf. Ablago soll hier nichts oder höchstens „unsicher“ vorschlagen. Mehrere Stücke kommen von Absendern, die Lena schon kennt (Bank, Versicherung, Vermieter) – genau das macht sie gefährlich.
 - **[L9 · Arbeit in der Kita und Gesundheit](../demodaten/lena/l9-arbeit-gesundheit/)** · 11 Dokumente  
   Lena arbeitet als Erzieherin in einer städtischen Kita. Dazu gehören Pflichtvorsorgen, zweimal eine Krankmeldung, eine Grippeimpfung beim Betriebsarzt und die Betriebsrente. Beim Hausarzt fällt ein Eisenmangel auf.
+- **[L10 · Fahrrad – vom gestohlenen Rad zum neuen](../demodaten/lena/l10-fahrrad/)** · 4 Dokumente  
+  Lena kauft 2022 ein Trekkingrad. Im Juli 2025 wird es am Bahnhof gestohlen, die Hausratversicherung zahlt (L4). Vom Geld kauft sie im August ein neues, lässt sich einen Fahrradpass mit der Rahmennummer geben und bringt es im Frühjahr zur Inspektion.
+- **[L11 · Toms Arbeit in der Spedition](../demodaten/lena/l11-toms-arbeit/)** · 3 Dokumente  
+  Tom arbeitet seit 2018 im Lager einer Spedition. Lena hebt für ihn den Arbeitsvertrag auf, dazu das Schreiben zum Aufstieg als Schichtleiter und die Lohnabrechnungen, die früher lose in der Schublade lagen.
 <!-- demodaten:ende -->
 
 ## Wie gut Ablago heute zurechtkommt

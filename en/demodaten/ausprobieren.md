@@ -2,7 +2,7 @@
 
 # Demo data to try out
 
-Try Ablago with ready-made documents before you file your own. Seven personas bring their folders, letters, invoices, photos and emails, 559 documents in total, about 35 MB.
+Try Ablago with ready-made documents before you file your own. Seven personas bring their folders, letters, invoices, photos and emails, 572 documents in total, about 36 MB.
 
 !!! info "Everything is invented"
     The people, families, companies, addresses, numbers and bank details do not exist. The documents are in German.
@@ -13,7 +13,7 @@ Try Ablago with ready-made documents before you file your own. Seven personas br
 
 Lena Becker (38) and Tom (40) with their son Jonas (16), rented flat. Lena takes care of the paperwork. No IT background.
 
-**86 documents** · **87 folders** · about **4 MB**
+**93 documents** · **95 folders** · about **5 MB**
 
 <div class="g-vorschau" markdown>
 
@@ -25,9 +25,9 @@ Lena Becker (38) and Tom (40) with their son Jonas (16), rented flat. Lena takes
 
 </div>
 
-**Folders:** 21 organisations, 18 invoices, 8 bank statements, 5 contracts, 3 certificates, 3 official records, 3 people and 26 more
+**Folders:** 23 organisations, 21 invoices, 8 bank statements, 5 contracts, 3 certificates, 3 official records, 3 people and 29 more
 
-**Life stories:** Washing machine · Mobile contract · Rented flat · Home contents insurance · Current account and credit card · Family and authorities · Online orders and service charges · Advertising and mailshots · Work at the nursery and health
+**Life stories:** Washing machine · Mobile contract · Rented flat · Home contents insurance · Current account and credit card · Family and authorities · Online orders and service charges · Advertising and mailshots · Work at the nursery and health · Bicycle · Tom's job
 
 ## Jonas { #jonas }
 
@@ -133,7 +133,7 @@ Graphic designer, sole trader, one part-time employee.
 
 12 employees, office manager Ms Brandt, an external IT service provider looks after Microsoft 365 and a small server.
 
-**67 documents** · **87 folders** · about **7 MB**
+**73 documents** · **97 folders** · about **8 MB**
 
 <div class="g-vorschau" markdown>
 
@@ -145,9 +145,9 @@ Graphic designer, sole trader, one part-time employee.
 
 </div>
 
-**Folders:** 17 invoices, 12 organisations, 12 delivery notes, 8 people, 6 vehicle inspections, 5 vehicle documents, 5 occupational health checks and 22 more
+**Folders:** 18 invoices, 16 organisations, 12 delivery notes, 8 people, 6 vehicle inspections, 5 vehicle documents, 5 occupational health checks and 27 more
 
-**Life stories:** Fitted kitchen for a customer · Timber merchant · Panel saw · Tool order · Occupational safety · Panel supplier · Company papers · Vehicle fleet · Office
+**Life stories:** Fitted kitchen for a customer · Timber merchant · Panel saw · Tool order · Occupational safety · Panel supplier · Company papers · Vehicle fleet · Office · The company itself
 
 ## Origin
 

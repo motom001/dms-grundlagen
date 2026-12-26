@@ -22,7 +22,7 @@ import yaml
 HIER = Path(__file__).resolve().parent
 WURZEL = HIER.parent
 sys.path.insert(0, str(HIER / 'werkzeuge'))
-from release import PERSONAS, REPO, dateien, lebenslauf, packe, wer  # noqa: E402
+from release import PERSONAS, REPO, dateien, lebenslauf, nach_nummer, packe, wer  # noqa: E402
 
 SEITEN = {'de': HIER / 'ausprobieren.md', 'en': WURZEL / 'en' / 'demodaten' / 'ausprobieren.md'}
 BILDER = HIER / 'vorschau'
@@ -133,6 +133,7 @@ LEBENSLAEUFE_EN = {
     'L1': 'Washing machine', 'L2': 'Mobile contract', 'L3': 'Rented flat', 'L4': 'Home contents insurance',
     'L5': 'Current account and credit card', 'L6': 'Family and authorities', 'L7': 'Online orders and service charges',
     'L8': 'Advertising and mailshots', 'L9': 'Work at the nursery and health',
+    'L10': 'Bicycle', 'L11': "Tom's job",
     'J1': 'School', 'J2': 'Holiday job', 'J3': 'Health, braces and driving licence at 17',
     'M1': 'Heating', 'M2': 'Gas contract', 'M3': 'Car', 'M4': 'Papers, work and health', 'M5': 'Current account',
     'M6': 'Insurance and utilities', 'M7': 'Tricky fields', 'M8': 'Motorcycle', 'M9': 'Rare letters',
@@ -144,6 +145,7 @@ LEBENSLAEUFE_EN = {
     'K5': 'Papers, accounts and pension of a self-employed person', 'K6': 'Abroad, English letters and e-invoices', 'K7': 'Car',
     'T1': 'Fitted kitchen for a customer', 'T2': 'Timber merchant', 'T3': 'Panel saw', 'T4': 'Tool order',
     'T5': 'Occupational safety', 'T6': 'Panel supplier', 'T7': 'Company papers', 'T8': 'Vehicle fleet', 'T9': 'Office',
+    'T10': 'The company itself',
 }
 
 TEXT = {
@@ -189,7 +191,7 @@ def bildname(persona: str, datei: str) -> str:
 
 
 def daten(persona: str) -> dict:
-    ordner = sorted(p.parent.name for p in (HIER / persona).glob('*/lebenslauf.yaml'))
+    ordner = sorted((p.parent.name for p in (HIER / persona).glob('*/lebenslauf.yaml')), key=nach_nummer)
     laeufe = [lebenslauf(HIER / persona / o) for o in ordner]
     # Dieselbe Mappe steht in mehreren Lebensläufen (z. B. die Person selbst): einmal zählen.
     mappen = set()

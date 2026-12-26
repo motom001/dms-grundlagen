@@ -1,0 +1,118 @@
+# T10 · Die Firma selbst – Gründung, Register, Berufsgenossenschaft und Haftpflicht
+persona: brandt
+ding: Tischlerei Brandt GmbH
+zeitraum: 2012-01-10 bis 2026-04-22
+erzaehlung: Sabine Brandt gründet die Tischlerei 2012 als GmbH. Dazu gehören Gesellschaftsvertrag, Handelsregister und
+  Betriebsnummer. Jedes Frühjahr kommt der Beitragsbescheid der Berufsgenossenschaft, jeden Januar die Rechnung der
+  Betriebshaftpflicht. Beim Kennenlernen fragt Ablago genau nach diesen Papieren.
+mappen:
+- typ: basis:person
+  schluessel: person_brandt
+  werte:
+    vorname: Sabine
+    nachname: Brandt
+    beziehung: Sonstige
+- typ: basis:organisation
+  schluessel: org_brandt
+  werte:
+    name: Tischlerei Brandt GmbH
+    art: Handwerker
+    eigene_organisation: true
+    ustid: DE999999977
+- typ: basis:organisation
+  schluessel: org_registergericht
+  werte:
+    name: Amtsgericht Ahornfeld – Registergericht
+    art: Behörde
+- typ: basis:organisation
+  schluessel: org_bg
+  werte:
+    name: Berufsgenossenschaft Holz und Ausbau Mitte
+    art: Versicherung
+- typ: basis:organisation
+  schluessel: org_betriebsnummer
+  werte:
+    name: Betriebsnummernstelle Mitte
+    art: Behörde
+- typ: basis:organisation
+  schluessel: org_lindgruen
+  werte:
+    name: Lindgrün Versicherung AG
+    art: Versicherung
+    telefon: 01234 9300-0
+- typ: vertraege:vertrag
+  schluessel: gesellschaftsvertrag
+  werte:
+    bezeichnung: Gesellschaftsvertrag Tischlerei Brandt GmbH
+    von: {beispiel: org_brandt}
+    art: {vorgabe: sonstiges}
+    beginn: '2012-01-10'
+    verlaengerung: läuft unbefristet weiter
+- typ: aemter:bescheinigung
+  schluessel: handelsregister
+  werte:
+    art: Sonstige
+    person_verweis: {beispiel: person_brandt}
+    nummer: HRB 99174
+    behoerde: {beispiel: org_registergericht}
+    ausgestellt_am: '2024-06-11'
+- typ: aemter:bescheinigung
+  schluessel: betriebsnummer
+  werte:
+    art: Sonstige
+    person_verweis: {beispiel: person_brandt}
+    nummer: '99900417'
+    behoerde: {beispiel: org_betriebsnummer}
+    ausgestellt_am: '2012-02-20'
+- typ: aemter:bescheid
+  schluessel: bg_2025
+  werte:
+    art: Beiträge Sozialversicherung
+    von: {beispiel: org_bg}
+    aktenzeichen: MU 9990 4417
+    bescheid_vom: '2026-04-22'
+    betrag: {betrag: 6240.0, waehrung: EUR}
+    faellig_am: '2026-05-15'
+    zahlweise: einmalig
+- typ: vertraege:vertrag
+  schluessel: betriebshaftpflicht
+  werte:
+    bezeichnung: Betriebshaftpflicht
+    von: {beispiel: org_lindgruen}
+    art: {vorgabe: versicherung}
+    versicherung_art: Betriebshaftpflicht
+    vertragsnummer: BH-7720-0418
+    beginn: '2023-01-01'
+    verlaengerung: verlängert sich um
+    verlaengerung_um: {anzahl: 12, einheit: monate}
+    kuendigungsfrist: {anzahl: 3, einheit: monate}
+    kuendigung_zum: Laufzeitende
+    betrag: {betrag: 1428.0, waehrung: EUR}
+    zahlweise: jährlich
+    hauptfaelligkeit: '2027-01-01'
+    selbstbeteiligung: {betrag: 250.0, waehrung: EUR}
+- typ: rechnung_bestellung:rechnung
+  schluessel: re_t10_06
+  werte:
+    von: {beispiel: org_lindgruen}
+    datum: '2025-12-04'
+    faellig_am: '2026-01-01'
+    betrag: {betrag: 1428.0, waehrung: EUR}
+    gehoert_zu: {beispiel: betriebshaftpflicht}
+luecken: []
+testfragen:
+- frage: Was zahlen wir an die BG?
+  treffer: [t10-04]
+  warum: Im Dokument „Berufsgenossenschaft“ und „Beitragsbescheid“.
+- frage: Unter welcher Nummer stehen wir im Handelsregister?
+  treffer: [t10-02]
+- frage: Bis zu welcher Summe zahlt die Versicherung, wenn wir beim Kunden etwas kaputt machen?
+  treffer: [t10-05]
+- frage: Wie lautet die Betriebsnummer für die Lohnabrechnung?
+  treffer: [t10-03]
+aehnlich:
+- - t10-05
+  - t10-06
+fallen:
+- - t10-02
+  - t10-03
