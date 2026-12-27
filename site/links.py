@@ -8,6 +8,7 @@ Fremde Adressen ruft es nie auf.
 """
 import argparse
 import html
+import json
 import re
 import sys
 import time
@@ -35,12 +36,16 @@ class Seite(HTMLParser):
         self.bilder: set[str] = set()
         self.ziele: set[str] = set()
         self.weiter: str | None = None
+        self.daten: str | None = None
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         a = {k: v or '' for k, v in attrs}
         for name in ('id', 'name'):
             if a.get(name):
                 self.ziele.add(a[name])
+        # Die Videoseite baut ihre Liste im Browser: Die Sprungziele stehen als „id“ in den Daten der Seite.
+        if tag == 'script' and a.get('type') == 'application/json':
+            self.daten = ''
         if tag == 'a' and a.get('href'):
             self.verweise.add(a['href'].strip())
         elif tag in ('img', 'source', 'video') and a.get('src'):
@@ -48,6 +53,28 @@ class Seite(HTMLParser):
         elif tag == 'meta' and a.get('http-equiv', '').lower() == 'refresh':
             m = re.search(r'url=([^"\']+)', a.get('content', ''), re.I)
             self.weiter = m.group(1).strip() if m else None
+
+    def handle_data(self, data: str) -> None:
+        if self.daten is not None:
+            self.daten += data
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == 'script' and self.daten is not None:
+            try:
+                self.ziele |= kennungen(json.loads(self.daten))
+            except ValueError:
+                pass
+            self.daten = None
+
+
+def kennungen(wert: object) -> set[str]:
+    """Alle Werte unter „id“ in den Daten einer Seite."""
+    if isinstance(wert, list):
+        return set().union(*map(kennungen, wert))
+    if isinstance(wert, dict):
+        eigene_id = wert.get('id')
+        return set().union(*map(kennungen, wert.values()), {eigene_id} if isinstance(eigene_id, str) else set())
+    return set()
 
 
 def holen(url: str, nur_kopf: bool) -> tuple[int, str, str]:
