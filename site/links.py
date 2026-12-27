@@ -136,6 +136,11 @@ def ablaufen(holen=holen) -> tuple[dict[str, set[str]], int, int]:
                         naechste.append(ohne)
             offen = naechste
 
+    # Für den Bericht: Antwortet eine Seite gar nicht, ist meist der Server gerade weg und nicht der Verweis falsch.
+    for url, code in status.items():
+        if code != 200:
+            print(f'{code or "keine Antwort"}  {url}', file=sys.stderr)
+
     kaputt: dict[str, set[str]] = {}
     for start in START:
         if status.get(start) != 200:
